@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-21 14:52+0000\n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../developer/services/qmemman.rst:3 a1b46654f2474f718084a22151bfe429
+#: ../../../developer/services/qmemman.rst:3 30d9b9e7173f4f60ae6366ea36bf2119
 msgid "Qubes memory manager (qmemman)"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:7 bcd84f8c59bc4f96829631346148252c
+#: ../../../developer/services/qmemman.rst:7 b7abc52ada0e4ed7b335d215a613d049
 msgid "Rationale"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:10 e4230ceb806c4ecaa6e79d9685bcfd96
+#: ../../../developer/services/qmemman.rst:10 68a2f6e29d0348c9967d30b9ed7a2b9c
 msgid ""
 "Traditionally, Xen VMs are assigned a fixed amount of memory. It is not the "
 "optimal solution, as some VMs may require more memory than assigned "
@@ -33,28 +33,28 @@ msgid ""
 "solution capable of shifting free memory from VM to another VM."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:12 6f3beff16ef8488681d37ca5aa96d849
+#: ../../../developer/services/qmemman.rst:12 0f903266163b4b808cae755eb99a9971
 msgid ""
 "The `tmem <https://web.archive.org/web/20210712161104/https://oss.oracle.com/"
 "projects/tmem/>`__ project provides a “pseudo-RAM” that is assigned on per-"
 "need basis. However this solution has some disadvantages:"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:14 438d5804b2214f929bd635d89d009670
+#: ../../../developer/services/qmemman.rst:14 ba4208621f89489c85be81e23c1259cd
 msgid ""
 "It does not provide real RAM, just an interface to copy memory to/from fast, "
 "RAM-based storage. It is perfect for swap, good for file cache, but not "
 "ideal for many tasks."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:16 36478bbe202d4b2f99566b4183c5f9ab
+#: ../../../developer/services/qmemman.rst:16 b84f6ffa88e345d08fec153e851cb501
 msgid ""
 "It is deeply integrated with the Linux kernel. When Qubes will support "
 "Windows guests natively, we would have to port *tmem* to Windows, which may "
 "be challenging."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:20 75602bf2f3c446878568884db6277ead
+#: ../../../developer/services/qmemman.rst:20 c83e0f6573944bbaaccc5c94714bae88
 msgid ""
 "Therefore, in Qubes another solution is used. There is the *qmemman* dom0 "
 "daemon. All VMs report their memory usage (via xenstore) to *qmemman*, and "
@@ -64,7 +64,7 @@ msgid ""
 "PV drivers)."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:22 78450d64c9aa40b792eb72630bcfa8e0
+#: ../../../developer/services/qmemman.rst:22 eef054d3f2a945db9c570d5ca09b5ffe
 msgid ""
 "Similarly, when there is need for Xen free memory (for instance, in order to "
 "create a new VM), traditionally the memory is obtained from dom0 only. When "
@@ -72,69 +72,69 @@ msgid ""
 "domains."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:24 f7ea72bbd9a643a6924795aa0ef98634
+#: ../../../developer/services/qmemman.rst:24 ce3684cfc5324a0dba6e04bf1de619b0
 msgid "To sum up, *qmemman* pros and cons."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:26 bf30b74b00054e33964a01b33031c2af
+#: ../../../developer/services/qmemman.rst:26 815ba14b41854a09a673abe894558d6b
 msgid "|checkmark| **Pros**"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:114 17b50df5e6b549c2bf1da0fab28b6109
+#: ../../../developer/services/qmemman.rst:114 6ce8e85ddf404f1dbd71cf7796ff8ad7
 msgid "checkmark"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:28 10271025b9254fc8a3b469c49dc17378
+#: ../../../developer/services/qmemman.rst:28 cb96d1ea2e62462a928e3e7504f9ed04
 msgid ""
 "provides automatic balancing of memory across participating PV and HVM "
 "domains, based on their memory demand"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:30 24139130ec5a432ba24256e6955d7a44
+#: ../../../developer/services/qmemman.rst:30 445c436e1bec4500af7d9dcbeb68058f
 msgid ""
 "works well in practice, with less than 1% CPU consumption in the idle case"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:32 46f91c58f6364a1e9e712422ade4ba78
+#: ../../../developer/services/qmemman.rst:32 b11b4b6267ea49d6b54e4593287e6117
 msgid "simple, concise implementation"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:36 da63bd7183234f71bb847e55cd59176a
+#: ../../../developer/services/qmemman.rst:36 94636749efa24ffea5f8831c230e24bb
 msgid "|redx| **Cons**"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:115 e65008851fe44ce3b3dfde5bbaa9b3b0
+#: ../../../developer/services/qmemman.rst:115 d6e575263dce44fdabaefed5e5b1d6b0
 msgid "redx"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:38 d40e14f1939840fabe0174cb3f9f4c6b
+#: ../../../developer/services/qmemman.rst:38 802bcd32c5dd4517b55d3140a7d7b8a1
 msgid ""
 "the algorithm to calculate the memory requirement for a domain is "
 "necessarily simple, and may not closely reflect reality"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:40 eed8615b749640ae94cd7606150bdfaa
+#: ../../../developer/services/qmemman.rst:40 c9f48b106c94491a84cc7f8f08e9695f
 msgid ""
 "*qmemman* is notified by a VM about memory usage change not more often than "
 "10 times per second (to limit CPU overhead in VM). Thus, there can be up to "
 "0.1s delay until qmemman starts to react to the new memory requirements"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:42 be38d346446b4a2693e0893ee408de80
+#: ../../../developer/services/qmemman.rst:42 0d94d45cc91c49518ec426309f15eacc
 msgid ""
 "it takes more time to obtain free Xen memory, as all participating domains "
 "need to instructed to yield memory"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:47 372a8f016aad415a9392c94eac1763fc
+#: ../../../developer/services/qmemman.rst:47 acea6b967cfc4356b98b8c4c07138e6c
 msgid "Interface"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:50 09a42c0d13184b2384f1dbf97f44156a
+#: ../../../developer/services/qmemman.rst:50 4ca62dd5a984445c800254216a402269
 msgid "*qmemman* listens for the following events:"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:52 5280556e7c46413c987987d480cc35ee
+#: ../../../developer/services/qmemman.rst:52 e77279a6aac041409327e25acb38ed89
 msgid ""
 "writes to ``/local/domain/domid/memory/meminfo`` xenstore keys by *meminfo-"
 "writer* process in VM. The content of this key is taken from the VM’s ``/"
@@ -144,14 +144,14 @@ msgid ""
 "default 30MB), to prevent flooding with almost identical data"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:54 6be2eb5fc6504f4bad12c53cc3163c08
+#: ../../../developer/services/qmemman.rst:54 3280d935f88e42f08e9ca705daac6791
 msgid ""
 "commands issued over Unix socket ``/var/run/qubes/qmemman.sock``. Currently, "
 "the only command recognized is to free the specified amount of memory. The "
 "QMemmanClient class implements the protocol."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:56 5a72dc0786294af493378ffabd4bf235
+#: ../../../developer/services/qmemman.rst:56 ac4694c791fb444590a2cf71098791fc
 msgid ""
 "if the ``/var/run/qubes/do-not-membalance`` file exists, *qmemman* suspends "
 "memory balancing. It is primarily used when allocating memory for a to-be-"
@@ -159,11 +159,11 @@ msgid ""
 "algorithm before the domain creation is completed."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:61 00dbe26e904e4c7880be9f5f7f64a633
+#: ../../../developer/services/qmemman.rst:61 b2e308132da641e784fef13430733bf7
 msgid "Algorithms basics"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:64 e264854557c84441b114539075215fbd
+#: ../../../developer/services/qmemman.rst:64 95403bd80bc74e94806fdf88fec23559
 msgid ""
 "The core VM property is ``prefmem``. It denotes the amount of memory that "
 "should be enough for a domain to run efficiently in the nearest future. All "
@@ -173,7 +173,7 @@ msgid ""
 "calculated by *qmemman* based on the information passed by *meminfo-writer*."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:66 33fdf2288235420d8b3b0e2fc84f2e48
+#: ../../../developer/services/qmemman.rst:66 c9d3da0c553745389ce8328b9b94c346
 msgid ""
 "Whenever *meminfo-writer* running in domain A provides new data on memory "
 "usage to *qmemman*, the ``prefmem`` value for A is updated and the following "
@@ -181,103 +181,103 @@ msgid ""
 "list of (domain_id, new_memory_target_to_be_set) pairs:"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:68 aadca1b0a5ae4958b641be1cb41aa552
+#: ../../../developer/services/qmemman.rst:68 0885895c01fe4452888c906220b59534
 msgid "TOTAL_PREFMEM = sum of ``prefmem`` of all participating domains"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:70 eeb199dcddf94119873d20c4af6ee340
+#: ../../../developer/services/qmemman.rst:70 48c12304e86047459267a15ea431608e
 msgid ""
 "TOTAL_MEMORY = sum of all memory assigned to participating domains plus Xen "
 "free memory"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:72 44bc891f2f234bb5b9d2aafe477f64a6
+#: ../../../developer/services/qmemman.rst:72 0493af52abc04cfd80fc8faa413e1137
 msgid ""
 "if TOTAL_MEMORY > TOTAL_PREFMEM, then redistribute TOTAL_MEMORY across all "
 "domains proportionally to their ``prefmem``"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:74 a1436febdba9451791c3ba8760e8a061
+#: ../../../developer/services/qmemman.rst:74 db0f5eaba45e44a4a3b112923d661173
 msgid "if TOTAL_MEMORY < TOTAL_PREFMEM, then"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:76 e3d1089f212645f6ba1849946163af89
+#: ../../../developer/services/qmemman.rst:76 88459dca47184dd5ab4220e3e5bbb770
 msgid ""
 "for all domains whose ``prefmem`` is less than actual memory, shrink them to "
 "their ``prefmem``"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:78 292b4f5c900245619dd9bc9ed4bce1fe
+#: ../../../developer/services/qmemman.rst:78 d5e640604de74f5b83812f5f91826d7b
 msgid ""
 "redistribute memory reclaimed in the previous step between the rest of "
 "domains, proportionally to their ``prefmem``"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:84 6e6f10848a1d46ffbd626e3aea58b366
+#: ../../../developer/services/qmemman.rst:84 b3ea4b0c82934d9eacbe9f1c003654be
 msgid ""
 "In order to avoid too frequent memory redistribution, it is actually "
 "executed only if one of the below conditions hold:"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:86 7e8de6018faa453c8d3614672618c4d8
+#: ../../../developer/services/qmemman.rst:86 206aaa5b328642f5ae4a2314f1e8a838
 msgid ""
 "the sum of memory size changes for all domains is more than "
 "MIN_TOTAL_MEMORY_TRANSFER (150MB)"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:88 b2d2d15bb6244d7cb34a744ced6e148a
+#: ../../../developer/services/qmemman.rst:88 de7c3cba47f24c8d8006ca907fcc9b3f
 msgid ""
 "one of the domains is below its ``prefmem``, and more than "
 "MIN_MEM_CHANGE_WHEN_UNDER_PREF (15MB) would be added to it"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:92 d756f91fc8df4bf7bb00515ad0bb94e6
+#: ../../../developer/services/qmemman.rst:92 221b0749e5324722b63500a75417c159
 msgid ""
 "Additionally, the balance algorithm is tuned so that XEN_FREE_MEM_LEFT "
 "(50MB) is always left as Xen free memory, to make coherent memory "
 "allocations in driver domains work."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:94 737ebc3ba9f6477190d5b31f9fa301ed
+#: ../../../developer/services/qmemman.rst:94 eec64117cf4d4a19869e473990390c59
 msgid ""
 "Whenever *qmemman* is asked to return X megabytes of memory to Xen free "
 "pool, the following algorithm (*qmemman_algo.balloon*) is executed:"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:96 cdf5f05a68c441ee8390f9c2f0bd3f5f
+#: ../../../developer/services/qmemman.rst:96 82cea3a6f2d54fc98bfeff2f32fd315c
 msgid ""
 "find all domains (“donors”) whose actual memory is greater than its "
 "``prefmem``"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:98 40a0f0fd73f145ad8524bdb0c0de9e63
+#: ../../../developer/services/qmemman.rst:98 474e15373b6b4112901d1211664d3573
 msgid ""
 "calculate how much memory can be reclaimed by shrinking donors to their "
 "``prefmem``. If it is less than X, return error."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:100 cf93520a2db14a9ebb80b232d98b368a
+#: ../../../developer/services/qmemman.rst:100 5b6716763afa40f49e0d1050f0dbcca2
 msgid ""
 "shrink donors, proportionally to their ``prefmem``, so that X MB should "
 "become free"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:102 c9c6bf65b6024985be4f8598fda6f37a
+#: ../../../developer/services/qmemman.rst:102 1250ce69031c49aebc32519148ffd82a
 msgid "wait BALOON_DELAY (0.1s)"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:104 d4cbbb2edffd42d49ee03f0f8b7398a0
+#: ../../../developer/services/qmemman.rst:104 062cb95668d5463b8dfe7c2e82e8a24c
 msgid ""
 "if some domain have not given back any memory, remove it from the donors "
 "list, and go to step 2, unless we already did MAX_TRIES (20) iterations "
 "(then return error)."
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:109 f88b900e0e864498bbdfd15777cf7944
+#: ../../../developer/services/qmemman.rst:109 b5dba7a9aafe498499fb2869d2352e65
 msgid "Notes"
 msgstr ""
 
-#: ../../../developer/services/qmemman.rst:112 94b4a82a775440088a570fa0a0a16126
+#: ../../../developer/services/qmemman.rst:112 2b70332a3844427a89b2bd0a2f3818ee
 msgid ""
 "Conventional means of viewing the memory available to Qubes will give "
 "incorrect values for ``dom0`` since commands such as ``free`` will only show "
