@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-21 14:52+0000\n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,22 +17,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../developer/services/qfilecopy.rst:3 337a59264ceb490f94e77aa0b4b63e3d
+#: ../../../developer/services/qfilecopy.rst:3 02e1774c140246cd9b177939ed9f0230
 msgid "Inter-qube file copying (qfilecopy)"
 msgstr ""
 
-#: ../../../developer/services/qfilecopy.rst:6 9b92cd1527244440985642f07ee57b1d
+#: ../../../developer/services/qfilecopy.rst:6 74582409f08047bdbc01e8681f08807b
 msgid "There are two cases when we need a mechanism to copy files between VMs:"
 msgstr ""
 
-#: ../../../developer/services/qfilecopy.rst:8 ee134ac446b44879ab9b4799ad61e9dc
+#: ../../../developer/services/qfilecopy.rst:8 6ddd18bf6947446cbb39ab416aeff5aa
 msgid ""
 "“regular” file copy - when user instructs file manager to copy a given files/"
 "directories to a different VM"
 msgstr ""
 
 #: ../../../developer/services/qfilecopy.rst:10
-#: 6ae07e7722af4011b5a2a50a8e061b27
+#: 519bbc598e2e47d99ad93695a2554705
 msgid ""
 "DispVM copy - user selects “open in DispVM” on a file; this file must be "
 "copied to a DisposableVM, edited by user, and possibly a modified file "
@@ -40,7 +40,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfilecopy.rst:14
-#: 50e2a09c90be49d3a040680ad3e59dcb
+#: b02c2cdab76d4546a845d1c2570ac785
 msgid ""
 "In the early days of Qubes OS, for both cases, a block device (backed by a "
 "file in dom0 with a vfat filesystem on it) was attached to VM, file(s) "
@@ -50,26 +50,26 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfilecopy.rst:16
-#: 66f69599ff15432f82164f378ffbab4c
+#: 48bc6598944243d7b1ec394408dd7ef2
 msgid "This has the following disadvantages:"
 msgstr ""
 
 #: ../../../developer/services/qfilecopy.rst:18
-#: d56182a2c6dc40e59905440f461dc04d
+#: a6239da310344b4ca61d49780bbeb0c2
 msgid ""
 "performance - dom0 has to prepare and attach/detach block devices, which is "
 "slow because of hotplug scripts involvement."
 msgstr ""
 
 #: ../../../developer/services/qfilecopy.rst:20
-#: 706e796baf58485294975e5886b170da
+#: 7cdb742d6ac448e9967c03257062630d
 msgid ""
 "security - VM kernel parses partition table and filesystem metadata from the "
 "block device; they are controlled by (potentially untrusted) sender VM."
 msgstr ""
 
 #: ../../../developer/services/qfilecopy.rst:24
-#: a35b1c987d564136ac5d77a21531a61f
+#: d84defa4c07c4debb2e4e13319e770d4
 msgid ""
 "In modern Qubes OS releases, we have reimplemented interVM file copy using "
 "qrexec, which addresses the above mentioned disadvantages. Nowadays, even "
@@ -80,7 +80,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfilecopy.rst:26
-#: 72074216b2994c0f9e8bc4c03663904f
+#: 63e3bd11b1204a96b39a96ba2a35ce85
 msgid ""
 "The rpc action for regular file copy is *qubes.Filecopy*, the rpc client is "
 "named *qfile-agent*, the rpc server is named *qfile-unpacker*. For DispVM "
@@ -90,7 +90,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfilecopy.rst:28
-#: 8398b4e491f94631b187f109708a5ff4
+#: 9134e32815034b19add31f648eccdd63
 msgid ""
 "Being a rpc server, *qfile-unpacker* must be coded securely, as it processes "
 "potentially untrusted data format. Particularly, we do not want to use "

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-21 14:52+0000\n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,56 +18,56 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../../developer/services/qfileexchgd.rst:3
-#: f76b769b034e46a9a032a3da17a6d546
+#: 4e8c350e4754403da59ba8d47405f8a1
 msgid "Qfileexchgd (deprecated)"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:6
-#: 6c959fe853a249779bc9ba2fcb1f5dfe
+#: 1e56f69ae2d24194867af29c7610645e
 msgid "**This mechanism is obsolete as of Qubes Beta 1!**"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:8
-#: 8215ef51c2a84a7592c0aff607739998
+#: 5d614e733b0b40e3866b032130a9e4e0
 msgid "Please see this :doc:`page </developer/services/qfilecopy>` instead."
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:11
-#: 42cd058700ea466f9b152a419f97607e
+#: 2e181a46b8dd4f8f886e35808be91019
 msgid "Overview"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:14
-#: 34693809e2a9485d8705a88ccf655790
+#: 37db5db27372438d98290619202d36cc
 msgid ""
 "*qfilexchgd* is a dom0 daemon responsible for managing exchange of block "
 "devices (“virtual pendrives”) between VMs. It is used for"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:16
-#: e033288a5c1f4d70aafb7a1eeb3c2717
+#: ae49551e35db41a3b8f4bd92bb384a2b
 msgid "copying files between AppVMs"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:18
-#: 87ac5df7dc00455ab719d6cd2f7ce82f
+#: 087758dac71e4478a8158e03d189eb7c
 msgid "copying a single file between an AppVM and a DisposableVM"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:22
-#: 92d712aaf3064c54a75b8569752e7ad4
+#: 038cec63cefc4df599545ce298da25ae
 msgid ""
 "*qfilexchgd* is started after first *qubes_guid* has been started, so that "
 "it has access to X display in dom0 to present dialog messages."
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:24
-#: a4937a0c34bd4e5290d57f2820df788f
+#: a1e071f969f64fd2a3c8b0d79f8f614e
 msgid "*qfilexchgd* is event driven. The sources of events are:"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:26
-#: 3d13c8299ca54dada16dbd258f8cae6e
+#: c77d2dca54414dab9ef5e23206c0be0b
 msgid ""
 "trigger of xenstore watch for the changes in ``/local/domain`` xenstore "
 "hierarchy - to detect start/stop of VMs, and maintain vmname->vm_xid "
@@ -75,19 +75,19 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:28
-#: f81d1d8ca05b4e84b7bd807d9f3125d3
+#: cc33f263fee24f6190344abbdd6546a8
 msgid ""
 "trigger of xenstore watch for a change in ``/local/domain/domid/device/"
 "qpen`` key - VMs write to this key to request service from *qfilexchgd*"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:33
-#: d9a59b65c3b648b09edf7b056a1583f2
+#: c625af5d69bd4370b191cb863e22c2db
 msgid "Copying files between AppVMs"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:36
-#: 187e0038bcad4886ab70ea01856186cf
+#: ac2a992797fb48809cf581001ee7d210
 msgid ""
 "AppVM1 user runs *qvm-copy-to-vm* script (accessible from Dolphin file "
 "manager by right click on a file(s): :menuselection:`Actions->Send to VM`). "
@@ -98,14 +98,14 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:38
-#: d720ed2e5fc24d898dd9b4dc3fe30280
+#: aa0636ef8c3744188080787e95a695aa
 msgid ""
 "AppVM1 mounts ``/dev/xvdg`` on ``/mnt/outgoing`` and copies requested files "
 "there, then unmounts it."
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:40
-#: 748dd7d0d46a4fd2a479b7e2c507fa25
+#: 2c56fca327634f51a049d8e4fb01518b
 msgid ""
 "AppVM1 writes “send DestVM” request to its ``device/qpen`` xenstore key "
 "(calling */usr/lib/qubes/qubes_penctl send DestVM*). After getting "
@@ -114,7 +114,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:42
-#: 59c597f8da30487c9abce5fab1f5efad
+#: a90e15d9fc90479c8655230239bf90e1
 msgid ""
 "In DestVM, udev script for ``/dev/xvdh`` named *qubes_add_pendrive_script* "
 "(see ``/etc/udev/rules.d/qubes.rules``) mounts ``/dev/xvdh`` on ``/mnt/"
@@ -126,12 +126,12 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:47
-#: 143b574681404919a8ffc07f8781b902
+#: ff3b630417a34d0f94f9cd36429f9999
 msgid "Copying a single file between AppVM and a DisposableVM"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:50
-#: ade2d4ac6a2b4fcca2122df6dff6fe9c
+#: 021129127a12454ea7dec0b1b011ead2
 msgid ""
 "In order to minimize attack surface presented by necessity to process "
 "virtual pendrive metadata sent by (potentially compromised and malicious) "
@@ -140,7 +140,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:52
-#: 029161e6f338449e915daa4fcf66b606
+#: 8255c4875f05479981b4c3033b15662e
 msgid ""
 "User in AppVM1 runs *qvm-open-in-dvm* (accessible from Dolphin file manager "
 "by right click on a file: :menuselection:`Actions->Open in DisposableVM` "
@@ -148,39 +148,39 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:54
-#: 358e83a2395d4a6092e5e50320c39d2e
+#: 1306707ddb474be584fd59f2b71ab444
 msgid "gets a new ``/dev/xvdg`` (just as described in previous paragraph)"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:56
-#: fc90c16bad6842b68ebf38a03f4f914a
+#: bdae0a5e0b5c4271947f6c23224a5a1d
 msgid ""
 "computes a new unique transaction seq SEQ by incrementing ``/home/user/.dvm/"
 "seq`` contents,"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:58
-#: cb458a5accc64ac1bf8709858c25337d
+#: aa6efabb6cb7451394b87125d0be4b65
 msgid ""
 "writes the requested file name (say, /home/user/document.txt) to ``/home/"
 "user/.dvm/SEQ``"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:60
-#: f4a12a810a6946d298300ef84087ae8d
+#: e8a03708881e48e7a80cd21f24f5a9d4
 msgid ""
 "creates a dvm_header (see core.git/appvm/dvm.h) on ``/dev/xvdg``, followed "
 "by file contents"
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:62
-#: 82e8b499908a4b949c7d700fa73898c7
+#: cd7c5b4c2f2649ada476d6d12f1d8e72
 msgid ""
 "writes the “send disposable SEQ” command to its ``device/qpen`` xenstore key."
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:66
-#: 7c270410e30d401eadf3289867b0dee1
+#: 7c8c40fff6cf49bab4d69fc236d19d27
 msgid ""
 "*qfilexchgd* sees that “send” argument==“disposable”, and creates a new "
 "DisposableVM by calling */usr/lib/qubes/qubes_restore*. It adds the new "
@@ -190,7 +190,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:68
-#: 06dfc128799e406baf50abb3fec4605f
+#: 38f70e4394464484b0cfe4a5df66b7e3
 msgid ""
 "In DisposableVM, *qubes_add_pendrive_script* sees non-zero "
 "``qubes_transaction_seq`` key in xenstore, and instead processing the "
@@ -203,7 +203,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/services/qfileexchgd.rst:70
-#: 29f369daa3a04e338e874f7dbd5b8703
+#: cdd0c5e1a9c547f794e68223a20c486a
 msgid ""
 "In AppVM1, a new ``/dev/xvdh`` appears (because DisposableVM has sent it). "
 "*qubes_add_pendrive_script* sees non-zero ``qubes_transaction_seq`` key, and "
