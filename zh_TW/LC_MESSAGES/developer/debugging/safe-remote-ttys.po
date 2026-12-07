@@ -1,0 +1,131 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:3
+#: 9d0806168a9a4b6994d7cfd7d72a85a5
+msgid "Safe remote dom0 terminals"
+msgstr "安全的遠端 dom0 終端機"
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:6
+#: 3eb8298bd19149a8bba4cc080c690df5
+msgid ""
+"If you do not have working graphics in Dom0, then using a terminal can be "
+"quite annoying! This was the case for the author while trying to debug PCI-"
+"passthrough of a machine’s primary (only) GPU."
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:8
+#: a97e439c83ff4733b9ef6dc8ce5c2025
+msgid ""
+"Your first thought might be to just allow network access to Dom0, enable "
+"ssh, and connect in remotely. But, this gravely violates the Qubes security "
+"model."
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:10
+#: 96d5b13d74e045c085f87e2abbd510a5
+msgid ""
+"Instead, a better solution is to split the input and output paths of using a "
+"terminal. Use your normal keyboard for input, but have the output go to a "
+"remote machine in a unidirectional manner."
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:12
+#: 51f0482abcef4c3f8d91942a4d91de37
+msgid ""
+"To do this, we make use of script(1), qvm-run, and optionally your network "
+"transport of choice."
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:15
+#: 4ee636b00c95443fac778ebfabead8c5
+msgid "To a different VM"
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:18
+#: f8e7673172f54a4f9392eaf1151e1449
+msgid ""
+"As an example of forwarding terminal output to another VM on the same "
+"machine:"
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:29
+#: 3134072539eb40b7bca4027f20b82aef
+msgid "To a different machine"
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:32
+#: 086749cc8ab44938806f3131b547fce5
+msgid "In this case over SSH (from a network-connected VM):"
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:44
+#: c137b4cefa144509932640a1c76d5166
+msgid ""
+"Note that no data received over SSH is ever treated as terminal input in "
+"Dom0. The input path remains only from your trusted local keyboard."
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:47
+#: 7cb6a6a27bb9470295d583f8422440d3
+msgid "Multiple terminals"
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:50
+#: a42cdcfdc4544c8bb742d1f743b13e6b
+msgid ""
+"For multiple terminals, you may find it easier to just use tmux than to try "
+"to blindly switch to the correct window."
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:53
+#: bd0f19e7b90d4806a7bb6688c030126b
+msgid "Terminal size"
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:56
+#: 09a6329eda944acf901671dabade2675
+msgid ""
+"It is up to you to ensure the sizes of the local and remote terminal are the "
+"same, otherwise things may display incorrectly (especially in interactive "
+"programs). Depending on your shell, the size of your local (blind) terminal "
+"is likely stored in the ``$LINES`` and ``$COLUMNS`` variables."
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:66
+#: 9bdf8190e99046108938fd321b20d21a
+msgid "A note on serial consoles"
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:69
+#: 7712d603402d4f688b5154de29b8c91b
+msgid ""
+"If your machine has a serial console, you may with to use that, but note "
+"that a similar split-I/O model should be used to ensure Dom0 integrity. If "
+"you use the serial console as normal (via e.g. getty on ttyX, and logging in "
+"as normal), then the machine at the end of the serial cable could compromise "
+"your machine! Ideally, you would take input from your trusted keyboard, and "
+"only send the output over the serial cable via e.g. disabling getty and "
+"using:"
+msgstr ""
+
+#: ../../../developer/debugging/safe-remote-ttys.rst:77
+#: faed34a9385f42f38e778f1c8a04a5c3
+msgid "You don’t even need to connect the TX pin."
+msgstr ""

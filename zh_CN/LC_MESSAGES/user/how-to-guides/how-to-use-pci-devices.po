@@ -1,0 +1,332 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:3
+#: bd00d5261ab44ef98967e27be794af65
+msgid "How to use PCI devices"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:6
+#: 0a8fb476316a41128ee92518cfe994ee
+msgid ""
+"*This page is part of* :doc:`device handling in qubes </user/how-to-guides/"
+"how-to-use-devices>` *.*"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:8
+#: de388bdc9e694dc8b777083b75a8d3ba
+msgid ""
+"**Warning:** Only dom0 exposes PCI devices. Some of them are strictly "
+"required in dom0 (e.g., the host bridge). You may end up with an unusable "
+"system by attaching the wrong PCI device to a VM. PCI passthrough should be "
+"safe by default, but non-default options may be required. Please make sure "
+"you carefully read and understand the :ref:`security considerations <user/"
+"security-in-qubes/device-handling-security:pci security>` before deviating "
+"from default behavior."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:11
+#: b8d399894b8649ba90790d16baf550ec
+msgid "Introduction"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:14
+#: 38aa15cfe238403b8797f44696d73b42
+msgid ""
+"Unlike other devices (:doc:`USB </user/how-to-guides/how-to-use-usb-"
+"devices>`, :doc:`block </user/how-to-guides/how-to-use-block-storage-"
+"devices>`, mic), PCI devices need to be attached on VM-bootup. Similar to "
+"how you can’t attach a new sound-card after your computer booted (and expect "
+"it to work properly), attaching PCI devices to already booted VMs isn’t "
+"supported. Moreover, PCI devices can be attached only to VMs running in "
+"certain virtualization modes. See :ref:`FAQ: Which virtualization modes do "
+"VMs use? <introduction/faq:which virtualization modes do vms use?>`"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:16
+#: 36d1fb5be9ec474b803767e3b57cd8d1
+msgid ""
+"The Qubes installer attaches all network class controllers to ``sys-net`` "
+"and all USB controllers to ``sys-usb`` by default, if you chose to create "
+"the network and USB qube during install. While this covers most use cases, "
+"there are some occasions when you may want to manually attach one NIC to "
+"``sys-net`` and another to a custom NetVM, or have some other type of PCI "
+"controller you want to manually attach."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:18
+#: 1768127dd30244a590b63249a2c18b0a
+msgid ""
+"Some devices expose multiple functions with distinct BDF-numbers. Limits "
+"imposed by the PC and VT-d architectures may require all functions belonging "
+"to the same device to be attached to the same VM. This requirement can be "
+"dropped with the ``no-strict-reset`` option during attachment, bearing in "
+"mind the aforementioned :ref:`security considerations <user/security-in-"
+"qubes/device-handling-security:pci security>`. In the steps below, you can "
+"tell if this is needed if you see the BDF for the same device listed "
+"multiple times with only the number after the “.” changing."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:20
+#: a2f27210dc45455ab5c4e2d71a8266d4
+msgid ""
+"While PCI device can only be used by one powered on VM at a time, it *is* "
+"possible to *assign* the same device to more than one VM at a time. This "
+"means that you can use the device in one VM, shut that VM down, start up a "
+"different VM (to which the same device is now attached), then use the device "
+"in that VM. This can be useful if, for example, you have only one USB "
+"controller, but you have multiple security domains which all require the use "
+"of different USB devices."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:23
+#: c69e322bf7ce494a9c4065686b036f8d
+msgid "Attaching Devices Using the GUI"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:26
+#: f8010c6fb4c44ead84301b9e9e1a12eb
+msgid ""
+"The qube settings for a VM offers the “Devices”-tab. There you can attach "
+"PCI-devices to a qube."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:28
+#: 57685bf765ed42e7b2f9e70771c47def
+msgid "To reach the settings of any qube either"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:30
+#: abf87bbbbecc416492275308633f0754
+msgid ""
+"Press Alt+F3 to open the application finder, type in the VM name, select the "
+"|appmenu| ``[VM-name]: Qube Settings`` menu entry and press enter or click "
+"``Launch``!"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:155
+#: d3b17793c4024a23ac87b651586e8fb1
+msgid "appmenu"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:32
+#: 688b0fa6fff54effbaf1975d0b80e67d
+msgid ""
+"Select the VM in Qube Manager and click the settings-button or right-click "
+"the VM and select ``Qube settings``."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:34
+#: 7e61360ebfed4c169079b4a2f33817d7
+msgid ""
+"Click the Domain Manager, hover the VM you want to attach a device to and "
+"select “settings” in the additional menu. (only running VMs!)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:38
+#: 6069125201b542339a4781d015e4bea3
+msgid "Select the “Devices” tab on the top bar."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:40
+#: 840dcf771e6344c78b54bab676dc7450
+msgid ""
+"Select a device you want to attach to the qube and click the single arrow "
+"right! (``>``)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:42
+#: 475b20f905da4f60834c32351fa97c3c
+msgid ""
+"You’re done. If everything worked out, once the qube boots (or reboots if "
+"it’s running) it will start with the pci device attached."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:44
+#: 0379d20b57c746ebbd802a68929f9fa7
+msgid ""
+"In case it doesn’t work out, first try disabling memory-balancing in the "
+"settings (“Advanced” tab). If that doesn’t help, read on to learn how to "
+"disable the strict reset requirement!"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:49
+#: 0e72b9b8fbf7472aaaef0b6c783ad2f8
+msgid "``qvm-pci`` Usage"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:52
+#: c32e9a5d1f874fb3a0f7b68e1bda448e
+msgid ""
+"The ``qvm-pci`` tool allows PCI attachment and detachment. It’s a shortcut "
+"for :ref:`qvm-device pci <user/how-to-guides/how-to-use-devices:general "
+"qubes devices widget behavior and handling>`."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:54
+#: 6b1e8a91dfd9426ca901e2079219384c
+msgid ""
+"To figure out what device to attach, first list the available PCI devices by "
+"running (as user) in dom0:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:62
+#: 4a574896b2df4408b7fcca8fc682f0f5
+msgid ""
+"This will show you the ``backend:BDF`` (Bus_Device.Function) address of each "
+"PCI device. It will look something like ``dom0:00_1a.0``. Once you’ve found "
+"the address of the device you want to attach, then attach it like this:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:70
+#: 30070d2819ce4a44ab32f8bfede5fa10
+msgid ""
+"Since PCI devices have to be attached on bootup, attaching has to happen "
+"with the ``--persistant`` option."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:72
+#: a4297450773147e9ab6764f2403fdf0a
+msgid ""
+"For example, if ``00_1a.0`` is the BDF of the device you want to attach to "
+"the “work” domain, you would do this:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:81
+#: 13eb62f02c8744dbbf574a83310561e6
+msgid "Possible Issues"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:84
+#: 8fc8adaa2ba44d4687c3c335d76ab347
+msgid ""
+"Visit the :doc:`PCI Troubleshooting guide </user/troubleshooting/pci-"
+"troubleshooting>` to see issues that may arise due to PCI devices and how to "
+"troubleshoot them."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:87
+#: 7a61d7226805427d8605a9e965a464d2
+msgid "Additional Attach Options"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:90
+#: 2385bcb0b039497f9952773fd29f936b
+msgid ""
+"Attaching a PCI device through the commandline offers additional options, "
+"specifiable via the ``--option``/``-o`` option. (Yes, confusing wording, "
+"there’s an `issue for that <https://github.com/QubesOS/qubes-issues/issues/"
+"4530>`__.)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:92
+#: 16897c7e5e584c88976837121cce111d
+msgid ""
+"``qvm-pci`` exposes two additional options. Both are intended to fix device "
+"or driver specific issues, but both come with :ref:`heavy security "
+"implications <user/security-in-qubes/device-handling-security:pci "
+"security>`! **Make sure you understand them before continuing!**"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:95
+#: 58c90ebda8284bd0a6b812f65cda7ff7
+msgid "no-strict-reset"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:98
+#: 8813c83a96c243d2b3600cbfd9cb16a0
+msgid ""
+"Do not require PCI device to be reset before attaching it to another VM. "
+"This may leak usage data even without malicious intent!"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:100
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:114
+#: 9ca7c495cff94d95b4739caf6670982f 5e043bfd9acc4eea984176b92798cb1c
+msgid "usage example:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:109
+#: 26387f10b07e42639dfc33b3da88ba29
+msgid "permissive"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:112
+#: 95156c8be82640ab8b2c88a750dea7b8
+msgid ""
+"Allow write access to full PCI config space instead of whitelisted "
+"registers. This increases attack surface and possibility of `side channel "
+"attacks <https://en.wikipedia.org/wiki/Side-channel_attack>`__."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:123
+#: bce3b26b661540a185d5df66d520370f
+msgid "Bringing PCI Devices Back to dom0"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:126
+#: 4d120eed50194a54a9e008c674a5c9b9
+msgid ""
+"By default, when a device is detached from a VM (or when a VM with an "
+"attached PCI device is shut down), the device is *not* automatically "
+"attached back to dom0."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:128
+#: 757a044f4364449890f79f8dac4cbb09
+msgid "This is an intended feature."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:130
+#: e47005ce0c6a4715a3003f63fdcd1447
+msgid ""
+"A device which was previously attached to a VM less trusted than dom0 "
+"(which, in Qubes, is *all* of them) could attack dom0 if it were "
+"automatically reattached there."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:132
+#: 94b7f78445784926b9fdac6dc022f526
+msgid "In order to re-enable the device in dom0, either:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:134
+#: 528892cf44104da2b507485c45abb111
+msgid "Reboot the physical machine. (Best practice)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:138
+#: defb2f42a2c94b30af9f0517198f9e4e
+msgid "or"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:140
+#: e9dd2d0b4eac44759f6d73450881e523
+msgid ""
+"Go to the sysfs (``/sys/bus/pci``), find the right device, detach it from "
+"the pciback driver, and attach it back to the original driver. Replace "
+"``<BDF>`` with your full device, for example ``0000:00:1c.2``:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-pci-devices.rst:153
+#: cab84be19d9c4ff591d9d1cb5ea8ca54
+msgid ""
+"It is **strongly discouraged to reattach PCI devices to dom0**, especially "
+"if they don’t support resetting!"
+msgstr ""

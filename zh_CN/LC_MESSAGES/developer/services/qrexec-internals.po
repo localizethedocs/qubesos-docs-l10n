@@ -1,0 +1,732 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/services/qrexec-internals.rst:3
+#: c2d3105dbd0d415e86c8c581b7ba3fcb
+msgid "Qrexec: Qubes RPC internals"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:6
+#: b0481ccf780f4fcfbd7ebcaac4f175d6
+msgid ""
+"(*This page details the current implementation of qrexec (qrexec3). "
+"A* :doc:`general introduction </developer/services/qrexec>` *to qrexec is "
+"also available. For the implementation of qrexec2, see* :ref:`here "
+"<developer/services/qrexec2:qubes rpc internals>` *.*)"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:8
+#: 66430cb2f0784be292b74c4edd6c787e
+msgid ""
+"The qrexec framework consists of a number of processes communicating with "
+"each other using a common IPC protocol, described in detail below."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:10
+#: 4a5785f65f104ad4a3381eda8f25cf0f
+msgid ""
+"Components residing in the same domain (``qrexec-client-vm`` to ``qrexec-"
+"agent``, ``qrexec-client`` to ``qrexec-daemon``) use local sockets as the "
+"underlying transport medium. Components in separate domains (``qrexec-"
+"daemon`` to ``qrexec-agent``, data channel between ``qrexec-agent(s)``) use "
+"vchan links. Because of `vchan limitation <https://github.com/qubesos/qubes-"
+"issues/issues/951>`__, it is not possible to establish qrexec connection "
+"back to the source domain."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:13
+#: 665ae15612a94a16b4b5573473e06be7
+msgid "Dom0 tools implementation"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:16
+#: 4a03486f27b54d299340956311d08ffd
+msgid ""
+"The following programs handle parts of the framework: sending and receiving "
+"requests, verifying permissions, and administering connections. These tools "
+"are not designed to be used by users directly."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:19
+#: 52d00d9c8a864fe7acae27897f85bd11
+msgid "qrexec-daemon"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:22
+#: 7419faf9800040cbb76830e011db20c2
+msgid "``/usr/sbin/qrexec-daemon``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:24
+#: d4a4965000674b51ae2f2319a9d1bc15
+msgid ""
+"One instance is required for every active domain. ``qrexec-daemon`` is "
+"responsible for both:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:26
+#: 7c180773471c442fb2e9a20385f6c95c
+msgid ""
+"handling execution and service requests from **dom0** (source: ``qrexec-"
+"client``); and"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:28
+#: 0694d0ef60fc4d50a9879e35a3b42f72
+msgid ""
+"handling service requests from the associated domain (source: ``qrexec-"
+"client-vm``, then ``qrexec-agent``)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:32
+#: ../../../developer/services/qrexec-internals.rst:52
+#: ../../../developer/services/qrexec-internals.rst:94
+#: ba914c3413054ce1865deb45f908e52b 9b8bda7573a445658c06678ce7e4534a
+#: b263844907d54ee482dae6923d6c4768
+msgid "Command line usage:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:34
+#: ff7ce5466f5c4729ac947b9b61e3498e
+msgid "``qrexec-daemon domain-id domain-name [default user]``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:36
+#: 574ac70a909f42e2a301bd3c0f92920f
+msgid "``domain-id``: Numeric Qubes ID assigned to the associated domain."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:38
+#: 22c3e95841c94ebf846285d5a157e709
+msgid "``domain-name``: Associated domain name."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:40
+#: 12f16cf7b7a24aabb2476a6fc5bd833a
+msgid ""
+"``default user``: Optional. If passed, ``qrexec-daemon`` uses this user as "
+"default for all execution requests that don’t specify one."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:45
+#: 39dca03557124ce88223344378c3c304
+msgid "qrexec-client"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:48
+#: f933da028bd8443a8cd74099c156d9be
+msgid "``/usr/bin/qrexec-client``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:50
+#: 93790442285c48c9a8e008eb35b0070c
+msgid "Used to pass execution and service requests to ``qrexec-daemon``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:54
+#: bc36dcf8c1a8454187bf042498aacff8
+msgid ""
+"``-d target-domain-name``: Specifies the target for the execution/service "
+"request."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:56
+#: e8ed97cf231a4a8dbfbb7dcc5fde2112
+msgid ""
+"``-l local-program``: Optional. If present, ``local-program`` is executed "
+"and its stdout/stdin are used when sending/receiving data to/from the remote "
+"peer."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:58
+#: cf9e5724271445ef99f42f3271a46ace
+msgid ""
+"``-e``: Optional. If present, stdout/stdin are not connected to the remote "
+"peer. Only process creation status code is received."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:60
+#: 9796f1bea62c4518b08599fbba9bfe61
+msgid ""
+"``-c <request-id,src-domain-name,src-domain-id>``: used for connecting a VM-"
+"VM service request by ``qrexec-policy``. Details described below in the "
+"service example."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:62
+#: 812018a31f19444eacb91932c0da2937
+msgid ""
+"``cmdline``: Command line to pass to ``qrexec-daemon`` as the execution/"
+"service request. Service request format is described below in the service "
+"example."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:67
+#: 1cd469483e1f4bcc8d253a3724ff6d7b
+msgid "VM tools implementation"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:71
+#: b308eee740e9475bbf829634d344c75f
+msgid "qrexec-agent"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:74
+#: f404b263e13a4b6cb5992f6377da1401
+msgid "``/usr/lib/qubes/qrexec-agent``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:76
+#: 11455cb967af45e2820a0ac0d98cd022
+msgid "One instance runs in each active domain. Responsible for:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:78
+#: 1790bf29a21d4e3d817151c38321780d
+msgid ""
+"Handling service requests from ``qrexec-client-vm`` and passing them to "
+"connected ``qrexec-daemon`` in dom0."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:80
+#: 3950038f815d4bba85f8a7ed616cee12
+msgid "Executing associated ``qrexec-daemon`` execution/service requests."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:84
+#: 0f35181c27454207830761c29873a849
+msgid "The ``qrexec-agent`` command takes no parameters."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:87
+#: 395773244f524c98931f6815ffec9705
+msgid "qrexec-client-vm"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:90
+#: 9b6dd1a1bb6c4067bf6b133da5bdbc9b
+msgid "``/usr/bin/qrexec-client-vm``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:92
+#: a926b72c41b04864af32b0a1ff2319ec
+msgid ""
+"Runs in an active domain. Used to pass service requests to ``qrexec-agent``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:96
+#: 05632df92cd049ac9f91f7142d087ce1
+msgid ""
+"``qrexec-client-vm target-domain-name service-name local-program [local "
+"program arguments]``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:98
+#: f5f32b908ed04f7e80f020248a935400
+msgid ""
+"``target-domain-name``: Target domain for the service request. Source is the "
+"current domain."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:100
+#: 18cf54bbbacd4fcc8fbcdaff533f98a3
+msgid "``service-name``: Requested service name."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:102
+#: 1dfaaf35dc96418cb0f49e99bc76cf3f
+msgid ""
+"``local-program``: ``local-program`` is executed locally and its stdin/"
+"stdout are connected to the remote service endpoint."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:107
+#: 8737eb86fa704d04becb8fe1768f1ecd
+msgid "Qrexec protocol details"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:110
+#: ef032457f061400994aafc9b9404f7c8
+msgid ""
+"The qrexec protocol is message-based. All messages share a common header "
+"followed by an optional data packet."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:121
+#: 40b1d049e5bb4368a443803d80484c57
+msgid ""
+"When two peers establish connection, the server sends ``MSG_HELLO`` followed "
+"by ``peer_info`` struct:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:130
+#: 4e55b5b05e584247b784105426a994a8
+msgid ""
+"The client then should reply with its own ``MSG_HELLO`` and ``peer_info``. "
+"The lower of two versions define protocol used for this connection. If "
+"either side does not support this version, the connection is closed."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:132
+#: c6a1e2ea6c94439597a6f75575973c64
+msgid ""
+"Details of all possible use cases and the messages involved are described "
+"below."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:135
+#: e4f014ac0b15462c8efde89581c79e95
+msgid "dom0: request execution of ``cmd`` in domX"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:138
+#: 8d36b568e6264a44a1e3f754ef4ea735
+msgid "qrexec internals diagram dom0-vm"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:143
+#: daf3631970de4474824ccf23dec26964
+msgid "**dom0**: ``qrexec-client`` is invoked in **dom0** as follows:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:151
+#: 449b02baa4e6463c9476bb34aac5e468
+msgid ""
+"(If ``local_program`` is set, ``qrexec-client`` executes it and uses that "
+"child’s stdin/stdout in place of its own when exchanging data with ``qrexec-"
+"agent`` later.)"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:153
+#: e4eeff350d464b868218ce995f09f350
+msgid ""
+"``qrexec-client`` translates that request into a ``MSG_EXEC_CMDLINE`` "
+"message sent to ``qrexec-daemon``, with ``connect_domain`` set to 0 (connect "
+"to **dom0**) and ``connect_port`` also set to 0 (allocate a port)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:157
+#: 29074360108445439eb0668ccc7101a2
+msgid ""
+"**dom0**: ``qrexec-daemon`` allocates a free port (in this case 513), and "
+"sends a ``MSG_EXEC_CMDLINE`` back to the client with connection parameters "
+"(**domX** and 513) and with command field empty."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:159
+#: 097fa228ed604aec9efa8b72fc4a055c
+msgid ""
+"``qrexec-client`` disconnects from the daemon, starts a vchan server on port "
+"513 and awaits connection."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:161
+#: 0e034af8e45f463c9ebc34381da6d99d
+msgid ""
+"Then, ``qrexec-daemon`` passes on the request as ``MSG_EXEC_CMDLINE`` "
+"message to the ``qrexec-agent`` running in **domX**. In this case, the "
+"connection parameters are **dom0** and 513."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:165
+#: 9766dc544d5f4e40b6514c35e2ac6830
+msgid ""
+"**domX**: ``qrexec-agent`` receives ``MSG_EXEC_CMDLINE``, and starts the "
+"command (``user:cmd``, or ``cmd`` as user ``user``). If possible, this is "
+"actually delegated to a separate server (``qrexec-fork-server``) also "
+"running on domX."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:167
+#: a1bb224a005c460cbfb0f326572c4d98
+msgid ""
+"After starting the command, ``qrexec-fork-server`` connects to ``qrexec-"
+"client`` in **dom0** over the provided vchan port 513."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:171
+#: 344685b248d34c95912d5c1e5188cd2a
+msgid ""
+"Data is forwarded between the ``qrexec-client`` in **dom0** and the command "
+"executed in **domX** using ``MSG_DATA_STDIN``, ``MSG_DATA_STDOUT`` and "
+"``MSG_DATA_STDERR``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:173
+#: 924719d827d44e4cb6b0dd578a2e3aa8
+msgid ""
+"Empty messages (with data ``len`` field set to 0 in ``msg_header``) are an "
+"EOF marker. Peer receiving such message should close the associated input/"
+"output pipe."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:175
+#: 7d06e4cb89524657b3ad7ede968f708b
+msgid ""
+"When ``cmd`` terminates, **domX**’s ``qrexec-fork-server`` sends "
+"``MSG_DATA_EXIT_CODE`` header to ``qrexec-client`` followed by the exit code "
+"(**int**)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:182
+#: 7442d5e346094530b2e95d4a56dec8b4
+msgid "domX: request execution of service ``admin.Service`` in dom0"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:185
+#: 492ea2b6304144a19d5af05d9885c384
+msgid "qrexec internals diagram vm-dom0"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:190
+#: ../../../developer/services/qrexec-internals.rst:259
+#: ec7d58c2f501433c9d85f66a9d2ce2b0 49877a8928674192a4fb921cd0c37b1d
+msgid "**domX**: ``qrexec-client-vm`` is invoked as follows:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:198
+#: ../../../developer/services/qrexec-internals.rst:267
+#: 94ba7ef553fc453c9eda93b17724cf5a f57018e0c3834bf49669cd55ead181a6
+msgid ""
+"(If ``local_program`` is set, it will be executed in **domX** and connected "
+"to the remote command’s stdin/stdout)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:200
+#: ea674e1786054ac683d8d5313fbfc80b
+msgid ""
+"``qrexec-client-vm`` connects to ``qrexec-agent`` and requests service "
+"execution (``admin.Service``) in **dom0**."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:202
+#: 43a29906bd4a4a5db80ccd86131ea5fe
+msgid ""
+"``qrexec-agent`` assigns an internal identifier to the request. It’s based "
+"on a file descriptor of the connected ``qrexec-client-vm``: in this case, "
+"``SOCKET11``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:204
+#: 229c4b3ce0774762a90826b86e665801
+msgid ""
+"``qrexec-agent`` forwards the request (``MSG_TRIGGER_SERVICE3``) to its "
+"corresponding ``qrexec-daemon`` running in dom0."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:208
+#: e4038807d0ac472ca6fc57c95448280a
+msgid ""
+"**dom0**: ``qrexec-daemon`` receives the request and triggers ``qrexec-"
+"policy`` program, passing all necessary parameters: source domain **domX**, "
+"target domain **dom0**, service ``admin.Service`` and identifier "
+"``SOCKET11``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:210
+#: 57da9cad5c7d4de0819c27d572b4b2e4
+msgid ""
+"``qrexec-policy`` evaluates if the RPC should be allowed or denied, possibly "
+"also launching a GUI confirmation prompt."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:212
+#: 1b02f10c748049bfa63e672c654d15d1
+msgid ""
+"(If the RPC is denied, it returns with exit code 1, in which case ``qrexec-"
+"daemon`` sends a ``MSG_SERVICE_REFUSED`` back)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:216
+#: ../../../developer/services/qrexec-internals.rst:277
+#: 05ae26ff45e84c1bb5c0349a3e2009fd b94c80d0e5c54ed984a4a826e66e5420
+msgid ""
+"**dom0**: If the RPC is allowed, ``qrexec-policy`` will launch a ``qrexec-"
+"client`` with the right command:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:224
+#: ../../../developer/services/qrexec-internals.rst:285
+#: 96b87cd6fcd54893a4be0128ce5d9bfa 0a32238d76e44169b67e0ecace2cf495
+msgid ""
+"The ``-c domX,X,SOCKET11`` are parameters indicating how connect back to "
+"**domX** and pass its input/output."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:226
+#: 1ce99a997e804d24bcf945edb5159b9c
+msgid ""
+"The command parameter describes the RPC call: it contains service name "
+"(``admin.Service``), source domain (``domX``) and target description (``name "
+"dom0``, could also be e.g. ``keyword @dispvm``). The target description is "
+"important in case the original target wasn’t dom0, but the service is "
+"executing in dom0."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:228
+#: ca77dee397ee44959f6fda8f23756f20
+msgid ""
+"``qrexec-client`` connects to a ``qrexec-daemon`` for **domX** and sends a "
+"``MSG_SERVICE_CONNECT`` with connection parameters (**dom0**, and port 0, "
+"indicating a port should be allocated) and request identifier (``SOCKET11``)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:230
+#: adba05867e8e43a2acaba3134a94846b
+msgid ""
+"``qrexec-daemon`` allocates a free port (513) and sends back connection "
+"parameters to ``qrexec-client`` (**domX** port 513)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:232
+#: 005de3b9e78c41e4b53b829e069ccc1d
+msgid ""
+"``qrexec-client`` starts the command, and tries to connect to **domX** over "
+"the provided port 513."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:234
+#: e5347bb314644051a15c59b7efd081ca
+msgid ""
+"Then, ``qrexec-daemon`` forwards the connection request "
+"(``MSG_SERVICE_CONNECT``) to ``qrexec-agent`` running in **domX**, with the "
+"right parameters (**dom0** port 513, request ``SOCKET11``)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:238
+#: b14c3de70d5b47e7ac9655b76939b6e5
+msgid ""
+"**dom0**: Because the command has the form ``QUBESRPC: ...``, it is started "
+"through the ``qubes-rpc-multiplexer`` program with the provided parameters "
+"(``admin.Service domX name dom0``). That program finds and executes the "
+"necessary script in ``/etc/qubes-rpc/``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:240
+#: ba81da9e9e8f4230804b06b14beeadb7
+msgid ""
+"**domX**: ``qrexec-agent`` receives the ``MSG_SERVICE_CONNECT`` and passes "
+"the connection parameters back to the connected ``qrexec-client-vm``. It "
+"identifies the ``qrexec-client-vm`` by the request identifier (``SOCKET11`` "
+"means file descriptor 11)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:242
+#: e336379418934b5d923a5049b47ef808
+msgid ""
+"``qrexec-client-vm`` starts a vchan server on 513 and receives a connection "
+"from ``qrexec-client``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:246
+#: 628b756eb7b04f2baefe81e2b0140b49
+msgid ""
+"Data is forwarded between **dom0** and **domX** as in the previous example "
+"(dom0-VM)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:251
+#: 16b7fe5ed8f3425fabd8ae8de28c742c
+msgid "domX: invoke execution of qubes service ``qubes.Service`` in domY"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:254
+#: e02e2408d3fd46f794fb031dbe16d2fa
+msgid "qrexec internals diagram vm-vm"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:271
+#: 9ab22f89a1734521b7bb6083f2bf2b80
+msgid ""
+"The request is forwarded as ``MSG_TRIGGER_SERVICE3`` to ``qrexec-daemon`` "
+"running in **dom0**, then to ``qrexec-policy``, then (if allowed) to "
+"``qrexec-client``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:273
+#: 9baa8788314d4ecfb420b460a782cc26
+msgid "This is the same as in the previous example (VM-dom0)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:287
+#: 528f3db983324f0e82c41733859107ea
+msgid ""
+"The command parameter describes the service call: it contains the username "
+"(or ``DEFAULT``), service name (``qubes.Service``) and source domain "
+"(``domX``)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:289
+#: 6bbe8ebd57144062991ad00ea4faa5a3
+msgid ""
+"``qrexec-client`` will then send a ``MSG_EXEC_CMDLINE`` message to ``qrexec-"
+"daemon`` for **domY**. The message will be with port number 0, requesting "
+"port allocation."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:291
+#: 1897735187f2483996229d720d565fd3
+msgid ""
+"``qrexec-daemon`` for **domY** will allocate a port (513) and send it back. "
+"It will also send a ``MSG_EXEC_CMDLINE`` to its corresponding agent. (It "
+"will also translate ``DEFAULT`` to the configured default username)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:293
+#: d1317cb5258b46db8d1a9d85e6ebbf34
+msgid ""
+"Then, ``qrexec-client`` will also send ``MSG_SERVICE_CONNECT`` message to "
+"**domX**’s agent, indicating that it should connect to **domY** over port "
+"513."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:295
+#: a6ed8cb57baf4783a7136570c5e7f0c8
+msgid ""
+"Having notified both domains about a connection, ``qrexec-client`` now exits."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:299
+#: 218f9532c3f0415b806011edf5575038
+msgid ""
+"**domX**: ``qrexec-agent`` receives a ``MSG_SERVICE_CONNECT`` with "
+"connection parameters (**domY** port 513) and request identifier "
+"(``SOCKET11``). It sends the connection parameters back to the right "
+"``qrexec-client-vm``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:301
+#: 83d1d0abba024faabcb44eddb9f418e4
+msgid ""
+"``qrexec-client-vm`` starts a vchan server on port 513. note that this is "
+"different than in the other examples: ``MSG_SERVICE_CONNECT`` means you "
+"should start a server, ``MSG_EXEC_CMDLINE`` means you should start a client."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:305
+#: 5526afea790f496d8de940a57be13669
+msgid ""
+"**domY**: ``qrexec-agent`` receives a ``MSG_EXEC_CMDLINE`` with the command "
+"to execute (``user:QUBESRPC...``) and connection parameters (**domX** port "
+"513)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:307
+#: a7da8f7fcc0d494391b8d1cbd230fe4f
+msgid ""
+"It forwards the request to ``qrexec-fork-server``, which handles the command "
+"and connects to **domX** over the provided port."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:309
+#: b6910d9d479c4a6190ffcf0907e9e44f
+msgid ""
+"Because the command is of the form ``QUBESRPC ...``, ``qrexec-fork-server`` "
+"starts it using ``qubes-rpc-multiplexer`` program, which finds and executes "
+"the necessary script in ``/etc/qubes-rpc/``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:313
+#: da96827979124b46ac3565cf04cf4b3d
+msgid ""
+"After that, the data is passed between **domX** and **domY** as in the "
+"previous examples (dom0-VM, VM-dom0)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:318
+#: 8d2d15c774dd4560a385106d6ecb8859
+msgid "``qrexec-policy`` implementation"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:321
+#: 46842262522944d2b05b96753bf96841
+msgid ""
+"``qrexec-policy`` is a mechanism for evaluating whether an RPC call should "
+"be allowed. For introduction, see :ref:`Qubes RPC administration <developer/"
+"services/qrexec:qubes rpc administration>`."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:324
+#: d10bf03e41954c89acb1d48f95fc115f
+msgid "``qrexec-policy-daemon``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:327
+#: eacec86dd19743a4b5ece43c4756cfd8
+msgid ""
+"This is a service running in dom0. It is called by ``qrexec-daemon`` and is "
+"responsible for evaluating the request and possibly launching an action."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:329
+#: cc05ca639da1404e8033e08ecdb96b06
+msgid ""
+"The daemon listens on a socket (``/var/run/qubes/policy.sock``). It accepts "
+"requests in the format described in `qrexec-policy-daemon.rst <https://"
+"github.com/QubesOS/qubes-core-qrexec/blob/master/doc/qrexec-policy-"
+"daemon.rst>`__ and replies with ``result=allow/deny``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:331
+#: ba48ec1e8f77468e8e2c331aae5bd935
+msgid ""
+"A standalone version is called ``qrexec-policy-exec`` and is available as a "
+"fallback."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:334
+#: a4222b2976cf46baae65bddeda4af4ec
+msgid "``qrexec-policy-agent``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:337
+#: c658269352f94f21927ccffd4f7ce78b
+msgid ""
+"This is a service running in the GuiVM. It is called by ``qrexec-policy-"
+"daemon`` in order to display prompts and notifications to the user."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:339
+#: 34a95658ad084a6c8e40d4d846851c8d
+msgid ""
+"It is a :doc:`socket-based Qubes RPC service </developer/services/qrexec-"
+"socket-services>`. Requests are in JSON format, and response is simple ASCII."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:341
+#: b7047c7559ad49ec8207dbfbc3f7e171
+msgid "There are two endpoints:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:343
+#: 81deb4599a474e008d2385244a50e40a
+msgid "``policy.Ask`` - ask the user about whether to execute a given action"
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:345
+#: 232cb6ecd6f8410cb914528cc600daea
+msgid "``policy.Notify`` - notify the user about an action."
+msgstr ""
+
+#: ../../../developer/services/qrexec-internals.rst:349
+#: 717d816f160b496380efd44d29389ff6
+msgid ""
+"See `qrexec-policy-agent.md <https://github.com/QubesOS/qubes-core-qrexec/"
+"blob/master/doc/qrexec-policy-agent.md>`__ for protocol details."
+msgstr ""

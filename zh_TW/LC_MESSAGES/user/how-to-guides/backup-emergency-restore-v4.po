@@ -1,0 +1,273 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:3
+#: 9653c9e2bd114c54ad6bba75c53e01a6
+msgid "Emergency backup recovery (v4)"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:6
+#: 1e221db979f742e6af107207ceb9512c
+msgid ""
+"This page describes how to perform an emergency restore of a backup created "
+"on Qubes R4.X (which uses backup format version 4)."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:8
+#: edff211d51144bf6bbc26c9f5f3d2037
+msgid ""
+"The Qubes backup system is designed with emergency disaster recovery in "
+"mind. No special Qubes-specific tools are required to access data backed up "
+"by Qubes. In the event a Qubes system is unavailable, you can access your "
+"data on any GNU/Linux system by following the instructions on this page."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:10
+#: c2b4bae86c2e42ce946a244ade590711
+msgid ""
+"**Important:** You may wish to store a copy of these instructions with your "
+"Qubes backups. All Qubes documentation, including this page, is available in "
+"plain text format in the `qubes-doc <https://github.com/QubesOS/qubes-"
+"doc>`__ Git repository."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:13
+#: e905027c0d384bc7b6ccc75ebd36977c
+msgid "Required ``scrypt`` utility"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:16
+#: 79af0f54d6694018904f5641ab98818c
+msgid ""
+"In Qubes 4.X, backups are encrypted and integrity-protected with `scrypt "
+"<https://www.tarsnap.com/scrypt.html>`__. You will need a copy of this "
+"utility in order to access your data. Since ``scrypt`` is not pre-installed "
+"on every GNU/Linux system, it is strongly recommended that you store a copy "
+"of it with your backups. If your distribution has ``scrypt`` packaged (e.g., "
+"Debian), you can install the package in the standard way using your "
+"distribution’s package manager. Otherwise, you’ll need to obtain a compiled "
+"binary (instructions below) or compile the program from source yourself. "
+"(Don’t forget to :doc:`verify signatures </project-security/verifying-"
+"signatures>` first!) Note that versions of ``scrypt`` up to 1.2.0 "
+"(inclusive) do not support the ``-P`` option for easier scripting, which "
+"means you’ll need to enter the passphrase for each file separately, instead "
+"of using ``echo ... | scrypt``."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:18
+#: 0948c50c13874321966c43401ec96dd3
+msgid ""
+"Here are instructions for obtaining a compiled ``scrypt`` binary. This "
+"example uses an RPM-based system (Fedora), but the same general procedure "
+"should work on any GNU/Linux system."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:20
+#: 074f2c60134e42a4ab00f0e2140bcca5
+msgid ""
+"If you’re not on Qubes 4.X, :ref:`import and authenticate the Release 4 "
+"Signing Key <project-security/verifying-signatures:how to import and "
+"authenticate release signing keys>`."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:28
+#: 6df34ec909594d28bb44ad3daed09829
+msgid "Download the ``scrypt`` RPM."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:35
+#: b6fd016db0ec42c1bd46940020ac208f
+msgid "Or, if that doesn’t work:"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:43
+#: 2ac40ed1566541159f324c9e5ba304a4
+msgid "Verify the signature on the ``scrypt`` RPM."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:51
+#: a648f556cce1438195da2cf1ca187bd9
+msgid ""
+"The message ``digests signatures OK`` means that both the digest (i.e., the "
+"output of a hash function) and PGP signature verification were successful."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:53
+#: 33b325e378fb413da99972e2bc3a0b31
+msgid "Install ``rpmdevtools``."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:61
+#: 59cf5876380f4eb48361ae2e5bc6cf4a
+msgid ""
+"Extract the ``scrypt`` binary from the RPM and make it conveniently "
+"available."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:73
+#: 7b606a495ef240a88eeb3f62a4b9edd0
+msgid "Emergency recovery instructions"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:76
+#: 7ec4bcfa08834f4899181f4058878492
+msgid ""
+"**Note:** In the following example, the backup file is both *encrypted* and "
+"*compressed*."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:78
+#: c82b703ae2fd4f1bb95b0960995cb02a
+msgid "Untar the backup metadata from the main backup file."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:90
+#: f3ccaad9f8a64245b6e47430405ade75
+msgid ""
+"Set the backup passphrase environment variable. While this isn’t strictly "
+"required, it will be handy later and will avoid saving the passphrase in the "
+"shell’s history."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:97
+#: 4c2b6aa0d5624a9ca7b71b2f593878a0
+msgid ""
+"Type in your passphrase (it will be visible on screen!) and press Enter."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:99
+#: 44c753ef221d4fda8be27d1ef1305a38
+msgid ""
+"Verify the integrity of ``backup-header`` using ``backup-header.hmac`` (an "
+"encrypted *and integrity protected* version of ``backup-header``)."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:110
+#: eaf83d7493494b83b6677d86bd439fbb
+msgid ""
+"**Note:** If this command fails, it may be that the backup was tampered with "
+"or is in a different format. In the latter case, look inside ``backup-"
+"header`` at the ``version`` field. If it contains a value other than "
+"``version=4``, go to the instructions for that format version:"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:112
+#: 2e9350ad92eb4154a4c324a886f899d8
+msgid ""
+":doc:`Emergency Backup Recovery without Qubes (v2) </user/how-to-guides/"
+"backup-emergency-restore-v2>`"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:114
+#: 18a5fd773a3943bbba5227711bdc50e7
+msgid ""
+":doc:`Emergency Backup Recovery without Qubes (v3) </user/how-to-guides/"
+"backup-emergency-restore-v3>`"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:118
+#: 58be428299a640ed99a9529b71180891
+msgid "Read ``backup-header``."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:132
+#: 8401f36b08bd45d9b49c5a21146e391b
+msgid ""
+"Set ``backup_id`` to the value in the last line of ``backup-header``. (Note "
+"that there is a hyphen in ``backup-id`` in the file, whereas there is an "
+"underscore in ``backup_id`` in the variable you’re setting.)"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:140
+#: a5cf3ebf65774936bbf447b14cb3aa9a
+msgid "Verify and decrypt, decompress, and extract the ``qubes.xml`` file."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:150
+#: 96af4ae87f1d4fb19f530b86d2df9284
+msgid ""
+"If this pipeline fails, it is likely that the backup is corrupted or has "
+"been tampered with."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:152
+#: ded4eae0cacb4fecb1e7785e328835b8
+msgid ""
+"**Note:** If your backup was compressed with a program other than ``gzip``, "
+"you must substitute the correct compression program in the command above. "
+"This information is contained in ``backup-header`` (see step 4). For "
+"example, if your backup is compressed with ``bzip2``, use ``bzip2 -d`` "
+"instead of ``gzip -d`` in the command above. You might need to install a "
+"package of the same name (in this example, ``bzip2``) through your "
+"distribution’s package manager."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:156
+#: 9a0405f1331c49fcb5dfc31cb7a85a2c
+msgid ""
+"Search inside of the ``qubes.xml`` file for the ``backup-path`` of the qube "
+"whose data you wish to restore. If you install the ``xmlstarlet`` package, "
+"the following command will convert ``qubes.xml`` to a friendlier listing for "
+"this purpose:"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:183
+#: 7e4b119861114bbcb0e4a3660b57c2b9
+msgid ""
+"The example output above shows that the backup file includes a qube named "
+"``personal`` and a qube named ``vault``, with ``backup-path`` values of "
+"``vm123/`` and ``vm321/`` respectively. (Every other listed qube was not "
+"selected to be included in the backup file.) Use the corresponding value to "
+"untar the necessary data files of the qube:"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:191
+#: 8b261270f21c451b8a196b73417a0643
+msgid "Verify and decrypt the backed up data, decompress it, and extract it."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:202
+#: 190304586df34b8bafd7742cd2aeb6e5
+msgid ""
+"If this pipeline fails, it is likely that the backup is corrupted or has "
+"been tampered with. Also see the note in step 6 about substituting a "
+"different compression program for ``gzip``."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:205
+#: a72832006317492ab05725e171282e88
+msgid "Mount ``private.img`` and access your data."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:207
+#: c32912cd65e04d24a24bd85c2fb569b6
+msgid ""
+"Beside the security risk of accessing compromised *files*,  there can be "
+"security consequences of simply mounting *file systems* if an attacker had "
+"been able to compromise the file system in some way. For better security, "
+"handle these files within an isolated environment like a dedicated VM, a "
+"Live USB, or by using `libguestfs <https://libguestfs.org/>`__"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v4.rst:222
+#: 46edbd3c4869474d845dac4f9426e64c
+msgid ""
+"Success! If you wish to recover data from more than one qube in your backup, "
+"simply repeat steps 7, 8, and 9 for each additional qube."
+msgstr ""

@@ -1,0 +1,232 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:3
+#: 05e570cea4b2449d9e6ee332508ea6b7
+msgid "Upgrading to R2B2"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:6
+#: 42b2c294e9c14aa7acfb2c6ca70e0beb
+msgid ""
+"Existing users of Qubes R1 (but not R1 betas!) can upgrade their systems to "
+"the latest R2 beta release by following the procedure below. As usual, it is "
+"advisable to backup the system before proceeding with the upgrade. While it "
+"is possible to upgrade the system **it is strongly recommended to reinstall "
+"it**. You will preserve all your data and settings thanks to :doc:`backup "
+"and restore tools </user/how-to-guides/how-to-back-up-restore-and-migrate>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:9
+#: f79f595da5df40dcb6935260a1082eca
+msgid "Upgrade all Template and Standalone VM(s)"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:12
+#: 890e455e35aa44259a922beae369bb4b
+msgid ""
+"**If you have already R2 Beta1 installed, follow standard template update "
+"procedure (e.g. “Update VM” button in Qubes Manager) and skip the rest of "
+"this section**"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:14
+#: 715661efdc944532b22483db6fbace00
+msgid ""
+"By default, in Qubes R1, there is only one template, however users are free "
+"to create more templates for special purposes, as well as Standalone VMs. "
+"More information on using multiple templates, as well as Standalone VMs, can "
+"be found :doc:`here </user/templates/templates>` and :doc:`here </user/"
+"advanced-topics/standalones-and-hvms>`. The steps described in this section "
+"should be repeated in *all* user’s Template and Standalone VMs."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:16
+#: a08aa74d47d94a5a9d30742c27db9a52
+msgid ""
+"Open terminal in the template (or standalone VM). E.g. use the Qubes "
+"Manager’s right-click menu and choose Run Command in VM and type ``gnome-"
+"terminal`` there."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:18
+#: 06a73a9b58b844b1b7b9fd8d18050815
+msgid ""
+"Install ``qubes-upgrade-vm`` package (this package brings in R2 repo "
+"definitions and R2 keys)"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:26
+#: e83155efc52b43c6a30fc8435f08374e
+msgid ""
+"Proceed with normal update in the template (this should bring in also the R2 "
+"packages for the VMs):"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:33
+#: f44d6b40d7e84919829856b64e9f2738
+msgid "The installer (yum) will prompt to accept the new Qubes R2 signing key:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:45
+#: ffc214ae6be44dd89a0b302bf264efae
+msgid ""
+"If you see (as is the case on the “screenshot” above) that the new key was "
+"imported from a local filesystem (``/etc/pki/rpm-gpg/...``) you can safely "
+"accept the key, without checking its fingerprint. This is because there were "
+"only two ways for such a key to make it to your template’s filesystem:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:49
+#: 6c0ea761269c44b9b3f42d56db8dac96
+msgid ""
+"via a legitimate RPM package previously installed (in our case it was the "
+"``qubes-upgrade-vm`` RPM). Such an RPM must have been signed by one of the "
+"keys you decided to trust previously, by default this would be either via "
+"the Qubes R1 signing key, or Fedora 17 signing key."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:51
+#: 4566099d45cf415b87158fd97fc23387
+msgid ""
+"via system compromise or via some illegal RPM package (e.g. Fedora released "
+"package pretending to bring new Firefox). In that case, however, your VM is "
+"already compromised, and it careful checking of the new R2 key would not "
+"change this situation to any better one. The game is lost for this VM anyway "
+"(and all VMs based on this template)."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:55
+#: 57ae4106f64349b7a7d665f0cc4a1a9b
+msgid "Shut down the VM."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:62
+#: 1cd486458f644e1083129ed6f179a322
+msgid "Installing new template"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:65
+#: 4b67b49a0e7b4d0397143fccce17d1b3
+msgid ""
+"Qubes R2 Beta2 brings new fedora-18-x64 template (based on Fedora 18). You "
+"can install it from Qubes installation DVD. Insert installation DVD into "
+"your drive and issue following commands:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:77
+#: 195497a72ec3443c88f133e6de6cbdc5
+msgid ""
+"If you already have fedora-17-x64, you can also upgrade it to fedora-18-x64 "
+"following `standard Fedora upgrade procedure <https://fedoraproject.org/wiki/"
+"Upgrading_Fedora_using_yum>`__ (only “yum” method will work in Qubes VM)."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:80
+#: 14a4575f0c954b148b7bb00082f1bfc7
+msgid "Upgrade Dom0"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:83
+#: 08cf492c1bf04d2ebc78507837aa689b
+msgid ""
+"Be sure to do steps described in this section after *all* your template and "
+"standalone VMs got updated as described in the section above."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:85
+#: b3fd1250c3184959bd6b8acc41b72f91
+msgid "Open terminal in Dom0. E.g. Start->System Settings->Konsole."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:87
+#: bfccded194d24c17adba69ef421186bd
+msgid ""
+"Upgrade the ``qubes-release`` package to the latest version which brings in "
+"new repo definitions and R2 signing keys:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:94
+#: 273e676ffaaf4bc3bdec547ae67bfef0
+msgid "This should install ``qubes-release-1-6`` in your Dom0."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:96
+#: 5859cbedf8a94413a0504321a9441c19
+msgid "Install R2 upgrade package:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:104
+#: 7449ded78e2c4490a3377610bdce2f5d
+msgid "Start upgrade process:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:112
+#: ed63e79b06d04213b41cadd0a4168fd8
+msgid ""
+"Follow instructions on screen, first stage of upgrade should end up with "
+"reboot request."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:114
+#: ec83ac674d534fb7b34b1847c75f39a2
+msgid "Reboot your system, ensure that you choose “Qubes Upgrade” boot option."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:116
+#: 108b469521d44dc7900fc91a6719348b
+msgid "When system starts up, login and start start"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:123
+#: c71fb605bd274b48ad18530a760afad1
+msgid ""
+"again. This will start second stage of upgrade, here most packages will be "
+"upgraded, so this will take a while."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:125
+#: 45d7f3dfe1fe4293a5c572298eae2b9c
+msgid ""
+"You will be prompted to install new bootloader. If you haven’t changed "
+"anything in this matter from initial installation, just accept the default."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:127
+#: 35c0aebdc5d542588e1421cebc7ec6c9
+msgid ""
+"Reboot your system. System shutdown may hung because some running system "
+"components no longer match that installed on disk; just wait a few minutes "
+"and hard reset the system in such case."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:129
+#: 2fa3ae16c3fe4361b15d7ad587b7b8d1
+msgid "This is end of upgrade process, you should now have Qubes R2 system."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/upgrade/2b2.rst:133
+#: 9be11f937246494b80d8512a94a509d1
+msgid ""
+"Please note that if you use Anti Evil Maid, then it won’t be able to unseal "
+"the passphrase this time, because the Xen, kernel, and initramfs binaries "
+"have changed. Once the system boots up again, you could reseal your Anti "
+"Evil Maid’s passphrase to the new configuration. Please consult Anti Evil "
+"Maid documentation for explanation on how to do that."
+msgstr ""

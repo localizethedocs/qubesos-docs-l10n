@@ -1,0 +1,174 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:3
+#: 40d9584ec1c64e6492f46014080c1673
+msgid "Emergency backup recovery (v3)"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:6
+#: 4168e5d3a0484c9facbd801337387ebf
+msgid ""
+"This page describes how to perform an emergency restore of a backup created "
+"on Qubes R2 or later (which uses backup format version 3)."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:8
+#: bcc0abfa60f942068d8389179d03bd52
+msgid ""
+"The Qubes backup system has been designed with emergency disaster recovery "
+"in mind. No special Qubes-specific tools are required to access data backed "
+"up by Qubes. In the event a Qubes system is unavailable, you can access your "
+"data on any GNU/Linux system with the following procedure."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:10
+#: 5891f1befa32458ba5198b06878980b7
+msgid ""
+"**Note:** In the following example, the backup file is both *encrypted* and "
+"*compressed*."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:12
+#: 89a2f49a9b724d97a2e30ab3d1776579
+msgid "Untar the main backup file."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:34
+#: 04319a85dd0546e4ac028229e821a595
+msgid ""
+"Set the backup passphrase environment variable. While this isn’t strictly "
+"required, it will be handy later and will avoid saving the passphrase in the "
+"shell’s history."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:42
+#: 2eac26c38ddb4256ab0a415911b6fbee
+msgid ""
+"Verify the integrity of the ``backup-header`` file, which contains basic "
+"information about your backup."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:53
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:86
+#: 226c45d46978411a8f6a79ec45678765 eb27fb0e669549f3b74f9665e1a59c4c
+msgid ""
+"**Note:** The hash values should match. If they do not match, then the "
+"backup file may have been tampered with, or there may have been a storage "
+"error."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:55
+#: 0c5c56c4b3074371bc7f197da767de87
+msgid ""
+"**Note:** If your backup was hashed with a message digest algorithm other "
+"than ``sha512``, you must substitute the correct message digest command. "
+"This information is contained in the ``backup-header`` file (see step 4), "
+"however it is not recommended to open this file until its integrity and "
+"authenticity has been verified (the current step). A complete list of "
+"supported message digest algorithms can be found with ``openssl list-message-"
+"digest-algorithms``."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:59
+#: 95828b467f894d1f9c60f61566942f74
+msgid ""
+"Read the ``backup-header``. You’ll need some of this information later. The "
+"file will look similar to this:"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:72
+#: 6f8af8561a9143a9a76a882a81821bfa
+msgid ""
+"**Note:** If you see ``version=2`` here, go to :doc:`Emergency Backup "
+"Recovery - format version 2 </user/how-to-guides/backup-emergency-restore-"
+"v2>` instead."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:74
+#: 11ad6117b9234475bb3588758d5139d4
+msgid ""
+"Verify the integrity of the ``private.img`` file which houses your data."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:88
+#: 4795ec19e1e04995877da4ab1dae8d45
+msgid ""
+"**Note:** If your backup was hashed with a message digest algorithm other "
+"than ``sha512``, you must substitute the correct message digest command. "
+"This information is contained in the ``backup-header`` file (see step 4). A "
+"complete list of supported message digest algorithms can be found with "
+"``openssl list-message-digest-algorithms``."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:92
+#: 90dbed96fb804e0f89b6586abe807ba0
+msgid "Decrypt the ``private.img`` file."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:99
+#: e9123e2d3e354a47ac1c7d9991ef50eb
+msgid ""
+"**Note:** If your backup was encrypted with a cipher algorithm other than "
+"``aes-256-cbc``, you must substitute the correct cipher command. This "
+"information is contained in the ``backup-header`` file (see step 4). A "
+"complete list of supported cipher algorithms can be found with ``openssl "
+"list-cipher-algorithms``."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:101
+#: e478ff343d29417b911501f954156794
+msgid "Decompress the decrypted ``private.img`` file."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:110
+#: a1bf5833a7fb4edab1ac5f25f5719cec
+msgid ""
+"**Note:** If your backup was compressed with a program other than ``gzip``, "
+"you must substitute the correct compression program. This information is "
+"contained in the ``backup-header`` file (see step 4). For example, if you "
+"used ``bzip2``, then you should do this:"
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:119
+#: 798d7fdc7ac74a47b442b04e1424b680
+msgid "Untar the decrypted and decompressed ``private.img`` file."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:128
+#: a2e5a39383684d2485917c7d41b9d813
+msgid "Mount the private.img file and access your data."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:139
+#: fa1681a820db41bb8de05d31cc5a6dfb
+msgid ""
+"Success! If you wish to recover data from more than one VM in your backup, "
+"simply repeat steps 5–9 for each additional VM."
+msgstr ""
+
+#: ../../../user/how-to-guides/backup-emergency-restore-v3.rst:141
+#: c6ec051759ed4ee1a52e5f2270c775cd
+msgid ""
+"**Note:** You may wish to store a copy of these instructions with your Qubes "
+"backups in the event that you fail to recall the above procedure while this "
+"web page is inaccessible. All Qubes documentation, including this page, is "
+"available in plain text format in the following Git repository: https://"
+"github.com/QubesOS/qubes-doc.git"
+msgstr ""

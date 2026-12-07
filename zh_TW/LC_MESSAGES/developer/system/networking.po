@@ -1,0 +1,414 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/system/networking.rst:3 3387265b73cf4a82a94cd10c721e12b2
+msgid "Networking"
+msgstr "網路"
+
+#: ../../../developer/system/networking.rst:7 b5a73340c26c45eea6c190dc2e035a92
+msgid "Overall description"
+msgstr "總體說明"
+
+#: ../../../developer/system/networking.rst:10 e98fe30e61444ddcbc448046a8351db1
+msgid ""
+"In Qubes, the standard Xen networking is used, based on backend driver in "
+"the driver domain and frontend drivers in VMs. In order to eliminate layer 2 "
+"attacks originating from a compromised VM, routed networking is used instead "
+"of the default bridging of ``vif`` devices and NAT is applied at each "
+"network hop. The default *vif-route* script had some deficiencies (requires "
+"``eth0`` device to be up, and sets some redundant iptables rules), therefore "
+"the custom *vif-route-qubes* script is used."
+msgstr ""
+"在 Qubes 中，使用標準的 Xen 網路功能，基於驅動程式領域中的後端驅動程式和 VM "
+"中的前端驅動程式。為了消除源自遭入侵 VM 的第二層攻擊，使用路由網路而非預設的 "
+"``vif`` 裝置橋接，並在每個網路躍點套用 NAT。預設的 *vif-route* 指令稿有一些缺"
+"陷（需要 ``eth0`` 裝置處於啟動狀態，並設定了一些冗餘的 iptables 規則），因此"
+"使用了自訂的 *vif-route-qubes* 指令稿。"
+
+#: ../../../developer/system/networking.rst:12 d609c99a1f204bbf9bf09125e52a0979
+msgid ""
+"The IP address of ``eth0`` interface in AppVM, as well as two IP addresses "
+"to be used as nameservers (``DNS1`` and ``DNS2``), are passed via QubesDB to "
+"AppVM during its boot (thus, there is no need for DHCP daemon in the network "
+"driver domain). ``DNS1`` and ``DNS2`` are private addresses; whenever an "
+"interface is brought up in the network driver domain, the */usr/lib/qubes/"
+"qubes_setup_dnat_to_ns* script sets up the DNAT iptables rules translating "
+"``DNS1`` and ``DNS2`` to the newly learned real dns servers. This way AppVM "
+"networking configuration does not need to be changed when configuration in "
+"the network driver domain changes (e.g. user switches to a different WLAN). "
+"Moreover, in the network driver domain, there is no DNS server either, and "
+"consequently there are no ports open to the VMs."
+msgstr ""
+"AppVM 中 ``eth0`` 介面的 IP 位址，以及用作名稱伺服器的兩個 IP 位址（``DNS1`` "
+"和 ``DNS2``），會在 AppVM 啟動期間透過 QubesDB 傳遞給 AppVM（因此，網路驅動程"
+"式領域中不需要 DHCP 守護進程）。``DNS1`` 和 ``DNS2`` 是私有位址；每當網路驅動"
+"程式領域中介面啟動時，*/usr/lib/qubes/qubes_setup_dnat_to_ns* 腳本會設定 "
+"DNAT iptables 規則，將 ``DNS1`` 和 ``DNS2`` 轉換為新學習到的真實 DNS 伺服器。"
+"這樣一來，當網路驅動程式領域中的組態變更時（例如使用者切換到不同的 WLAN），"
+"AppVM 的網路組態無需更改。此外，網路驅動程式領域中也沒有 DNS 伺服器，因此沒有"
+"對 VM 開放的連接埠。"
+
+#: ../../../developer/system/networking.rst:15 e7edfbf510e34e3dafd5e4fb1dde91fc
+msgid "Routing tables examples"
+msgstr "路由表範例"
+
+#: ../../../developer/system/networking.rst:18 9290ebd3bfc14631bf1f827f0c3a8672
+msgid "VM routing table is simple:"
+msgstr "VM 路由表很簡單："
+
+#: ../../../developer/system/networking.rst:25
+#: ../../../developer/system/networking.rst:50 6f8f21a04a37483383209f6b14de16b0
+#: 0913d6de832b48f48536f55434a5936b
+msgid "Destination"
+msgstr "目的地"
+
+#: ../../../developer/system/networking.rst:26
+#: ../../../developer/system/networking.rst:51 5f0f92bd2f7040c1b9ef5a73f5fc6f81
+#: 85e8cc28c59145afb65217cbf836557c
+msgid "Gateway"
+msgstr "閘道"
+
+#: ../../../developer/system/networking.rst:27
+#: ../../../developer/system/networking.rst:52 dc742b7e2d604584b4ff58d3ca67c92c
+#: 8661e3e066c441e8b202e0a841e06573
+msgid "Genmask"
+msgstr "通用遮罩"
+
+#: ../../../developer/system/networking.rst:28
+#: ../../../developer/system/networking.rst:53 f183e122af6c410286c357c7c2397158
+#: 8db25c3496ca409f86b2e410c8615c59
+msgid "Flags"
+msgstr "旗標"
+
+#: ../../../developer/system/networking.rst:29
+#: ../../../developer/system/networking.rst:54 f4eb816b3b5d45aea2936cae4d6d24f4
+#: 74dc5cee71f24dcc936ad1040fe06023
+msgid "Metric"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:30
+#: ../../../developer/system/networking.rst:55 5cf64d2e2f9444ccb378ffb2075deae9
+#: 616996008ea74ba4a9482e593b30c928
+msgid "Ref"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:31
+#: ../../../developer/system/networking.rst:56 f4343c653b4d4fc6b639423b753af906
+#: 8e990543fc0745f3a3847b550adb8a67
+msgid "Use"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:32
+#: ../../../developer/system/networking.rst:57 b844b9f542dc4e5ca9c80431c1adea78
+#: 67d3fc7295284078ad8580f958b3e168
+msgid "Iface"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:33
+#: ../../../developer/system/networking.rst:34
+#: ../../../developer/system/networking.rst:35
+#: ../../../developer/system/networking.rst:59
+#: ../../../developer/system/networking.rst:67
+#: ../../../developer/system/networking.rst:75
+#: ../../../developer/system/networking.rst:83
+#: ../../../developer/system/networking.rst:91
+#: ../../../developer/system/networking.rst:99
+#: ../../../developer/system/networking.rst:106
+#: ../../../developer/system/networking.rst:108
+#: 72f41f98af1e4e3cb7b391b15c8b1ccf 06593905f9f046f4b95c009c8b738021
+#: d74cbaacd84e4f82a8906107ddc7efd0 5d897d6fca5c433ba877d7f7f7453407
+#: 07d6766eda3547529beb3eb9b03322da 8653c9ae942c4be881ee0adaf36ecddb
+#: 75584214fe3e43f18e7d75851d007c91 316c7ebf30464d6996943162d9df7b89
+#: c6789aae400b4200a0f91bb51980ee99 2f0f3d323daa4bc49cfa1cbef9259da0
+#: 7af93e60cf5347078d649822bbd69d5b
+msgid "0.0.0.0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:36
+#: ../../../developer/system/networking.rst:101
+#: 1a9327fc81f049a8bb4490d29feb12e0 035ff67d27c94a71b6920aad003a86f4
+msgid "U"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:37
+#: ../../../developer/system/networking.rst:38
+#: ../../../developer/system/networking.rst:39
+#: ../../../developer/system/networking.rst:62
+#: ../../../developer/system/networking.rst:63
+#: ../../../developer/system/networking.rst:64
+#: ../../../developer/system/networking.rst:70
+#: ../../../developer/system/networking.rst:71
+#: ../../../developer/system/networking.rst:72
+#: ../../../developer/system/networking.rst:78
+#: ../../../developer/system/networking.rst:79
+#: ../../../developer/system/networking.rst:80
+#: ../../../developer/system/networking.rst:86
+#: ../../../developer/system/networking.rst:87
+#: ../../../developer/system/networking.rst:88
+#: ../../../developer/system/networking.rst:94
+#: ../../../developer/system/networking.rst:95
+#: ../../../developer/system/networking.rst:96
+#: ../../../developer/system/networking.rst:103
+#: ../../../developer/system/networking.rst:104
+#: ../../../developer/system/networking.rst:110
+#: ../../../developer/system/networking.rst:111
+#: ../../../developer/system/networking.rst:112
+#: f9ea62178ec249aa9fcac2cf8306e97a 707bec5b9d984aa3833ac130c885544c
+#: 6b5f7636be554c2ba07e7fed908df3fd e549e65c0e6a477c9eed03488dab308c
+#: f9ef4e8c81104b64960e358015d62fc3 c61f5798d86140459f8420aaa65f0b5c
+#: b3938dc0aa7c4438ad648f8f735e280f 3f5f043396b045f480ff4f0912dd21ed
+#: db60b05519b24a7d91c4046c34d5b923 e19fab742ebc46d4b48878b28cd4c5c8
+#: 259e2cf048e7464e906c191e42c87c5a 042e68cb86124d0e96fc21b4b5dca4a7
+#: b9f7c7df8e38444bb1a633e45b96f45e 97f0cf11e84944b09074a6c268ed6d63
+#: 8594e374c6b04a2fa407cbf71e3764ca 09cd2f552f304204b0387677ba8ef4b8
+#: edba8a9a220e4f35a945ae864d0332e4 16793d6567f245c5ac02d2a162a89fbf
+#: 2fc42068954342459f05f3f766a3c748 4dae27431aa54e74a2b5fb131347a290
+#: 6f448d51892f499da89371eb04a7b055 d05d1f79857a4691a5034aec947a09c4
+#: c69c0270d6bf4f7cb2b5e9df45459a97
+msgid "0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:40
+#: ../../../developer/system/networking.rst:105
+#: ../../../developer/system/networking.rst:113
+#: eeaee390b8b8405d9d4b49abc59fb589 a16e6bec168b439984a11d98466e2e2a
+#: bbb5a3b43fa6405d869d1e74bdc2c544
+msgid "eth0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:43 c1912fb6af154706a7d218b75e42e83f
+msgid "Network driver domain routing table is a bit longer:"
+msgstr "網路驅動程式領域的路由表稍微長一些："
+
+#: ../../../developer/system/networking.rst:58 4cd1f22e55e84dafb95bd81f79f5ed63
+msgid "10.137.0.16"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:60
+#: ../../../developer/system/networking.rst:68
+#: ../../../developer/system/networking.rst:76
+#: ../../../developer/system/networking.rst:84
+#: ../../../developer/system/networking.rst:92 a449c6d281df4684add84930dc4025a0
+#: d802fd1c97e144a4a37183bca377b322 b83af0eb60a944cc8b6021e76c00c44a
+#: bd16f285665946418ec4ffe24e70eea4 7ab8ce1805794b729703d48b24080ccb
+msgid "255.255.255.255"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:61
+#: ../../../developer/system/networking.rst:69
+#: ../../../developer/system/networking.rst:77
+#: ../../../developer/system/networking.rst:85
+#: ../../../developer/system/networking.rst:93 ed55ee91ccf349edb984f374d601747c
+#: 2da6cec954404d02a982396cc6084b8c 335646e9bcfe47f69e6f4622b3f305cb
+#: cf775f2c345a4679b9ef9f61a6d44e57 be719f4b9a5040bfa6733ec34e8054b7
+msgid "UH"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:65 23e1a05a15a644a393257f9f139d2a60
+msgid "vif4.0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:66 1216d24f3ad24295a4751c16c983c6ca
+msgid "10.137.0.7"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:73 f8a368e624244d4fbaf3362348eeea6b
+msgid "vif10.0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:74 943c62daf14c4db590923cb377a23bbc
+msgid "10.137.0.9"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:81 861bc89989db4a459a93d3dd9bd55191
+msgid "vif9.0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:82 656d8e11b06b49fdbd7f38a430c5c131
+msgid "10.137.0.8"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:89 61639a0fdb7c4b458298256e33aa2856
+msgid "vif8.0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:90 3a9effbdd2444719899b4e42bc1895c1
+msgid "10.137.0.12"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:97 176c7ce50fa84bd6b6ef983ce0cb4333
+msgid "vif3.0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:98 6f6a315569224cf6be778b5e1661f600
+msgid "192.168.0.0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:100
+#: 1228c28a44204879b9e81caedb48d6c6
+msgid "255.255.255.0"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:102
+#: fc27edcf95a143759b87bd87a38cf94d
+msgid "1"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:107
+#: 454bc0e4bcbe4651a6a66b8d68c0643c
+msgid "192.168.0.1"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:109
+#: 11c4846ff8c24697899a54f8c228be60
+msgid "UG"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:117
+#: 06b4ccf20cf44340b81bc656400ca862
+msgid "IPv6"
+msgstr ""
+
+#: ../../../developer/system/networking.rst:120
+#: 348c981b49394969afb994eaf3d219d7
+msgid ""
+"Starting with Qubes 4.0, there is opt-in support for IPv6 forwarding. "
+"Similar to the IPv4, traffic is routed and NAT is applied at each network "
+"gateway. This way we avoid reconfiguring every connected qube whenever "
+"uplink connection is changed, and even telling the qube what that uplink is "
+"- which may be complex when VPN or other tunneling services are employed. "
+"The feature can be enabled on any network-providing qube, and will be "
+"propagated down the network tree, so every qube connected to it will also "
+"have IPv6 enabled. To enable the ``ipv6`` feature use ``qvm-features`` tool "
+"and set the value to ``1``. For example to enable it on ``sys-net``, execute "
+"in dom0:"
+msgstr ""
+"從 Qubes 4.0 開始，可選擇加入支援 IPv6 轉發。與 IPv4 類似，流量會進行路由並在"
+"每個網路閘道套用 NAT。這樣一來，每當上行連線變更時，我們無需重新設定每個連接"
+"的 qube 組態，甚至無需告訴 qube 上行連線是什麼——這在使用 VPN 或其他隧道服務時"
+"可能很複雜。此功能可以在任何提供網路的 qube 上啟用，並會向下傳播到網路樹，因"
+"此連接到它的每個 qube 也將啟用 IPv6。要啟用 ``ipv6`` 功能，請使用 ``qvm-"
+"features`` 工具並將值設為 ``1``。例如，要在 ``sys-net`` 上啟用它，請在 dom0 "
+"中執行："
+
+#: ../../../developer/system/networking.rst:127
+#: ee5077f62ee84a49abdab2fa43ad6f5f
+msgid ""
+"Enabling IPv6 in this way will not propagate to running qubes. You will have "
+"to restart connected qubes for the change to take effect. In some cases you "
+"may also have to restart the network-providing qube."
+msgstr ""
+"以此方式啟用 IPv6 不會傳播到正在執行的 qube。您需要重新啟動已連接的 qube，變"
+"更才會生效。在某些情況下，您可能還需要重新啟動提供網路的 qube。"
+
+#: ../../../developer/system/networking.rst:130
+#: 5513e2c0458d48149a833a0a5bfd5af5
+msgid ""
+"It is also possible to explicitly disable IPv6 support for some qubes, even "
+"if it is connected to IPv6-providing one. This can be done by setting "
+"``ipv6`` feature to empty value:"
+msgstr ""
+"也可以明確停用某些 qube 的 IPv6 支援，即使它們已連接到提供 IPv6 的 qube。這可"
+"以透過將 ``ipv6`` 功能設為空值來完成："
+
+#: ../../../developer/system/networking.rst:138
+#: fc26c0b67e82475ea2ef2dceb102111b
+msgid ""
+"This configuration is presented below - green qubes have IPv6 access, red "
+"one does not."
+msgstr "此組態如下所示——綠色的 qube 具有 IPv6 存取權，紅色的則沒有。"
+
+#: ../../../developer/system/networking.rst:140
+#: 35280cfa2c974f058314cf086d9b8b0c
+msgid ""
+"Qubes networking tree showing green qubes with IPv6 access and a red qube "
+"where ipv6 feature is set to empty value."
+msgstr ""
+"Qubes 網路樹，顯示具有 IPv6 存取權的綠色 qube，以及 ipv6 功能設為空值的紅色 "
+"qube。"
+
+#: ../../../developer/system/networking.rst:145
+#: f8ec2d85cc30490b91ccbf4b592d86fa
+msgid ""
+"In that case, system uplink connection have native IPv6. But in some cases "
+"it may not be true. Then some tunneling solution can be used (for example "
+"teredo). The same will apply when the user is connected to VPN service "
+"providing IPv6 support, regardless of user’s internet connection. Such "
+"configuration can be expressed by enabling ``ipv6`` feature only on some "
+"subset of Qubes networking, for example by creating separate qube to "
+"encapsulate IPv6 traffic and setting ``ipv6`` to ``1`` only there. See "
+"diagram below"
+msgstr ""
+"在這種情況下，系統的上行連線具有原生 IPv6。但在某些情況下可能並非如此。這時可"
+"以使用一些隧道解決方案（例如 teredo）。當使用者連接到提供 IPv6 支援的VPN 服務"
+"時，無論使用者的網際網路連線如何，也同樣適用。此類組態可以透過僅在Qubes 網路"
+"的某個子集上啟用 ``ipv6`` 功能來表達，例如建立單獨的 qube 來封裝IPv6 流量，並"
+"僅在那裡將 ``ipv6`` 設為 ``1``。請參閱下圖"
+
+#: ../../../developer/system/networking.rst:147
+#: 697b95efb196485ab4bbb24d675d580f
+msgid "Qubes networking tree showing IPv6 provided only by a subset of qubes."
+msgstr "Qubes 網路樹，顯示僅由部分 qube 提供 IPv6。"
+
+#: ../../../developer/system/networking.rst:152
+#: 3a7854807f6a475d92ed5a24597166c8
+msgid ""
+"Besides enabling IPv6 forwarding, the standard Qubes firewall can be used to "
+"limit what network resources are available to each qube. Currently only the "
+"``qvm-firewall`` command supports adding IPv6 rules, the GUI firewall editor "
+"will have this ability later."
+msgstr ""
+"除了啟用 IPv6 轉發之外，還可以使用標準的 Qubes 防火牆來限制每個 qube 可存取的"
+"網路資源。目前只有 ``qvm-firewall`` 命令支援新增 IPv6 規則，GUI 防火牆編輯器"
+"之後將具備此功能。"
+
+#: ../../../developer/system/networking.rst:154
+#: 57eb97b84f3c44ff9c9e33b2977a10f4
+msgid ""
+"**Note:** Setting or unsetting the ``ipv6`` feature only affects qubes-"
+"configured networking. It does not affect e.g. external interfaces. If you "
+"want to restrict IPv6 on these interfaces change the settings in Network "
+"Manager. Alternatively, disable IPv6 support using methods appropriate to "
+"the underlying template."
+msgstr ""
+"**注意：** 設定或取消設定 ``ipv6`` 功能僅影響 qubes 組態的網路。它不會影響例"
+"如外部介面。如果您想限制這些介面上的 IPv6，請在 Network Manager 中變更設定。"
+"或者，使用底層範本適用的方法停用 IPv6 支援。"
+
+#: ../../../developer/system/networking.rst:157
+#: 62bb1884b1124c5d92119882d6e5fd13
+msgid "Limitations"
+msgstr "限制"
+
+#: ../../../developer/system/networking.rst:160
+#: f8bcb54683ba40aeabbf1e1e4d711e8b
+msgid ""
+"Currently only IPv4 DNS servers are configured, regardless of ``ipv6`` "
+"feature state. It is done this way to avoid reconfiguring all connected "
+"qubes whenever IPv6 DNS becomes available or not. Configuring qubes to "
+"always use IPv6 DNS and only fallback to IPv4 may result in relatively long "
+"timeouts and poor usability. But note that DNS using IPv4 does not prevent "
+"to return IPv6 addresses. In practice this is only a problem for IPv6-only "
+"networks."
+msgstr ""
+"目前僅設定 IPv4 DNS 伺服器，無論 ``ipv6`` 功能的狀態如何。這樣做是為了避免在 "
+"IPv6 DNS 可用或不可用時重新設定所有連接的 qube。將 qube 設定為始終使用 IPv6 "
+"DNS 並僅在故障時回退到 IPv4，可能會導致較長的逾時和較差的使用體驗。但請注意，"
+"使用 IPv4 的 DNS 並不妨礙返回 IPv6 位址。在實踐中，這僅對純 IPv6 網路才有問"
+"題。"

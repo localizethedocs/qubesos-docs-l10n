@@ -1,0 +1,216 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:3
+#: 4a88ebc2e3784b2a9bfa1a373d057cdc
+msgid "Disk troubleshooting"
+msgstr "磁碟疑難排解"
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:7
+#: 0aa1389093684d84bb1adba05915dfe9
+msgid "\"Out of disk space\" error"
+msgstr "\"Out of disk space\" 錯誤"
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:10
+#: a9507175693d41de95ee40dc84c17008
+msgid ""
+"If the disk is completely full, you will get an ``Out of disk space`` error "
+"that may crash your system because Dom0 does not have enough disk space to "
+"work. So it’s good practice to regularly check disk space usage. Running the "
+"``df -h`` command in dom0 terminal will show some information, but not "
+"include all the relevant details. The Qubes user interface provides "
+"a :guilabel:`Qubes Disk Space widget`. If you are unable to access the "
+"interface, the command line version is running ``sudo lvs | head`` and "
+"looking at top entry for LVM pool. For example:"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:21
+#: ed940b7e5607475caaf760d786ee2504
+msgid ""
+"If you run ``df -h``, it only shows the information in the ``root`` line "
+"(which is already included in the ``pool00`` line). As you can see, the "
+"``sudo lvs | head`` command includes additional important columns ``Data%`` "
+"and ``Meta%``, shown in the above example to have the values 89% and 69% "
+"respectively."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:23
+#: b788594d0d434ff58d9e677721155883
+msgid ""
+"If your system is able to boot, but cannot load a desktop environment, it is "
+"possible to login to dom0 terminal with Alt + Ctrl + F2."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:25
+#: 0ca4e67c4480438ea044a4d4cf2f8096
+msgid ""
+"If this does not work, check the size of ``/var/lib/qubes/qubes.xml``. If it "
+"is zero, you’ll need to use one of the file backup (stored in ``/var/lib/"
+"qubes/backup``), hopefully you have the current data there. Find the most "
+"recent one and place in ``/var/lib/qubes/qubes.xml`` instead of the empty "
+"file."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:27
+#: 87b0a75b8e8b47dd97d0db27a209c09f
+msgid ""
+"In any case you’ll need some disk space to start the VM. Check ``df -h`` "
+"output if you have some. If not, here are some hints how to free some disk "
+"space:"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:29
+#: 2d022de44c7347548168e8419f602459
+msgid "Clean yum cache."
+msgstr "清理 yum 快取。"
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:37
+#: c15c566413c248f4949d6898d9c23ef7
+msgid ""
+"Delete ``.img`` files of a less important VM, which can be found in ``/var/"
+"lib/qubes/appvms/``. Then, when the system is working again, clean up the "
+"rest."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:44
+#: 204ca1faae66456dae64f722c26552d4
+msgid ""
+"With this method, you lose the data of one VM, but it’ll work more reliably."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:46
+#: 465a0429cb2b4807b47213c5fb78dd5e
+msgid "Decrease the filesystem safety margin (5% by default)."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:54
+#: 7702aa8feb024281a9f9971d9463eac3
+msgid ""
+"Remove some unneeded files in dom0 home (if you have any, most likely not). "
+"Also look for unneeded files in ``/var/log`` in dom0, and ``/var/log/qubes``."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:58
+#: ca0f03f068a24303936d1d8d6a3e7ae9
+msgid ""
+"The above steps applies to old VM disks format. These steps may work on "
+"Qubes 4.0, but are not default anymore. By default, Qubes 4.0 now uses LVM. "
+"The equivalent steps are:"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:60
+#: ac41d48f3754473c8e154b7d4eeaf79c
+msgid "Get a list of VM disks using ``sudo lvs``."
+msgstr "使用 ``sudo lvs`` 取得 VM 磁碟列表。"
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:62
+#: dbe78a04e445437886bf381fc252999b
+msgid ""
+"Use ``sudo lvremove qubes_dom0/<name>`` to remove backup copies of some less "
+"important VMs – entries with ``-back`` in their name."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:64
+#: f667be83ae074a518e0d6ffd9a60f36b
+msgid ""
+"If that isn’t enough, remove actual disks of less important VMs. NOTE: You "
+"will lose the data of that VM, but your system will resume working."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:68
+#: 0f1a9e732fd34017bb5b6e653eda2578
+msgid "For example:"
+msgstr "例如："
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:97
+#: 745a9dc6914d4c1fa4a7737d47065e3a
+msgid ""
+"After freeing some initial space, it may be possible to recover more space "
+"by deleting files in a userVM after connecting to the userVM terminal:"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:106
+#: ae2f9e3f1cf74cfeb1c89de979ce7735
+msgid ""
+"Since ``qvm-console-dispvm`` requires working graphical user interface "
+"login, you must first free enough space to be able to start a VM and login "
+"to graphical UI."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:109
+#: 023855d13d594bad823ac51cbcda0388
+msgid "Can't resize VM storage / \"resize2fs: Permission denied\" error"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:112
+#: 4f352f0bd9b741f6a24ad482722c8f14
+msgid ""
+":doc:`Resizing a volume </user/advanced-topics/resize-disk-image>` in the "
+"Qubes interface should be a straightforward process. But sometimes, an "
+"attempt to resize will look like it worked, when it in fact fails silently. "
+"If you then try the same operation in the dom0 console using the ``qvm-"
+"volume extend`` command, it fails with the error message: ``resize2fs: "
+"Permission denied to resize filesystem``. This error indicates that a "
+"``resize2fs`` will not work, unless ``fsck`` is run first. Qubes OS "
+"utilities cannot yet handle this case."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:114
+#: 41e99b6091594901a40ab110790a2a9d
+msgid "To fix this issue:"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:116
+#: 487640f268d64fb0830b99179ab0365a
+msgid "In the dom0 terminal get a root console on the vm (eg. sys-usb) with:"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:124
+#: 5e0fde1d551e4366a16a7d4b9ffc333c
+msgid ""
+"Unmount everything mounted on the private volume ``/dev/xvdb partition``. "
+"There are typically several mounts listed in ``/etc/mtab``."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:126
+#: f06b18f9f864410687e3b7284205df43
+msgid ""
+"When you attempt to unmount the ``/home`` directory using the ``umount /"
+"home`` command, you will encounter an error because there are processes "
+"using the ``/home`` directory. You can view a list of these processes with "
+"the ``fuser`` command:"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:136
+#: 6cdef54439c7424a973ba27803a866d8
+msgid "Kill these process until they are all gone using ``kill <process ID>``."
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:138
+#: 0d57deccd4314c849ddd1946ffec61c6
+msgid "Finally, run:"
+msgstr ""
+
+#: ../../../user/troubleshooting/disk-troubleshooting.rst:152
+#: 8a82ee5e6f704c20bdff266060ffc123
+msgid ""
+"After restarting your VM, everything should now work as expected. The "
+"private volume size shown externally in the VM’s settings interface is the "
+"same as that seen within the VM."
+msgstr ""

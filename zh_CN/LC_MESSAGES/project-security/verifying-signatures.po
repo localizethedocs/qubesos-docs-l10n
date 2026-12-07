@@ -1,0 +1,1131 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../project-security/verifying-signatures.rst:3
+#: 098f3564e3184a01899749f91d7969c8
+msgid "Verifying signatures"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:6
+#: 1ab1aaa4c8254b7e80e55f836a3505f6
+msgid ""
+"The Qubes OS Project uses `digital signatures <https://en.wikipedia.org/wiki/"
+"Digital_signature>`__ to guarantee the authenticity and integrity of certain "
+"important assets. This page explains how to verify those signatures. It is "
+"extremely important for your security to understand and apply these "
+"practices."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:9
+#: d2706884049048a3923ee53723a58823
+msgid "What digital signatures can and cannot prove"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:12
+#: 778b5a3c3d84460cb8a94428e8db6e6c
+msgid ""
+"Most people — even programmers — are confused about the basic concepts "
+"underlying digital signatures. Therefore, most people should read this "
+"section, even if it looks trivial at first sight."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:14
+#: e7d925fb99454acfae48a745840cedf8
+msgid ""
+"Digital signatures can prove both **authenticity** and **integrity** to a "
+"reasonable degree of certainty. **Authenticity** ensures that a given file "
+"was indeed created by the person who signed it (i.e., that a third party did "
+"not forge it). **Integrity** ensures that the contents of the file have not "
+"been tampered with (i.e., that a third party has not undetectably altered "
+"its contents *en route*)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:16
+#: 084264e8c1aa4ef2a15d8f0bbc47b6f5
+msgid ""
+"Digital signatures **cannot** prove, e.g., that the signed file is not "
+"malicious. In fact, there is nothing that could stop someone from signing a "
+"malicious program (and it happens from time to time in reality)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:18
+#: a876931378474a91800501a8c9d6bab0
+msgid ""
+"The point is that we must decide who we will trust (e.g., Linus Torvalds, "
+"Microsoft, or the Qubes Project) and assume that if a trusted party signed a "
+"given file, then it should not be malicious or negligently buggy. The "
+"decision of whether to trust any given party is beyond the scope of digital "
+"signatures. It’s more of a social and political decision."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:20
+#: 0e0c49e1d89d400a8f9d89f94754fbed
+msgid ""
+"Once we decide to trust certain parties, digital signatures are useful, "
+"because they make it possible for us to limit our trust only to those few "
+"parties we choose and not to worry about all the bad things that can happen "
+"between them and us, e.g., server compromises (qubes-os.org will surely be "
+"compromised one day, so :ref:`don’t blindly trust the live version of this "
+"site <introduction/faq:should i trust this website?>`), dishonest IT staff "
+"at the hosting company, dishonest staff at the ISPs, Wi-Fi attacks, etc. We "
+"call this philosophy :ref:`distrusting the infrastructure <introduction/"
+"faq:what does it mean to \"distrust the infrastructure\"?>`."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:22
+#: 210c7ce4f63e4ae98269ee2cbc73ed5b
+msgid ""
+"By verifying all the files we download that purport to be authored by a "
+"party we’ve chosen to trust, we eliminate concerns about the bad things "
+"discussed above, since we can easily detect whether any files have been "
+"tampered with (and subsequently choose to refrain from executing, "
+"installing, or opening them)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:24
+#: fdd5177d5317452c942e8edf8c0fc392
+msgid ""
+"However, for digital signatures to make sense, we must ensure that the "
+"public keys we use for signature verification are the original ones. Anybody "
+"can generate a cryptographic key that purports to belong to “The Qubes OS "
+"Project,” but of course only the keys that we (the real Qubes developers) "
+"generate are the genuine ones. The rest of this page explains how to verify "
+"the authenticity of the various keys used in the project and how to use "
+"those keys to verify certain important assets."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:27
+#: 9f2a01cc62154fe790e78a161073c5c2
+msgid "OpenPGP software"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:30
+#: 430a12ed6a3e4198917f8dae3aca8415
+msgid ""
+"We use `PGP <https://en.wikipedia.org/wiki/Pretty_Good_Privacy>`__ "
+"(specifically, the `OpenPGP <https://en.wikipedia.org/wiki/"
+"Pretty_Good_Privacy#OpenPGP>`__ standard). Before we begin, you’ll need "
+"software that can manage PGP keys and verify PGP signatures. Any program "
+"that complies with the OpenPGP standard will do, but here are some examples "
+"for popular operating systems:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:32
+#: 23d035bee8f948149ad1130d517ec7f9
+msgid ""
+"**Linux:** `GnuPG <https://gnupg.org/download/index.html>`__ (`documentation "
+"<https://www.gnupg.org/documentation/>`__). Open a terminal and use the "
+"``gpg2`` command. If you don’t already have GnuPG installed, install it via "
+"your distro’s package manager or from the GnuPG website."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:34
+#: cf454c3cb0e645479a1baee8826bc6eb
+msgid ""
+"**Mac:** `GPG Suite <https://gpgtools.org/>`__ (`documentation <https://"
+"gpgtools.tenderapp.com/kb>`__). Open a terminal to enter commands."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:36
+#: 29efaabc4d1b4301b138f1eff9a9e0f4
+msgid ""
+"**Windows:** `Gpg4win <https://gpg4win.org/download.html>`__ (`documentation "
+"<https://www.gpg4win.org/documentation.html>`__). Use the Windows command "
+"line (``cmd.exe``) to enter commands."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:38
+#: e26e48f34a804461840aa195803e4ac7
+msgid ""
+"Throughout this page, we’ll use GnuPG via the ``gpg2`` command. If that "
+"doesn’t work for you, try ``gpg`` instead. If that still doesn’t work, "
+"please consult the documentation for your specific program (see links above) "
+"and the :ref:`project-security/verifying-signatures:troubleshooting faq` "
+"below."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:43
+#: d1c619867f6f40f78cfd8a1041e4800b
+msgid "How to import and authenticate the Qubes Master Signing Key"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:46
+#: 2c0102e856e44f1eaf9b7ff52f27aae0
+msgid ""
+"Many important Qubes OS Project assets (e.g., ISOs, RPMs, TGZs, and Git "
+"objects) are digitally signed by an official team member’s key or by a "
+"release signing key (RSK). Each such key is, in turn, signed by the `Qubes "
+"Master Signing Key (QMSK) <https://keys.qubes-os.org/keys/qubes-master-"
+"signing-key.asc>`__ (``0x427F11FD0FAA4B080123F01CDDFA1A3E36879494``). In "
+"this way, the QMSK is the ultimate root of trust for the Qubes OS Project."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:48
+#: c15187049530437ba15fbce3b5baa4ed
+msgid ""
+"The developer signing keys are set to expire after one year, while the QMSK "
+"and RSKs have no expiration date. The QMSK was generated on and is kept only "
+"on a dedicated, air-gapped “vault” machine, and the private portion will "
+"(hopefully) never leave this isolated machine."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:52
+#: 5574ab87d8ce4092a2de84d03955bcfe
+msgid ""
+"Before we proceed, you must first complete the prerequisite step "
+"of :ref:`installing OpenPGP software <project-security/verifying-"
+"signatures:openpgp software>`."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:54
+#: 43c0233a50234fba8d63bc9db5a1740d
+msgid ""
+"Once you have appropriate OpenPGP software installed, there are several ways "
+"to get the QMSK."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:56
+#: a2533f0e84fe4019b931c1bf81967847
+msgid ""
+"**If you’re on Qubes OS**, it’s available in every qube (`except dom0 "
+"<https://github.com/QubesOS/qubes-issues/issues/2544>`__):"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:63
+#: ff0d3e41d9d04f0390c701bb27f67747
+msgid ""
+"**If you’re on Fedora**, you can get it in the `distribution-gpg-keys "
+"<https://github.com/xsuchy/distribution-gpg-keys>`__ package:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:71
+#: 7ad6b10da201460db96a8108714ec779
+msgid "**If you’re on Debian**, it may already be included in your keyring."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:73
+#: 8fda92e2d356470c9a19dd04ea6e2d03
+msgid "You can also **fetch it with GPG**:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:80
+#: 5f64eb9a82054025bf75b25309430977
+msgid ""
+"Get it from a public `keyserver <https://en.wikipedia.org/wiki/"
+"Key_server_%28cryptographic%29#Keyserver_examples>`__ (specified on first "
+"use with ``--keyserver <URI>`` along with keyserver options to include key "
+"signatures), e.g.:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:87
+#: 416f6b86c1fc4a1da019be616402c183
+msgid ""
+"Or **download it as a file**, then import the file. Here are some example "
+"download locations:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:89
+#: c550ca57a1a24e6cbed097667c2badbd
+msgid ":doc:`Qubes security pack </project-security/security-pack>`"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:91
+#: 13880a7e2f4f472bb588a36b7deba6a6
+msgid ""
+"`Qubes keyserver <https://keys.qubes-os.org/keys/qubes-master-signing-"
+"key.asc>`__"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:93
+#: 2c99b59b5a5845cabb829b94496de3b8
+msgid ""
+"`Email to qubes-devel <https://groups.google.com/d/msg/qubes-devel/"
+"RqR9WPxICwg/kaQwknZPDHkJ>`__"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:95
+#: b62b0ecd467644bebadb5b5e3962daa0
+msgid ""
+"`Email to qubes-users <https://groups.google.com/d/msg/qubes-users/"
+"CLnB5uFu_YQ/ZjObBpz0S9UJ>`__"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:98
+#: 5d2d49dd5a774e588738732ce5b66d23
+msgid "Once you have the key as a file, **import it**:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:107
+#: 201e19697ed249b29bff9ca4a3661279
+msgid ""
+"Once you’ve obtained the QMSK, you must verify that it’s authentic rather "
+"than a forgery. Anyone can create a PGP key with the name “Qubes Master "
+"Signing Key” and the short key ID ``0x36879494``, so you cannot rely on "
+"these alone. You also should not rely on any single website, not even over "
+"HTTPS."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:109
+#: 0a100ab0daf5427ba1a774d3ccd3373b
+msgid ""
+"So, what *should* you do? One option is to use the PGP `Web of Trust "
+"<https://en.wikipedia.org/wiki/Web_of_trust>`__. In addition, some operating "
+"systems include the means to acquire the QMSK securely. For example, on "
+"Fedora, ``dnf install distribution-gpg-keys`` will get you the QMSK along "
+"with several other Qubes keys. On Debian, your keyring may already contain "
+"the necessary keys."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:111
+#: 96551ac8276b41c8a7e6e2d31747a82b
+msgid ""
+"Perhaps the most common route is to rely on the key’s fingerprint, which is "
+"a string of 40 alphanumeric characters, like this:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:119
+#: aeb7e17c82fd44fdac2635de85af6309
+msgid ""
+"Every PGP key has one of these fingerprints, which uniquely identifies it "
+"among all PGP keys. (On the command line, you can view a key’s fingerprint "
+"with the ``gpg2 --fingerprint <KEY_ID>`` command.) Therefore, if you know "
+"the genuine QMSK fingerprint, then you always have an easy way to confirm "
+"whether any purported copy of it is authentic, simply by comparing the "
+"fingerprints."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:121
+#: 566bff8d933e4877abe42aa83fc0f898
+msgid ""
+"But how do you know which fingerprint is the real one? After all, :ref:`this "
+"website could be compromised <introduction/faq:should i trust this website?"
+">`, so the fingerprint you see here may not be genuine. That’s why we "
+"strongly suggest obtaining the fingerprint from *multiple independent "
+"sources in several different ways*, then comparing the strings of letters "
+"and numbers to make sure they match."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:123
+#: f3c20756be744b5b9b20ed6b2425fd40
+msgid ""
+"For the purpose of convincing yourself that you know the authentic QMSK "
+"fingerprint, spaces and capitalization don’t matter. In other words, all of "
+"these fingerprints are considered the same:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:134
+#: a15822cae36a409f91068a77cae52335
+msgid ""
+"Instead, what matters is that *all* the characters are present in *exactly* "
+"the same order. If even one character is different, the fingerprints should "
+"not be considered the same. Even if two fingerprints have all the same "
+"characters, if any of those characters are in a different order, sequence, "
+"or position, then the fingerprints should not be considered the same."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:136
+#: 9f162196491e472eb44098f7ac533ae4
+msgid ""
+"However, for the purpose of *searching for*, *looking up*, or *entering* "
+"keys, spaces and capitalization can matter, depending on the software or "
+"tool you’re using. You may need to try different variations (e.g., with and "
+"without spaces). You may also sometimes see (or need to enter) the entire "
+"fingerprint prefixed with ``0x``, as in:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:145
+#: 9fcfd97217224b1c99b12d5f74d4ba09
+msgid ""
+"The ``0x`` prefix is sometimes used to indicate that the string following it "
+"is a hexadecimal value, and some PGP-related tools may require this prefix. "
+"Again, for the purpose of convincing yourself that you know the authentic "
+"QMSK fingerprint, you may safely ignore the ``0x`` prefix, as it is not part "
+"of the fingerprint. As long as the 40-character string after the ``0x`` "
+"matches exactly, the fingerprint is considered the same. The ``0x`` prefix "
+"only matters if the software or tool you’re using cares about it."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:147
+#: a304d0814f51417d941d55c3a2ed4011
+msgid ""
+"The general idea of “comparing fingerprints” is to go out into the world "
+"(whether digitally, physically, or both) and find other 40-character strings "
+"purporting to be the QMSK fingerprint, then compare them to your own "
+"purported QMSK fingerprint to ensure that the sequence of alphanumeric "
+"characters is exactly the same (again, regardless of spaces or "
+"capitalization). If any of the characters do not match or are not in the "
+"same order, then at least one of the fingerprints is a forgery. Here are "
+"some ideas to get you started:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:149
+#: e622c60eeb0a4c98bfbf12b29abc7c84
+msgid ""
+"Check the fingerprint on various websites (e.g., `mailing lists <https://"
+"groups.google.com/g/qubes-devel/c/RqR9WPxICwg/m/kaQwknZPDHkJ>`__, "
+"`discussion forums <https://forum.qubes-os.org/t/1441/9>`__, `social "
+"<https://x.com/rootkovska/status/496976187491876864>`__ `media <https://"
+"www.reddit.com/r/Qubes/comments/5bme9n/fingerprint_verification/>`__, "
+"`personal websites <https://andrewdavidwong.com/fingerprints.txt>`__)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:151
+#: 063c54f9de984fc1b06e3733fcbf725b
+msgid ""
+"Check against PDFs, photographs, and videos in which the fingerprint appears "
+"(e.g., `slides from a talk <https://hyperelliptic.org/PSC/slides/"
+"psc2015_qubesos.pdf>`__, on a `T-shirt <https://x.com/legind/status/"
+"813847907858337793/photo/2>`__, or in the `recording of a presentation "
+"<https://youtu.be/S0TVw7U3MkE?t=2563>`__)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:153
+#: 9ebf7972cc254fa0ae6bc4ac76575b39
+msgid ""
+"Ask people to post the fingerprint on various mailing lists, forums, and "
+"chat rooms."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:155
+#: 74ebb15656d348c78813e5e343901fa6
+msgid ""
+"Download old Qubes ISOs from different sources and check the included Qubes "
+"Master Signing Key."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:157
+#: 3ea5bbf6f1a947dcbda13d5d19e6c533
+msgid "Repeat the above over Tor."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:159
+#: 5fa3194aba1245faa941c5b2cc8a447f
+msgid "Repeat the above over various VPNs and proxy servers."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:161
+#: 857924932a0b4aea8b5da6d8930f65fc
+msgid ""
+"Repeat the above on different networks (work, school, internet cafe, etc.)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:163
+#: 26f8b95a571d4e77ab01dd816cc278b4
+msgid ""
+"Text, email, call, video chat, snail mail, or meet up with people you know "
+"to confirm the fingerprint."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:165
+#: 0b0ecee709a542f68f554bc73a92a32f
+msgid "Repeat the above from different computers and devices."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:169
+#: 63cfb9b43c3e4e83bcb3aaaaf5b5d1a6
+msgid ""
+"Once you’ve observed enough matching fingerprints from enough independent "
+"sources in enough different ways that you feel confident that you have the "
+"genuine fingerprint, keep it in a safe place. Every time you need to check "
+"whether a key claiming to be the QMSK is authentic, compare that key’s "
+"fingerprint to your trusted copy and confirm they match."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:171
+#: 3721cada54a14a8886b53a59610fb5f4
+msgid ""
+"Now that you’ve imported the authentic QMSK, set its trust level to "
+"“ultimate” so that it can be used to automatically verify all the keys "
+"signed by the QMSK (in particular, RSKs)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:215
+#: 156a692f22294950ba79e6145d2e2e39
+msgid ""
+"Now, when you import any of the release signing keys and many Qubes team "
+"member keys, they will already be trusted in virtue of being signed by the "
+"QMSK."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:217
+#: b67d1e0eb2f2432cb667a646310843ce
+msgid ""
+"As a final sanity check, make sure the QMSK is in your keyring with the "
+"correct trust level."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:229
+#: 952225dcd17a4b2ebec004556a6f24cd
+msgid ""
+"If you don’t see the QMSK here with a trust level of “ultimate,” go back and "
+"follow the instructions in this section carefully and consult "
+"the :ref:`project-security/verifying-signatures:troubleshooting faq` below."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:234
+#: 307b929c85b642ada233c3656804ef4f
+msgid "How to import and authenticate release signing keys"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:237
+#: 49d1b5491d0e44ca992db7ef9b152867
+msgid ""
+"Every Qubes OS release is signed by a **release signing key (RSK)**, which "
+"is, in turn, signed by the Qubes Master Signing Key (QMSK)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:241
+#: ../../../project-security/verifying-signatures.rst:319
+#: ../../../project-security/verifying-signatures.rst:410
+#: b36f642282a34ea893a33c7bb8b2a3a2 a2177ee7239e4cf98d3ba933aa5164ed
+#: 9a08607ec8bb4d349828d972bb441a80
+msgid ""
+"Before we proceed, you must first complete the following prerequisite steps:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:243
+#: ../../../project-security/verifying-signatures.rst:321
+#: ../../../project-security/verifying-signatures.rst:412
+#: cd3bbf1553be4ddf91ff93f3d2652e5e 71d4205bbec44ac6a047c5b6f4a21f2d
+#: dcca909a7e254bd3be7fd2e98bc4e100
+msgid ""
+":ref:`Install OpenPGP software. <project-security/verifying-"
+"signatures:openpgp software>`"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:245
+#: 626811b8e06c449dbcf07a0767393d1a
+msgid ":ref:`Import and authenticate the QMSK. <how-to-import-QMSK>`"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:249
+#: 64e04d46a5a34882a236c33d78a3a395
+msgid ""
+"After you have completed these two prerequisite steps, the next step is to "
+"obtain the correct RSK. The filename pattern for RSKs is :file:`qubes-"
+"release-{*}-signing-key.asc`, where :samp:`{*}` is either a major or minor "
+"Qubes release number, such as :samp:`4` or :samp:`4.3`. There are several "
+"ways to get the RSK for your Qubes release."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:251
+#: 4bd3aac9c1dc4a1d8b927ecea8ac8aad
+msgid ""
+"**If you have access to an existing Qubes installation**, the release keys "
+"are available **in dom0** or **in the official Fedora templates** (and qubes "
+"based on them), in :file:`/etc/pki/rpm-gpg/RPM-GPG-KEY-qubes-{*}`."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:253
+#: 40c15a6db3f44687acba829dc259ba9b
+msgid ""
+"These can be :doc:`copied from dom0 </user/how-to-guides/how-to-copy-from-"
+"dom0>` or :doc:`any qube based on fedora </user/how-to-guides/how-to-copy-"
+"and-move-files>` into other qubes for further use."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:255
+#: b1a155cb395f4149a58bbac33135b344
+msgid ""
+"If you wish to use one of these keys, **make sure to import it into your "
+"keyring**, e.g.:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:262
+#: 136571244457481fa13b5f0b987ecd40
+msgid "**Fetch it with GPG**:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:269
+#: 98fd7ea506ed4493a49c8b59080ecc92
+msgid ""
+"**Download it as a file**. You can find the RSK for your Qubes release on "
+"the `downloads <https://www.qubes-os.org/downloads/>`__ page. You can also "
+"download all the currently used developers’ signing keys, RSKs, and the "
+"Qubes Master Signing Key from the :doc:`Qubes security pack </project-"
+"security/security-pack>` and the `Qubes keyserver <https://keys.qubes-os.org/"
+"keys/>`__. Once you’ve downloaded your RSK, **import it with GPG**:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:278
+#: 391e0b5ed62b4f50ad379ef1f16b5b6c
+msgid ""
+"Now that you have the correct RSK, you simply need to verify that it is "
+"signed by the QMSK:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:293
+#: 6e5fe13e75f8439aa10249ccdb61e914
+msgid ""
+"This is just an example, so the output you receive may not look exactly the "
+"same (:samp:`{X}` will be replaced by the release number). What matters is "
+"the line with a ``sig!`` prefix showing that the QMSK has signed this key. "
+"This verifies the authenticity of the RSK. Note that the ``!`` flag after "
+"the ``sig`` tag is important because it means that the key signature is "
+"valid. A ``sig-`` prefix would indicate a bad signature, and ``sig%`` would "
+"mean that gpg encountered an error while verifying the signature. It is not "
+"necessary to independently verify the authenticity of the RSK, since you "
+"already verified the authenticity of the QMSK."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:295
+#: eb3799f6f4764fe691b419aac5b748a5
+msgid ""
+"As a final sanity check, make sure the RSK is in your keyring with the "
+"correct trust level:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:306
+#: f91ca2c1b33244e39dadbc267730a32d
+msgid ""
+"If you don’t see the correct RSK here with a trust level of “full” or "
+"higher, go back and follow the instructions in this section carefully, and "
+"consult the :ref:`project-security/verifying-signatures:troubleshooting faq` "
+"below."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:309
+#: b55a0b17d1c240db8bff104438ba8202
+msgid "How to obtain and authenticate other signing keys"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:312
+#: 0b5ecbbce33b4fe58bb1afec400232c3
+msgid ""
+"Please see the :doc:`Qubes security pack </project-security/security-pack>` "
+"documentation."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:315
+#: 39e99cc84e434e7fb4fb6263d03ac641
+msgid "How to verify detached PGP signatures on Qubes ISOs"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:323
+#: ../../../project-security/verifying-signatures.rst:414
+#: 7a598b930ccc46388f7ee6878e4e6083 5fdad346eb70462682f71c2b4c7d7d08
+msgid ""
+":ref:`Import and authenticate the Qubes Master Signing Key. <how-to-import-"
+"QMSK>`"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:325
+#: 4ab8bc7d53af4b478887f1b211137396
+msgid ""
+":ref:`Import and authenticate your release signing key. <how-to-import-RSK>`"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:329
+#: b92f97cd3a9746a0862c6583772dfc31
+msgid ""
+"Every Qubes ISO is released with a **detached PGP signature** file, which "
+"you can find on the `downloads <https://www.qubes-os.org/downloads/>`__ page "
+"alongside the ISO. If the filename of your ISO is :file:`Qubes-"
+"R{X}-86_64.iso`, then the name of the signature file for that ISO "
+"is :file:`Qubes-R{X}-86_64.iso.asc`, where :samp:`{X}` is a specific release "
+"of Qubes. The signature filename is always the same as the ISO filename "
+"followed by ``.asc``."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:331
+#: f56018229e57431cb26e1a5d6bfbf197
+msgid ""
+"**Download both the ISO and its signature file**. Put both of them **in the "
+"same directory**, then navigate to that directory. Now, you can verify the "
+"ISO by executing this GPG command in the directory that contains both files, "
+"make sure to replace :samp:`Qubes-R{X}` by the correct release number "
+"(i.e.: :samp:`Qubes-R{4.3}`):"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:344
+#: 37fbbb110c8a4874a1d1964d3d820ffe
+msgid ""
+"This is just an example, so the output you receive will not look exactly the "
+"same. What matters is the line that says ``Good signature from \"Qubes OS "
+"Release X Signing Key\"``. This confirms that the signature on the ISO is "
+"good."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:346
+#: 0296ab16cd934f709991cf40bbb20b2b
+msgid ""
+"If you don’t see a good signature here, go back and follow the instructions "
+"in this section carefully, and consult the :ref:`project-security/verifying-"
+"signatures:troubleshooting faq` below."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:349
+#: 5fe87ae5d3134013b84981547ca28c69
+msgid "How to re-verify installation media after writing"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:351
+#: 0b0a81de4c0c4c3c8153732a3158a137
+msgid "This is an optional section intended for advanced users."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:353
+#: e8bb893365a9495a8e8244b5dc7db7de
+msgid ""
+"**Why would you want to re-verify the data that has been written when you’ve "
+"already verified the original ISO?** Well, it’s conceivable that a "
+"sufficiently sophisticated adversary might allow your initial ISO "
+"verification to succeed (so as not to alert you that your machine has been "
+"compromised, for example), then surreptitiously modify the data as it is "
+"being written onto your installation medium, resulting in a compromised "
+"Qubes installer. This might increase the odds that the attack goes "
+"undetected. One way to mitigate this risk is to re-verify the installer "
+"after writing it onto an installation medium that cannot be altered, such as "
+"a USB drive with a properly implemented physical write-protect switch and "
+"firmware that is either unflashable or cryptographically signed (or both), "
+"as discussed in our :doc:`installation security considerations </user/"
+"downloading-installing-upgrading/install-security>`."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:355
+#: ae87c56e7c23458c85efe2cc4f30ff27
+msgid "Before we proceed, you must have:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:357
+#: d8e0222b91ad40d39c0c06ff7efc726b
+msgid ":ref:`an authentic RSK <how-to-import-RSK>`"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:358
+#: 3f5d67cd4d5847039ae7a6dfa16df919
+msgid ""
+":ref:`written a Qubes ISO onto your desired medium <user/downloading-"
+"installing-upgrading/installation-guide:copying the iso onto the "
+"installation medium>` (such as a USB drive or optical disc)"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:360
+#: dca33f430c044f58b4c53cfb4d11d4a8
+msgid ""
+"**First**, unplug your USB drive and flip the write protect switch so that "
+"the data on the drive can no longer be altered."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:362
+#: 2d1401354d774f95ba4f04db5a24e9b7
+msgid "Then, you have two options:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:364
+#: e158e58a762545a5ae2f6a5cf46bf86c
+msgid ""
+"**If you have a different computer** from the one you used to create the "
+"installation medium, consider using that computer, preferably an offline "
+"computer that has never seen the original ISO."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:365
+#: da704aab76d941bb80c1483b78c4af2c
+msgid ""
+"**If not**, try to at least use a fresh VM (e.g., a new qube if it’s a Qubes "
+"system), preferably offline and with a storage space that is too small to "
+"hold the original ISO"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:367
+#: 079ba6b830fc4670859ca763a5a578ba
+msgid ""
+"The idea is that the original system may have been compromised, and using a "
+"different one for re-verification forces your hypothetical adversary to "
+"compromise an additional system in order to succeed. After all, if your "
+"adversary knows the answer you’re looking for — namely, a match to the "
+"genuine ISO — and has access to that very ISO in the same re-verification "
+"environment, then there is little to prevent them from simply reading the "
+"original ISO and feeding you that result (perhaps while also reading from "
+"the USB drive and piping it into ``/dev/null`` so that you see the light on "
+"the USB drive blinking to support the illusion that the data is being read "
+"from the USB drive)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:369
+#: 5b336d620d0e41ccb9dba2bdd3b632d6
+msgid ""
+"Now, our goal is to perform **the same verification steps as we did with the "
+"original ISO**, except, this time, we’ll be reading the installer data "
+"directly from the write-protected USB drive instead of from the original ISO "
+"file."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:371
+#: 33c813dfbb204e2d839dcaccc9a3b3c0
+msgid ""
+"In order to do this, **we have to know the exact size, in bytes, of the "
+"original ISO**. There are two ways to get this information:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:373
+#: 3f0aff84388f4c419af373f8160a23ec
+msgid ""
+"**from the Qubes website**, by hovering over any ISO download button on the "
+"`downloads page <https://www.qubes-os.org/downloads/>`__. You can also view "
+"these values directly in the `downloads page’s source data <https://"
+"github.com/QubesOS/qubesos.github.io/blob/master/_data/downloads.yml>`__."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:374
+#: 1b93f41f25f94d59964ac2eb7df38819
+msgid "**from the ISO itself**:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:381
+#: 51fd695d495b48e4a4ed64ff7abbb329
+msgid ""
+"Where :file:`Qubes-R{X}-x86_64.iso` is your Qubes ISO (with :samp:`{X}` "
+"replaced by the release number). Note that your actual byte number will "
+"depend on which Qubes ISO you’re using. This is just an example."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:383
+#: c9d0fd7ebba4450f9c54fdac1e5eb815
+msgid ""
+"You can now use :program:`gpg` to verify the detached PGP signature directly "
+"against the data on the USB drive. The following command reads the exact "
+"number of bytes from your USB drive and pipes them into :program:`gpg`:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:398
+#: e6fc3c0b74e149dd9a9eaf6896074125
+msgid ""
+"Where :file:`/dev/{sdX}` is your USB drive, :samp:`<SIZE>` is the exact size "
+"in bytes of the original ISO and ``Qubes-RX-x86_64.iso.asc`` is the detached "
+"PGP signature file of the original ISO."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:400
+#: a5096cbc3de74e5089134fe244865554
+msgid ""
+"The usual form of a :program:`gpg` verification command is ``gpg --verify "
+"<SIGNATURE> <SIGNED_DATA>``. Our command is using shell redirection in order "
+"to use data from your USB drive as the ``<SIGNED_DATA>``, which is why the "
+"``-`` at the end of the command is required."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:403
+#: 2a80d2d887394faaa0c7601b9f04f0ef
+msgid ""
+"**The output you receive will not look exactly the same**, what matters is "
+"that you should receive a ``Good signature`` message for "
+"the :ref:`appropriate RSK <how-to-import-RSK>`, which should be signed by a "
+"copy of the :ref:`genuine QMSK <how-to-import-QMSK>`."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:406
+#: c3e3cca1302a4e868650a2a8f1f105ca
+msgid "How to verify signatures on Git repository tags and commits"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:416
+#: bf07787bc0614a66ace60d90edbf89dd
+msgid ""
+":doc:`Import and authenticate keys from the Qubes security pack (qubes-"
+"secpack). </project-security/security-pack>` Please see our :ref:`PGP key "
+"policies <project-security/security-pack:pgp key policies>` for important "
+"information about these keys."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:420
+#: b0e32e4a325849ec90a899ec44a79860
+msgid ""
+"Whenever you use one of the `Qubes repositories <https://github.com/"
+"QubesOS>`__, you should use Git to verify the PGP signature in a tag on the "
+"latest commit or on the latest commit itself. (One or both may be present, "
+"but only one is required.) If there is no trusted signed tag or commit on "
+"top, any commits after the latest trusted signed tag or commit should "
+"**not** be trusted. If you come across a repo with any unsigned commits, you "
+"should not add any of your own signed tags or commits on top of them unless "
+"you personally vouch for the trustworthiness of the unsigned commits. "
+"Instead, ask the person who pushed the unsigned commits to sign them."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:422
+#: f1d9e1e696fb40cfa51153d6d02cead0
+msgid ""
+"You should always perform this verification on a trusted local machine with "
+"properly authenticated keys rather than relying on a third party, such as "
+"GitHub. While the GitHub interface may claim that a commit has a verified "
+"signature from a member of the Qubes team, this is only trustworthy if "
+"GitHub has performed the signature check correctly, the account identity is "
+"authentic, an admin has not replaced the user’s key, GitHub’s servers have "
+"not been compromised, and so on. Since there’s no way for you to be certain "
+"that all such conditions hold, you’re much better off verifying signatures "
+"yourself. (Also see: :ref:`distrusting the infrastructure <introduction/"
+"faq:what does it mean to \"distrust the infrastructure\"?>`.)"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:425
+#: 3fc08b0f835941db942b9bc607a8b976
+msgid "How to verify a signature on a Git tag"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:433
+#: ../../../project-security/verifying-signatures.rst:449
+#: 4c4ed3cb838d452eb279d7dfa8898444 3e7a1998cc5647998fe3ca52b71f2b4d
+msgid "or"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:441
+#: 5110827e7e9541a5be942c99d7c78459
+msgid "How to verify a signature on a Git commit"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:457
+#: 13129799aca746e1b97919c97883ba5d
+msgid "Troubleshooting FAQ"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:461
+#: 1f8d9bddda784763b4e64e9c896d56cf
+msgid "Why am I getting \"Can't check signature: public key not found\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:464
+#: 22a0b5701c354dc2bb55b4c900651c7b
+msgid ""
+"You don’t have the correct :ref:`release signing key <how-to-import-RSK>`."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:467
+#: be7bc9c95b5d443588ebebceec9af60e
+msgid ""
+"Why am I getting \"BAD signature from ‘Qubes OS Release X Signing Key'\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:470
+#: f53ed56cf9ee49e8828eb2b86eb1cefc
+msgid "The problem could be one or more of the following:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:472
+#: 1a04be7fc5ef4779922612a343e32839
+msgid "You’re trying to verify the wrong file(s). Reread this page carefully."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:474
+#: 43f8b6fb6f03475abd84f5df2dee24a0
+msgid ""
+"You’re using the wrong GPG command. Follow the provided examples carefully, "
+"or try using ``gpg`` instead of ``gpg2`` (or vice versa)."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:476
+#: cbbb991cc7ce4df8a8e28feb03e0c354
+msgid ""
+"The ISO or :ref:`detached PGP signature file <project-security/verifying-"
+"signatures:how to verify detached pgp signatures on qubes isos>` is bad "
+"(e.g., incomplete or corrupt download). Try downloading the signature file "
+"again from a different source, then try verifying again. If you still get "
+"the same result, try downloading the ISO again from a different source, then "
+"try verifying again."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:481
+#: 5ebee6dd060147e091888d1a2fac44e6
+msgid "Why am I getting \"bash: gpg2: command not found\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:484
+#: 49dbd0525c98471faa519342e2aba9b8
+msgid ""
+"You don’t have ``gpg2`` installed. Please install it using the method "
+"appropriate for your environment (e.g., via your package manager), or try "
+"using ``gpg`` instead."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:487
+#: a231faa210f94dc7b99c898368a026dc
+msgid "Why am I getting \"No such file or directory\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:490
+#: 61ae1689c83846a7a33d039f06c41e50
+msgid ""
+"Your working directory does not contain the required files. Go back and "
+"follow the instructions more carefully, making sure that you put all "
+"required files in the same directory *and* navigate to that directory."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:493
+#: a048f0075e254fdaaa2ed6518956f9a8
+msgid ""
+"Why am I getting \"can't open signed data ‘Qubes-RX-x86_64.iso'\" / \"no "
+"signed data\" / \"can't hash datafile: No data\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:496
+#: ../../../project-security/verifying-signatures.rst:558
+#: 09cd61dd4aff4e8cb1a4355e84855206 ac8280c501ff467ba17c505d8d4c0a00
+msgid "The correct ISO is not in your working directory."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:499
+#: 208a2c71e7f5478d97c119489f18e308
+msgid ""
+"Why am I getting \"can't open ‘Qubes-RX-x86_64.iso.asc' / verify signatures "
+"failed: file open error\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:502
+#: dcec881efdca44f8ada3732682241db9
+msgid ""
+"The correct :ref:`detached PGP signature file <project-security/verifying-"
+"signatures:how to verify detached pgp signatures on qubes isos>` is not in "
+"your working directory."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:505
+#: 0d6330a8c31c42c7b9b1c1eb26659cb2
+msgid "Why am I getting \"no valid OpenPGP data found\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:508
+#: 07282e28cd384a67887f74e9cd0d5109
+msgid ""
+"Either you don’t have the correct :ref:`detached PGP signature file <project-"
+"security/verifying-signatures:how to verify detached pgp signatures on qubes "
+"isos>`, or you inverted the arguments to ``gpg2``. (The signature file goes "
+"first.)"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:511
+#: d75c85072a2f4546b8115dbfc01f6d91
+msgid ""
+"Why am I getting \"WARNING: This key is not certified with a trusted "
+"signature! There is no indication that the signature belongs to the owner.\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:514
+#: 239568d43a73454788059d31e59d5504
+msgid "There are several possibilities:"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:516
+#: 905ff46848a94654b4107da9a2cf9f1e
+msgid ""
+"You don’t have the :ref:`Qubes Master Signing Key <how-to-import-QMSK>`."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:518
+#: 421f792b24dd45bfbe6d3e5b678033a2
+msgid ""
+"You have not :ref:`set the Qubes Master Signing Key’s trust level correctly. "
+"<how-to-import-QMSK>`"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:520
+#: ec4817265d084198bc13aec036209c5b
+msgid ""
+"In the case of a key that is not directly signed by the Qubes Master Signing "
+"Key, you have not :ref:`set that key’s trust level correctly. <project-"
+"security/verifying-signatures:how to verify signatures on git repository "
+"tags and commits>`"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:525
+#: eef015042b6e4c93b76c8ec9bd558a29
+msgid "Why am I getting \"X signature not checked due to a missing key\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:528
+#: ac67fda31b8b41a69b205776c3471ad0
+msgid ""
+"You don’t have the keys that created those signatures in your keyring. For "
+"the purpose of verifying a Qubes ISO, you don’t need them as long as you "
+"have the :ref:`Qubes Master Signing Key <how-to-import-QMSK>` and "
+"the :ref:`release signing key <how-to-import-RSK>` for your Qubes release."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:531
+#: 659a6bab362f4b05a2ce0b62022ba782
+msgid ""
+"Why am I seeing additional signatures on a key with \"[User ID not found]\" "
+"or from a revoked key?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:534
+#: c31b4f4368794da4baa8b9659ea95c0b
+msgid ""
+"This is just a fundamental part of how OpenPGP works. Anyone can sign anyone "
+"else’s public key and upload the signed public key to keyservers. Everyone "
+"is also free to revoke their own keys at any time (assuming they possess or "
+"can create a revocation certificate). This has no impact on verifying Qubes "
+"ISOs, code, or keys."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:537
+#: 4b566580c66c43629e040c4f39220286
+msgid "Why am I getting \"verify signatures failed: unexpected data\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:540
+#: ../../../project-security/verifying-signatures.rst:546
+#: 255b7dbf273444dbaa70d5e2d46cff51 920600bd67404dda8fb056e41d8e7e9e
+msgid ""
+"You’re not verifying against the correct :ref:`detached PGP signature file "
+"<project-security/verifying-signatures:how to verify detached pgp signatures "
+"on qubes isos>`."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:543
+#: 08f05900dd9d4e9da0e92672dee0a548
+msgid "Why am I getting \"not a detached signature\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:549
+#: 8e18096cbe6948c7adf0c58a431bcde4
+msgid "Why am I getting \"CRC error; […] no signature found […]\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:552
+#: 1a2482b543da4b62a92ccf96c7097cf5
+msgid ""
+"You’re not verifying against the correct :ref:`detached PGP signature file "
+"<project-security/verifying-signatures:how to verify detached pgp signatures "
+"on qubes isos>`, or the signature file has been modified. Try downloading it "
+"again or from a different source."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:555
+#: cf5f771bf51e4f3cbe2fa85fca8b80a2
+msgid "Why am I getting \"WARNING: 1 listed file could not be read\"?"
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:561
+#: 4a14ba5df6a54eaaaa42db607b4d662a
+msgid "I have another problem that isn't mentioned here."
+msgstr ""
+
+#: ../../../project-security/verifying-signatures.rst:564
+#: a3e2fd25a4584ab2a4541ea4d2812c0c
+msgid ""
+"Carefully reread this page to be certain that you didn’t skip any steps. In "
+"particular, make sure you have the :ref:`Qubes Master Signing Key <how-to-"
+"import-QMSK>`, the :ref:`release signing key <how-to-import-RSK>` for your "
+"Qubes release, *and* the :ref:`detached PGP signature file <project-security/"
+"verifying-signatures:how to verify detached pgp signatures on qubes isos>`, "
+"all for the *correct* Qubes OS release. If your question is about GPG, "
+"please see the `GnuPG documentation <https://www.gnupg.org/documentation/"
+">`__. Still have question? Please see :doc:`help, support, mailing lists, "
+"and forum </introduction/support>` for places where you can ask!"
+msgstr ""

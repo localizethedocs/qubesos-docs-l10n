@@ -1,0 +1,242 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/building/qubes-iso-building.rst:3
+#: e25440ec348d454f93723965571136c6
+msgid "Qubes ISO building"
+msgstr "Qubes ISO 建置"
+
+#: ../../../developer/building/qubes-iso-building.rst:8
+#: 45fd7f00db0e49639b5110a547e220f7
+msgid ""
+"**Note:** These instructions concern the older Qubes builder (v1). It "
+"supports only building Qubes 4.2 or earlier.The build process has been "
+"completely rewritten in `qubes-builder v2 <https://github.com/QubesOS/qubes-"
+"builderv2/>`__      . This can be used for building Qubes R4.2 and later "
+"versions, and all related components."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:11
+#: 3e059df7fd6a4c5c9f9a2ae2fcada53d
+msgid "Build Environment"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:14
+#: 4240afbf39f740cc84f9e514825a4367
+msgid ""
+"Fedora 36 (and 37) has been successfully used to build Qubes R4.1 with the "
+"below steps. Other rpm-based operating systems may also work. Travis-CI uses "
+"Ubuntu 18.04 to perform test builds, except it can not test the ``./setup`` "
+"script."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:16
+#: cd3f23b38bf84f3a9f83df0c4f115a00
+msgid ""
+"**Notes:** On modern Fedora system (like Fedora 37) SeLinux is enforced by "
+"default and is blocking the build system. You would get error like “can’t "
+"create transaction lock on /…/rpm/.rpm.lock (Permission denied)”. You can "
+"set SeLinux to permissive mode with"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:23
+#: 7547ca01e0664f04944158aa23d08868
+msgid ""
+"In ``dom0``, install the Fedora 36 (or 37) template if you don’t already "
+"have it."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:31
+#: 2e0f4ecbf3a44a92a0085ccd006665a2
+msgid ""
+"Create a standalone AppVM from the Fedora template. Set private storage to "
+"at least 60 GB if you will be building only the default templates; 100 GB or "
+"more if you plan on additional. It’s not required, but if you allocate "
+"additional CPU cores, the build process can utilize them at some steps such "
+"as the kernel build. Likewise, more memory (up to 16 GB) can help. Last, you "
+"may want to disable memory balancing, but keep in mind the impact on your "
+"other qubes."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:33
+#: c13e9630745d44f68012647a628d388f
+msgid ""
+"Once you’ve built the development AppVM, open a Terminal window to it and "
+"install the necessary dependencies (see :doc:`QubesBuilder </developer/"
+"building/qubes-builder>` for more info):"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:41
+#: 1eaded39d5c34c76ab2046f4bfd2db87
+msgid ""
+"Get the necessary keys to verify the sources (run these and other commands "
+"below as a regular user, not root):"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:63
+#: 0660d807307b46b68d5496aa9066e813
+msgid ""
+"**Note** In the above process, we do *not* rely on the security of our "
+"server (keys.qubes-os.org) nor the connection (ssl, cert) – we only rely on "
+"you getting the Qubes Master Signing Key fingerprint *somehow* and ensuring "
+"they match! See :ref:`verifying signatures <project-security/verifying-"
+"signatures:how to import and authenticate the qubes master signing key>` for "
+"verification sources."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:65
+#: e1324345077e47288b4d35c0d74e2209
+msgid ""
+"Now let’s bootstrap the builder. Unfortunately, the builder cannot verify "
+"itself (the classic Chicken and Egg problem), so we need to verify the "
+"signature manually:"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:75
+#: 7fa5d92bff114edd88aa2c17de1defc8
+msgid ""
+"**Note** It’s very important to check if the verification message contains "
+"“Good signature from …” and does not contain “WARNING: This key is not "
+"certified with a trusted signature!”."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:77
+#: af594d01dcd146ee9a6a55b1af0e8841
+msgid ""
+"Assuming the verification went fine, we’re good to go with all the rest "
+"without ever thinking more about verifying digital signatures on all the "
+"rest of the components, apart from an additional step if doing a non-"
+"scripted build. The builder will do that for us for each component, every "
+"time we build, even for all auxiliary files (e.g. Xen or Linux kernel "
+"sources)."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:80
+#: 078a8f440b014fe09d949ba34967c897
+msgid "Build using setup script"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:83
+#: 1724c30c51bb441aae93f0465f659856
+msgid ""
+"Let’s configure the builder first (see :ref:`procedure <developer/building/"
+"qubes-iso-building:build using manual steps>` at bottom if you would prefer "
+"to manually configure):"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:106
+#: f142bca7b26e4d3591c0cdba4df0ae65
+msgid ""
+"Once it completes downloading, re-run ``setup`` to add the Whonix templates:"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:119
+#: ../../../developer/building/qubes-iso-building.rst:207
+#: 63ea28ab96854154994a3a846a660403 db912da761094954a9f27938ded5a008
+msgid "Continue the build process with:"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:128
+#: 0332e5ab01014872822a7fd6d1a61ee3
+msgid ""
+"When building the Whonix templates, you will often need to add/update the "
+"``WHONIX_TBB_VERSION`` variable in ``builder.conf`` at this stage to specify "
+"the currently shipping Tor Browser version. See the related note under "
+"`Extra Whonix Build Options <https://forum.qubes-os.org/t/18981>`__."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:130
+#: 40d51c6c322a456da32bf4df36b2a836
+msgid ""
+"You may also want to add ``COMPONENTS := $(filter-out gcc,$(COMPONENTS))`` "
+"to bypass a multiple hour compile step. See :ref:`QubesBuilder <developer/"
+"building/qubes-builder:use pre-built qubes packages>` for more detail."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:132
+#: ../../../developer/building/qubes-iso-building.rst:219
+#: f3922fc748de46b6be979cf49ee7de46 1bd18864936b4e6ea0b63d009199416d
+msgid "Finally, if you are making a test build, use:"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:141
+#: ../../../developer/building/qubes-iso-building.rst:228
+#: 04587939f1044436b98489dc10cf5d95 a5d626166c8143e09c241729cc3fa47f
+msgid ""
+"Or for a fully signed build (this requires setting ``SIGN_KEY`` in "
+"``builder.conf``):"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:151
+#: ../../../developer/building/qubes-iso-building.rst:238
+#: 2b1560d37f9d4b9f86713114049934da 1c369c6542b74035ba17bd14c2f0ebfc
+msgid "Enjoy your new ISO!"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:154
+#: 4cb54c8e136b4ef8a2487ff33f0508dd
+msgid "Build using manual steps"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:157
+#: 0245ec02f74b4e4ba950ed4e5d03cc31
+msgid ""
+"Instead of using ``./setup``, you can manually configure the build. The "
+"script takes care of a lot of the keyring preparation for us, so we first "
+"need to set that up."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:159
+#: 4d2ff2c9fdef436a97ea13d914db4670
+msgid "If you will be building Whonix templates:"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:169
+#: 1445b73705b94780bd7518db73111368
+msgid ""
+"**Note:** It’s very important to check the fingerprint displayed against "
+"multiple sources such as the `Whonix web site <https://www.whonix.org/wiki/"
+"Whonix_Signing_Key>`__, etc. It should look something like this:"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:184
+#: 1ff6a873b7c642e3914e9c87accd8c41
+msgid "Next, prepare the Git keyring directory and copy them in:"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:196
+#: c2cbd76169004494a27bff0adb907107
+msgid "Copy one of the example configurations:"
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:205
+#: 0a2416e292724bdeb6e08860c5ed2790
+msgid ""
+"Edit ``builder.conf``, referring to ``doc/Configuration.md`` for a "
+"description of all available options."
+msgstr ""
+
+#: ../../../developer/building/qubes-iso-building.rst:217
+#: 79f0660772244c6fb4bbc37d44eaec42
+msgid ""
+"When building the Whonix templates, you will often need to add/update the "
+"``WHONIX_TBB_VERSION`` variable at this stage to specify the currently "
+"shipping Tor Browser version. See the related note under `Extra Whonix Build "
+"Options <https://forum.qubes-os.org/t/18981>`__."
+msgstr ""

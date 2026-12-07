@@ -1,0 +1,237 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:3
+#: 64dd9b18e4564095942405b3e5492170
+msgid "Resize disk image"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:7
+#: d8d853f2aa8846d48504c6bd9e9d2ec5
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:9
+#: 2053b8e05f5b4cdeae03c70d38b2bf62
+msgid ""
+"By default Qubes uses thin volumes for the disk images. This means that "
+"space is not actually allocated for the volume until it is used. So a 2GB "
+"private volume with 100M of files will only use 100M. This explains how you "
+"can have *many* qubes with large private volumes on quite a small disk. This "
+"is called over provisioning. You should keep an eye on the :guilabel:`Qubes "
+"Disk Space widget` to see how much free space you actually have."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:11
+#: bfae1c8b0d1349e9b40e9dcf59e353f6
+msgid ""
+"It is easy to increase the size of disk images. There are risks attached to "
+"reducing the size of an image, and in general you should not need to do this."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:14
+#: 845dc5bb73d8402fa19ce395d908aa06
+msgid "Increasing the size of Disk Images"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:17
+#: 8501552f3c9b49aeb6d7ecb13fdfb868
+msgid ""
+"There are several disk images which can be easily extended, but pay "
+"attention to the overall consumed space of your sparse/thin disk images. In "
+"most cases, the GUI tool Qube Settings (available for every qube from the "
+"Start menu, and also in the Qube Manager) will allow you to easily increase "
+"maximum disk image size."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:19
+#: 45f46be6bb6341d6b5300daa38db8ad3
+msgid "vm-settings-disk-image.png"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:24
+#: 22b42d52238a4941818029b6037e2df1
+msgid ""
+"In case of standalone qubes and templates, just change the Disk Storage "
+"settings above. If the standalone fails to start, temporarily increase the "
+"``qrexec_timeout``, `as described here <https://github.com/QubesOS/qubes-"
+"issues/issues/9251#issuecomment-2121596415>`__."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:26
+#: 4eb87628df6846e085d486ad981827bd
+msgid ""
+"In case of template-based qubes, the private storage (the /home directory "
+"and user files) can be changed in the qube’s own settings, but the system "
+"root image is :doc:`inherited from the template </introduction/getting-"
+"started>`, and so it must be changed in the template settings. If you are "
+"increasing the disk image size for Linux-based qubes installed from Qubes OS "
+"repositories in Qubes 4.0 or later, changing the settings above is all you "
+"need to do - in other cases, you may need to do more, according to "
+"instructions below. See also the OS-specific follow-up instructions below."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:32
+#: 6564afcf39a74caf9630e97d49e243ee
+msgid "Increasing the size of Disk Images with :program:`qvm-volume`"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:37
+#: 7fa676bbb1514a7780ae94d57b8f4698
+msgid ""
+"Use either GUI tool Qube Settings (``qubes-vm-settings``) or the CLI tool "
+"``qvm-volume``. Maximum size which can be assigned through Qube Settings is "
+"1048576 MiB - if you need more, use ``qvm-volume``:"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:45
+#: 1f13581a8b48474bb52c14689d5402c2
+msgid "OR"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:53
+#: 6adb7594e2864560b842714370760f73
+msgid ""
+"**Note:** Size is the target size (i.e. 4096MB or 16GB, …), not the size to "
+"add to the existing disk."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:55
+#: 9500d8c97f9c44e19bcd1f8762400f79
+msgid ""
+"If you have run out of space for software in your Template, you need to "
+"increase *root image* of the Template (not private storage!). **Make sure "
+"changes in the Template between reboots don’t exceed 10G.** It is "
+"recommended that you restart (or start and then shutdown, if it is not "
+"running) the template after resizing the root image."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:57
+#: f989ac8e840a4b1698dd965d99e3314a
+msgid "If you are **not** using Linux in the qube, you will also need to:"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:59
+#: 933ef9b261c34237a483cc2240e0347b
+msgid "Start the template."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:61
+#: 1020e54f5b144404a234cc3b59b4aa51
+msgid "Resize the filesystem using OS appropriate tools."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:63
+#: 5ee9395a01644cebb1cba2da12e8d6b2
+msgid ""
+"Verify available space in the template using ``df -h`` or OS specific tools."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:65
+#: 50983083ae32401ca6f6cadbfe3b676b
+msgid "Shutdown the template."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:70
+#: a4a6ddfcde5045e9a038f36173b025c2
+msgid "Windows 7"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:73
+#: 2511486044274149bef3412ced54e9aa
+msgid "Click Start"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:75
+#: cca25717bfd04b8793512994b3ce939b
+msgid "type “diskmgmt.msc” - this takes you to Disk Management"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:77
+#: d17f3baeabb64f3d938ddca61bb1f93b
+msgid "Right-click on your existing volume, select “Extend Volume…”"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:79
+#: 231b91b0dac7471ea18858ecae8fd762
+msgid "Click through the wizard."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:83
+#: 887c05a53b7a469bb71e0711572b7272
+msgid "No reboot required."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:86
+#: abdbe481049e4e988e9ec0bfb80844f8
+msgid "FreeBSD"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:99
+#: 5214b91b5ee44606b33891283b87edc6
+msgid "Linux"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:102
+#: 475c31b907284e1ab88ae287cf957b8a
+msgid ""
+"Qubes will automatically grow the filesystem for you on all app qubes with "
+"Qubes packages installed (which are all app qubes installed from templates, "
+"cloned from templates etc. - if you have not created an empty HVM and "
+"installed a Linux distribution in it, without using Qubes repositories, you "
+"are almost certainly safe). Otherwise, you will see that there is "
+"unallocated free space at the end of your primary disk. You can use standard "
+"linux tools like ``fdisk`` and ``resize2fs`` to make this space available."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:105
+#: 166e460af775446e8f679932ac96cede
+msgid "Decreasing the size of Disk Images"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:108
+#: 302920b7e3d64a54ab9a83e25442970c
+msgid ""
+"The number shown for “storage max size” does not mean that the storage is "
+"really using that amount. In most cases you need not worry about the size "
+"shown. If you have increased the max size, and do not need it, then you "
+"*can* reduce the allocated size, but there is a risk of data loss. Remember "
+"you really dont need to do this."
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:110
+#: 0760558133934b319fdf95741216b121
+msgid ""
+"You can create a new qube, copy your files in to the new qube, and delete "
+"the old qube. (Simple and effective.)"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:112
+#: 8784a67ff1e24008a95beafd56379b90
+msgid ""
+"Or you can take the risk of reducing the size of the disk. For example, to "
+"reduce the private storage of qube1 to 1GiB: Open a terminal in dom0:"
+msgstr ""
+
+#: ../../../user/advanced-topics/resize-disk-image.rst:121
+#: 64ed94f718be466e8c8f5c1b6afce175
+msgid ""
+"If you have a SSD see `here <https://forum.qubes-os.org/t/19054>`__ for "
+"information on using fstrim."
+msgstr ""
