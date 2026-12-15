@@ -1,0 +1,243 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:3
+#: 16044c5e8dec49af9f924ae1f67f76f3
+msgid "How to copy and paste text"
+msgstr "如何複製並貼上文字"
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:5
+#: e521523f54a3480fb121110fb8db1d13
+msgid ""
+"Qubes OS features a secure inter-qube clipboard, the global clipboard, that "
+"allows you **to copy and paste plain text** between qubes."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:7
+#: db03f0dc6afe4b43af23847ffcb92512
+msgid ""
+"If you wish to copy more complex data, such as rich text or images, or copy "
+"from dom0, see:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:9
+#: 42bab7e035414095ae151394eaf0a1db
+msgid ":doc:`/user/how-to-guides/how-to-copy-and-move-files`"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:10
+#: d6de76fa066e463bbaec29c4c47a6c9d
+msgid ":doc:`/user/how-to-guides/how-to-copy-from-dom0`"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:12
+#: 15b42833206648edb2e767ad64e6bb04
+msgid "In order to copy text from qube A to qube B:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:14
+#: bfd29c5725354876b5e9fc80b6d3c6ac
+msgid ""
+"Select text from the source app in qube A, then copy it normally (e.g., by "
+"pressing :kbd:`Ctrl` + :kbd:`C`)."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:16
+#: 7c6e28a6cfeb40c3ba6fd83afd8251e4
+msgid ""
+"With the source app in qube A still in focus, press :kbd:`Ctrl` "
+"+ :kbd:`Shift` + :kbd:`C`. This copies the text from qube A’s clipboard to "
+"the global clipboard. You will see a notification that the content has been "
+"copied *to* the global clipboard, showing the number of bytes copied."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:18
+#: a2415038202e4c6c9e8a43889bd0f2ed
+msgid ""
+"Select the target app in qube B and press :kbd:`Ctrl` + :kbd:`Shift` "
+"+ :kbd:`V`. This copies the text from the global clipboard to qube B’s "
+"clipboard and clears the global clipboard, ensuring that only qube B will "
+"have access to the copied text. You will see a notification that this has "
+"happened."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:20
+#: 03c29d19ff364f18ab50831e51431012
+msgid ""
+"Paste the text in the target app in qube B normally (e.g., by "
+"pressing :kbd:`Ctrl` + :kbd:`V`)."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:22
+#: d1a3bd40ea834ee2b77d6c69e1dbf92d
+msgid ""
+"This process might look complicated at first glance, but in practice it is "
+"actually very easy and fast once you get used to it. At the same time, it "
+"provides you with full control over exactly which qube receives the content "
+"of the global clipboard every time."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:24
+#: ba3b242204324f0585c1d5c41d4c6d13
+msgid ""
+"You cannot use the global clipboard to paste back to the same qube where you "
+"copied text. If you try to do this you will see a warning that this is "
+"prohibited."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:26
+#: 1d338105dc6e40299ba0d01cd25e3a27
+msgid ""
+"Some applications, like xterm and uxterm, require configuration to ensure "
+"that the copy process places data on to the local clipboard."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:29
+#: 8bda9454ae814aa5ad97b15c53cc05f7
+msgid "Security"
+msgstr "安全性"
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:31
+#: 27ecf51a5095497b9aaf3d20f6841152
+msgid ""
+"The global clipboard system is secure because it doesn’t allow any qube "
+"other than your selected target to steal contents from the global clipboard. "
+"Without such a system in place, if you copied a password from the password "
+"manager in your vault qube to another qube, for example, it would "
+"immediately be leaked to every other running qube in the system, including "
+"qubes that are untrusted by default, such as ``sys-net``. By giving you "
+"precise control over exactly which qube receives the global clipboard "
+"content, then immediately wiping the global clipboard afterward, Qubes OS "
+"protects the confidentiality of the text being copied."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:33
+#: ec8aba1f90504865ba86e356d32e207d
+msgid ""
+"However, you should keep in mind that performing a copy and paste operation "
+"from a *less trusted* to a *more trusted* qube is always potentially "
+"insecure, since the data that you copy could exploit some hypothetical bug "
+"in the target qube. For example, the seemingly-innocent link that you copy "
+"from an untrusted qube could turn out to be a large buffer of junk that, "
+"when pasted into the target qube’s word processor, could exploit a "
+"hypothetical bug in the undo buffer. This is a general problem and applies "
+"to any data transfer from *less trusted* to *more trusted* qubes. It even "
+"applies to copying files between physically separate (air-gapped) machines. "
+"Therefore, you should always copy clipboard data only from *more trusted* to "
+"*less trusted* qubes."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:35
+#: 951735eec8f04d9fb10998f4565eece0
+msgid ""
+"See also `this article <https://blog.invisiblethings.org/2011/03/13/"
+"partitioning-my-digital-life-into.html>`__ for more information on this "
+"topic, and some ideas of how we might solve this problem in some future "
+"version of Qubes, as well as `this message <https://groups.google.com/group/"
+"qubes-devel/msg/48b4b532cee06e01>`__ from qubes-devel."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:38
+#: 74a85e21366847a78ca4d5cce31be140
+msgid "Focus stealing"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:40
+#: f09fedb99389483daf99adea9b26e11c
+msgid ""
+"The above discussion assumes that you control which window is focused in "
+"dom0 at the time of the paste. However, the default install of the Xfce "
+"window manager is configured to give focus to newly created windows. This "
+"means that a malicious qube could potentially “steal the focus” by creating "
+"a window just before you press :kbd:`Ctrl` + :kbd:`Shift` + :kbd:`V`, and so "
+"would receive the data instead of your intended target. (Focus stealing is a "
+"risk any time you are typing confidential data, but a Qubes clipboard paste "
+"probably presents the greatest risk of leaking an entire password before you "
+"have time to react). You may be able to mitigate this risk by changing the "
+"window manager configuration. For example, in Xfce, you could run ``xfwm4-"
+"settings`` in dom0, go to the :guilabel:`Focus` tab, and un-"
+"check :guilabel:`Automatically give focus to newly created windows`. "
+"However, we have not confirmed whether such settings are sufficient to "
+"prevent a malicious qube from stealing the focus in all cases."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:43
+#: 6a94aff6d0d4474ca2895101e9ebafd4
+msgid "Clipboard automatic policy enforcement"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:45
+#: b4a380598f9f4478ac8a963d64139b2b
+msgid ""
+"The global clipboard is configurable like any other policy, see: :doc:`/user/"
+"how-to-guides/how-to-edit-a-policy`."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:48
+#: a73b31c5fc9e4d50a63a2abc01983d99
+msgid "Automatic clipboard wiping"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:50
+#: b7f407c0b63d455ca1d8117520cb48ee
+msgid ""
+"By default data pasted into a qube will remain there until you copy "
+"something else or restart the qube. It’s possible to make the ``qubes-gui`` "
+"process inside a qube wipe the clipboard automatically a minute after the "
+"last paste operation. This helps protect you from accidentally pasting the "
+"old content of the clipboard like a password in the wrong place (like a "
+"browser search bar). Since qubes don’t share the same clipboard, software "
+"like KeePassXC isn’t able to automatically wipe the clipboard of other qubes."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:52
+#: 3f222dd327324648901e113f213c2664
+msgid ""
+"To enable automatic wiping of the clipboard after a minute :doc:`enable the "
+"service </user/how-to-guides/how-to-enable-a-service>` called `gui-agent-"
+"clipboard-wipe`."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:55
+#: c463e89c480e4b6e953511b2510c7205
+msgid "Shortcut configuration"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:57
+#: 5ba0e645d044498385759455e9cfaa54
+msgid ""
+"The copy/paste shortcuts are configurable via :program:`Qubes OS Global "
+"Config`, in the :guilabel:`Clipboard` tab."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:62
+#: ccd2e4235ba64dc086395f79cad3166a
+msgid ""
+"You can also change them using :doc:`qvm-features <core-admin-"
+"client:manpages/qvm-features>`. The following commands would change the "
+"*copy/paste to global clipboard* shortcuts to :kbd:`Win` + :kbd:`c` for "
+"copy, and :kbd:`Win` + :kbd:`v` for paste:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-copy-and-paste-text.rst:70
+#: a50d15f0f1ba43ec80dd791b5cb7e4e3
+msgid ""
+"For the changes to take effect in a qube, you need to restart the qube after "
+"changing the shortcuts."
+msgstr ""

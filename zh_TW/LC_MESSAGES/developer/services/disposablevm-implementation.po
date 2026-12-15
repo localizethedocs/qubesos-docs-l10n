@@ -1,0 +1,703 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/services/disposablevm-implementation.rst:3
+#: d7cb64829a4548b7b893eb4089e37795
+msgid "Disposable implementation"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:7
+#: d59dbb43ec584389a5f528f887ddfd25
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:10
+#: 96399ed47ead4677bfe806f2b6368f5b
+msgid "Disposable behavior"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:13
+#: d34bdd67e85d426a8ad581c032330b14
+msgid ""
+"A :term:`disposable template <disposable template>` is not a disposable qube "
+"in itself, but a qube that can be used to create different disposable types: "
+"normal :term:`disposables <disposable>` and :term:`named disposables <named "
+"disposable>`. This intermediary template serves different functions: first, "
+"it allows customization of the private volume of a disposable, and second, "
+"it provides a degree of inheritance that would not be possible with normal "
+"templates. It has the :py:attr:`~core-"
+"admin:qubes.vm.mix.dvmtemplate.DVMTemplateMixin.template_for_dispvms` "
+"property enabled, being a :py:class:`~core-"
+"admin:qubes.vm.mix.dvmtemplate.DVMTemplateMixin`."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:15
+#: 4566867cbfed4e4c901a21f511b2313d
+msgid ""
+"A :term:`disposable` is a qube with the :py:class:`~core-"
+"admin:qubes.vm.dispvm.DispVM` class and is based on a disposable template. "
+"Every disposable type has all of its volumes configured to "
+"disable :py:attr:`~core-admin:qubes.storage.Volume.save_on_stop`, therefore "
+"no changes are saved on shutdown. Normal disposables enable the "
+"property :py:attr:`~core-admin:qubes.vm.dispvm.DispVM.auto_cleanup` by "
+"default, thus Qubes OS automatically removes the qube upon shutdown. Named "
+"disposables don't enable :py:attr:`~core-"
+"admin:qubes.vm.dispvm.DispVM.auto_cleanup` by default, thus the qube "
+"skeleton is not removed upon shutdown, thus allowing to keep qube settings."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:17
+#: 69c20752422b4f099b1384ec1166a252
+msgid ""
+"Named disposables are useful for service qubes, as referencing static names "
+"is easier when the qube name is mentioned on qrexec policies "
+"(:file:`qubes.UpdatesProxy` target) or as a property of another qube, such "
+"as a disposable :term:`net qube` which is referenced by downstream clients "
+"in the ``netvm`` property."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:19
+#: b31758e6f44e4f04b5e2065f7275b9c0
+msgid ""
+"Disposables are generally named according to the :samp:`disp{1234}` scheme, "
+"where :samp:`{1234}` is derived from the :py:attr:`~core-"
+"admin:qubes.vm.dispvm.DispVM.dispid` property, a random integer ranging from "
+"0 to 9999 with a fail-safe mechanism to avoid reusing the same value in a "
+"short period. Named disposables have a user-set permanent name."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:23
+#: b039d4a125cc4675acc246cebe647d23
+msgid "Creating disposables through qrexec"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:25
+#: b2094a09b78f44758260a3c9f7c3ae08
+msgid ""
+"Every qube has the :py:attr:`~core-"
+"admin:qubes.vm.dispvm.DispVM.default_dispvm` property, which defines which "
+"disposable template will be used to spawn disposables for this qube by "
+"default (when using actions such as \"open in disposable\"). It can have one "
+"of three values:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:28
+#: 5ff257c91a694f0ba8fdac3c774f1ffc
+msgid "a disposable template"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:29
+#: 2cd49f43ff0c459bb0b3f0c8422ed9e0
+msgid "empty value"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:30
+#: 9949a5444b7746ada9cbcb901140a43f
+msgid ""
+"default system value (this will use the system-wide :py:attr:`~core-"
+"admin:qubes.vm.dispvm.DispVM.default_dispvm` property)"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:32
+#: 63b138f0c9e34965a9158141aa8b912a
+msgid ""
+"In case of disposables, this property is by default set to their own "
+"disposable template, to avoid data leaks through, for example, using "
+"unintended network access paths."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:34
+#: 87eb5e34d197419d8c538e9e4456aeba
+msgid ""
+"This value is also used in case of qrexec policy: when policy rules use "
+"the :doc:`@dispvm <core-qrexec:qrexec-policy>` tag, it translates to \"a "
+"disposable based on the source qube's :py:attr:`~core-"
+"admin:qubes.vm.dispvm.DispVM.default_dispvm`. It is most commonly used to "
+"open files and URLs, (:file:`qubes.OpenInVM` and :file:`qubes.OpenURL`, "
+"respectively)."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:36
+#: 497e6d8bbaae4e49a5fcfd8ff08a7c56
+msgid ""
+"If you want to allow creating disposables based on different disposable "
+"templates, you can use the disposable template name or tag as destination. "
+"In particular:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:38
+#: 02daabc7191646fa84c791d47743b6eb
+msgid ""
+":samp:`@dispvm:{DISPOSABLE_TEMPLATE}`, where :samp:`{DISPOSABLE_TEMPLATE}` "
+"is the desired template;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:39
+#: 5733a2fbcee045c380b8af9f38dda885
+msgid ""
+":samp:`@dispvm:@tag:{CUSTOM_TAG}`, where :samp:`{CUSTOM_TAG}` is the tag of "
+"your choice."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:42
+#: 729a97b3bbcc41418ed67a2dc45c6cf5
+msgid "Preloaded disposables"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:45
+#: 67fe9344465b463d8c0edd267fabb45b
+msgid ""
+"Starting new disposables can be a slow process. To speed it up, Qubes OS "
+"provides disposable preloading, which enables fast retrieval of fresh "
+"disposables."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:47
+#: 9408312e7cef4427bdf9a96afaeac60d
+msgid ""
+"Instead of performing the whole startup each time a new :term:`disposable` "
+"is requested, preloading keeps prepared (running and paused) qubes in the "
+"background, ready to be used when needed. In order to accomplish this, they "
+"are started in the background without user interaction, hidden from most "
+"graphical applications by being :term:`internal <internal qube>`. They are "
+"unpaused (transparently) when a disposable qube is requested by the user."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:50
+#: e2ceaa76a343415ebf6695770816fd6f
+msgid "Preloaded disposable's stages"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:52
+#: b2cc001b223046c5aa171191583e8d75
+msgid ""
+"There are several stages a disposable goes through when preloading is "
+"enabled:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:54
+#: e9d25496bc5c4d20ac0badb3f7ff3740
+msgid ""
+"**Preload**: The qube is created and marked as preloaded. The qube is not "
+"visible in GUI applications."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:56
+#: 56e42637a12d4a9dbcaf96afd4384304
+msgid ""
+"**Startup**: Begins qube startup, starts basic services and attempts to "
+"pause the qube."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:58
+#: 3f120e5ab7164c85890ec8a2975a52f5
+msgid ""
+"**Request**: Triggered by the user requesting a new disposable qube. The "
+"qube is removed from the preload list. If qube startup has not yet reached "
+"pause, the pause stage is skipped."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:60
+#: 66e977fa678c4da6adb6b1bdbc37cabf
+msgid ""
+"**Used**: The qube is marked as used and will be unpaused/resumed (if "
+"needed). At this stage, GUI applications treat the qube as any other "
+"disposable and the qube object is returned to the caller if requested."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:63
+#: e8c0fef57de1462eb1d57ebb88ec369f
+msgid "Preloaded disposable's worry-free life-cycle"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:66
+#: 9760d75e02074846b904ff067001d46d
+msgid ""
+"There are several events that may trigger the creation or deletion of "
+"preloaded disposables. Qubes OS attempts to maintain as many preloaded "
+"disposables as the user set through the ``preload-dispvm-max`` feature, and "
+"any preloaded disposables that are invalid will be deleted or replaced as "
+"soon as possible. This is balanced by the need to ensure the system is "
+"responsive, thus the refreshing of disposables may take some time."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:70
+#: 93016af9a87d43138cf340c82873d7d6
+msgid "Preloaded disposable's management"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:72
+#: 149d7eb4c3b242fdb9979dbd5b36e11d
+msgid ""
+"Maximum number of preloaded disposables is defined by the ``preload-dispvm-"
+"max`` feature. This feature can be set on any disposable template (this "
+"defines the maximum number of disposables preloaded from this template), and "
+"on the ``dom0`` (this defines the maximum number of disposables preloaded "
+"from the system-wide default disposable template). In case those values "
+"conflict, the ``dom0`` value takes precedence (for example, if ``preload-"
+"dispvm-max`` is set to 0 on the ``default-dvm`` disposable template, which "
+"is the default disposable template, and to 4 on ``dom0``, Qubes OS will "
+"attempt to preload 4 disposables from ``default-dvm``)."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:74
+#: 8bc956b036d448abb76283bd9cb91ff4
+msgid ""
+"These are common events that trigger changes in preloaded disposables "
+"quantity:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:76
+#: 3dc0d8719f57494e964ab174230cd209
+msgid "Create or remove:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:78
+#: 773b364ba7d84bc5b7d8318170604aae
+msgid "Changing the ``preload-dispvm-max`` feature;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:79
+#: 897a938735ca44dbba505454d03ae95f
+msgid ""
+"Changing system-wide :py:attr:`~core-"
+"admin:qubes.vm.dispvm.DispVM.default_dispvm` if system-wide ``preload-dispvm-"
+"max`` is set to a different value than the disposable template setting;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:80
+#: 655ab4e211904fc496b246056a3de5fe
+msgid "Refill:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:82
+#: 0f6813d63a6741f397400bd2301e18da
+msgid "(Re)starting :file:`qubes-preload-dispvm.service`;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:83
+#: 9204a24d4a5c46e88909bcd47a49aea6
+msgid "Requesting a disposable;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:84
+#: dac6c3406b7b40c795824b78fb058212
+msgid ""
+"Using a preloaded disposable (both this and requesting a disposable trigger "
+"a refill, in case one of them fails - this ensures maximum preloading if "
+"possible);"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:86
+#: 1ff4cfc90b6c45a08648c95b61e06966
+msgid "Refresh (delete old preloaded disposables and create then anew):"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:88
+#: c3449cc95d7840bcbf32de4524e28504
+msgid "Updating the volumes of a template or disposable template;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:89
+#: 0527d8cdc4d242b7b2fd9a93f5065f92
+msgid ""
+"Qubesd was interrupted mid preload creation, on the next service "
+"restart, :py:meth:`domain-load <core-"
+"admin:qubes.vm.mix.dvmtemplate.DVMTemplateMixin.on_domain_loaded>` of the "
+"disposable template."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:92
+#: 6c646508379942a39044d0e9e6118415
+msgid "Availability gaps"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:95
+#: 1493881f9ff746088af01644e9f32a18
+msgid ""
+"Some events that may cause a temporary gap in preloaded disposable "
+"availability:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:97
+#: 7a22002a3dc948cb8854be00c738aa45
+msgid "There is not enough memory to preload at the moment;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:98
+#: a531af9646404d56b832b0730571331f
+msgid ""
+"Service to check if the system is fully operational has failed and will "
+"remove the qube. This will not cause repeated attempts as it most likely "
+"would lead to the same outcome to infinity."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:101
+#: 3063d3d4d8b2409e9c37dcb4b4cd7714
+msgid "Bootstrapping Preloaded disposables"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:104
+#: 3ddfeb72ec25439793e277909dd9c3f4
+msgid ""
+"To bootstrap the creation of preloaded disposables after boot, the "
+"service :file:`qubes-preload-dispvm.service` is used instead "
+"of :py:meth:`domain-load <core-"
+"admin:qubes.vm.mix.dvmtemplate.DVMTemplateMixin.on_domain_loaded>` of the "
+"disposable template because it relies on systemd to:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:106
+#: 46b947564877403ea58c9e4455db98f0
+msgid ""
+"Order this action after the autostart or standard qubes - they must precede "
+"in order to have a functional system;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:107
+#: 3434a7ee37c44447878d9036870adbcd
+msgid "Skip preloading if kernel command line prevents autostart."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:110
+#: 1873538a6c6e4863b55a9f82025359aa
+msgid "Preloaded disposables' memory management"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:113
+#: 725c20ddc1c949659963d46cebb227d6
+msgid ""
+"Qubes OS attempts to manage a preloaded disposable's qube memory directly "
+"before the pause stage, as it is impossible to negotiate memory with a "
+"paused qube. At the :py:meth:`domain-pre-paused <core-"
+"admin:qubes.vm.dispvm.DispVM.on_domain_pre_paused>` stage, memory is set to "
+"use preferred memory value. In :doc:`qmemman terms </developer/services/"
+"qmemman>`, preferred memory is just enough to have the qube running, and so, "
+"hopefully as much as possible of qube memory is retrieved to be used by "
+"other, currently running qubes."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:115
+#: f1005870e9314fe8a6ab4d113cf58859
+msgid ""
+"This process can take a bit of time because it depends on how fast the qube "
+"can free up memory. In ``qubes.qmemman.systemstate``, there is a timeout "
+"(``CHECK_PERIOD``) and a threshold in transfer speed (``CHECK_MB_S``) when "
+"attempting to balloon. When both of these conditions are met, the memory "
+"management is done and the preloaded disposable can be paused."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:117
+#: 5dc38db3cafe4f98b2ad10cb4167576e
+msgid ""
+"We do not worry about the time this process takes, even though it does "
+"prolong the preload creation stage. In the long run, the memory usage is "
+"more important. Unfortunately, qmemman is synchronous, so only one request "
+"can be made at a time, thus anything that takes too much time on qmemman "
+"could prevent balancing memory usage of other qubes."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:120
+#: cbd0c4b34528427eaad667f721c8731d
+msgid "Preloaded disposable's pause"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:122
+#: c7634374429d4449bec39681b5c0bab3
+msgid "Preloaded disposables are paused because:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:124
+#: 3ec8e9e5493649c9a8ca9d11e02d7e89
+msgid ""
+"it makes detecting if a qube was used without being requested "
+"with :py:meth:`core-admin:qubes.vm.dispvm.DispVM.from_appvm`. Not every "
+"communication with a qube goes through :program:`qubesd`, it may happen via "
+"qrexec or GUI daemon;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:125
+#: 8a28443f870a45e2958a80e4d610661b
+msgid "CPU scheduling economy: a paused domain is not eligible for it;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:126
+#: 2913c419862347cf973d316888756bf5
+msgid ""
+"Cronjob, timers and other things that don't block the init system and "
+"service manager completion won't run and alter a clean state."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:128
+#: 9d900ac676234a888a83b6a1496aee79
+msgid "But this comes at a cost:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:130
+#: 207b7c02aeee4bf3a5ee83ab16b23930
+msgid ""
+"Memory management before pause may take some seconds. As described above, "
+"this does not increase time to use the preloaded qube but can slow down the "
+"system as a whole, as :doc:`qmemman </developer/services/qmemman>` can not "
+"balance memory usage of other qubes in the mean time."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:133
+#: f623324011694b62a153becb2e20b557
+msgid "Preloaded disposable's security"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:136
+#: aa0059f5c340407fad4fd5f7362f3e83
+msgid ""
+"As preloaded disposables are started before being used, some measures to "
+"prevent accidental tampering and reuse were introduced:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:138
+#: cd52915a107044c0adef95a0c274537f
+msgid ""
+"The qube has the ``internal`` feature enabled. Qubes GUI applications "
+"hide :term:`internal qubes<internal qube>`;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:139
+#: fd20968d04254a1f80490ad8cc141b0b
+msgid ""
+"When requesting a disposable, the qube object is only returned to the user "
+"once it has finished preloading;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:140
+#: 92377180b7c84a5ab902cbe65531325e
+msgid ""
+"The qube is paused as the last stage of preloading. This means "
+"the :py:meth:`domain-unpaused <core-"
+"admin:qubes.vm.dispvm.DispVM.on_domain_unpaused>` event  can be used to mark "
+"the qube as used and remove it from the preload list, avoiding reliabce "
+"on :py:meth:`core-admin:qubes.vm.dispvm.DispVM.from_appvm`;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:141
+#: 4733c88104ad4184bfa0d73ad104f552
+msgid ""
+"The GUID and Audio daemon only connect to the GUI agent and audio agent in "
+"the qube after the preloaded disposable is marked as used. This prevents "
+"autostarted applications from appearing on the screen before they are ready "
+"or before pause, which could be confusing. Enabling a GUI is controlled by "
+"the :py:attr:`~core-admin:qubes.vm.dispvm.DispVM.is_preload` property - when "
+"it is set to False, GUI and audio connections are initiated."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:143
+#: 6cdf9a01474b43db8c6f76cf574b647c
+msgid "To ensure reliability:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:145
+#: bcafc1865a034c638a7ad9b48748c3e4
+msgid ""
+"The ``preload-dispvm-threshold`` feature controls how much free memory must "
+"be present on the system before attempting to create a new preloaded "
+"disposable. Used to ensure preloaded disposables do not consume all "
+"available memory, which would prevent starting other qubes."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:147
+#: cfa907c96b8749b0b9b3f5aa41508ff5
+msgid ""
+"To have late GUI daemon but an early GUI agent, changes have been made that "
+"limit the usability on ``sys-gui``. `Events such as plugging or removing "
+"external monitors can't work, it will be ignored by Xephyr <https://"
+"github.com/QubesOS/qubes-gui-agent-linux/pull/253>`__."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:150
+#: 4530fe94f51e407a992203b44f66b9a4
+msgid "Alternatives considered"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:153
+#: 87581f4c68b345a48490303c549d26af
+msgid ""
+"For an alternative to be considered for implementation, it must meet the "
+"following requirements:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:155
+#: 3a882cd2057245b7873c153c5d831c05
+msgid ""
+"No memory or ``vcpus`` restrictions such as limiting to a few number of "
+"``vcpus`` or assigns memory on request (can be slow)."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:156
+#: 5258d9c2fd0f482983cdef7598ff5968
+msgid ""
+"Performant as much as a normal disposable even on long running sessions;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:157
+#: 77b4e247df5542618ea8260fb8a3538e
+msgid ""
+"Caller transparency, no change necessary for callers, the request must be "
+"transparent and the server must find the fastest option. This is to avoid "
+"transition burden (API breakage)."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:159
+#: ebbdab1c4fa84483b24c67f85187ae3a
+msgid ""
+"From the evaluated options, only :ref:`preload queue <developer/services/"
+"disposablevm-implementation:preload queue>` meets all requirements."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:163
+#: 2355eb02ff2a4186afd82cc2d7e2fcbc
+msgid "Restoration from savefile"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:166
+#: cb9741a2854341bcbe1fd62ac1be1a1b
+msgid ""
+"**Description**: Disposable template booted, its image was dumped (suspend "
+"to disk), newly disposables would restore this image to become their own."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:168
+#: ../../../developer/services/disposablevm-implementation.rst:181
+#: ../../../developer/services/disposablevm-implementation.rst:194
+#: 9894e5c0df0143a687ed61dbb5a85745 a5410beb7da04084a54963d3e21affa1
+#: 6a8e5cf426a9410d8c5eeeef14c5be7e
+msgid "**Evaluation**:"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:170
+#: 7babb5e5c7864407b2afa81b09050da9
+msgid ""
+"Used in R3.2, worked at that time, when there was only one disposable "
+"template available, see next points of why it can't be used anymore."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:171
+#: a874e716e830440cb25c1c0e16197ce6
+msgid "Incompatible with multiple ``vcpus``."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:172
+#: 8ec1c8ecacc846b5989ab188a2f869c8
+msgid "Some memory issues."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:173
+#: 97133d93888f42ef96329164c1fa7034
+msgid ""
+"Savefile creation takes a long time. The disposable qube savefile contains "
+"references to template rootfs and :abbr:`CoW (Copy-on-Write)` files, if "
+"there is a modification on the template or disposable template, it took "
+"longer than 2.5 minutes to generate the next disposable."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:176
+#: f5b779f20752442c808f0bb84c377ccf
+msgid "Xen domain fork"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:179
+#: 14f8e3c3e1c047b1909c1af7bb28f7a3
+msgid ""
+"**Description**: domain forking is the process of creating a domain with an "
+"empty memory space and a parent domain specified from which to populate the "
+"memory when necessary. For the new domain to be functional the domain state "
+"is copied over as part of the fork operation (HVM params, heap allocation "
+"etc). This description was sourced from `[Xen-devel] [RFC PATCH for-next "
+"17/18] xen/mem_sharing: VM forking, Tamas K Lengyel <https://"
+"lists.xenproject.org/archives/html/xen-devel/2019-09/msg02497.html>`__."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:183
+#: 2496de786556435190b1a7d8ab877a4f
+msgid ""
+"Shares too much information from the trunk to the forks. This appears to "
+"have improved if not totally fixed on Linux 6.14, as mentioned by Andrew "
+"Cooper on Qubes OS Summit 2025;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:184
+#: 1c4b09fbab824cb3987736c49dadfad4
+msgid ""
+"Requires changing properties after the fork is done, this includes, but not "
+"limited to, ``xid`` of connected qubes, network uplink;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:185
+#: bde11e7d0f0741728d7cd8b431337994
+msgid ""
+"Not designed for long running sessions, the initial intention was fuzzing. "
+"As fast as the creation can be, the usage may be slower as memory is mapped "
+"on request. Xen doesn't have a poper :abbr:`CoW (Copy-on-Write)` support for "
+"domain memory, so making a full copy of a domain on fork also has some "
+"overhead;"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:186
+#: d0d273bcf9844066a8a81fd8cd991485
+msgid ""
+"Tamas K Lengyiel `VM Forking & Hypervisor-Based Fuzzing with Xen <https://"
+"www.youtube.com/watch?v=3MYo8ctD_aU>`__ presentation during the Open Source "
+"Summit Europe in 2022, showed impressive results on CPU i5-8350U, an average "
+"of time of 0.745 ms per fork (created 1300 VM/s). These fast results were "
+"later explained that was due to not initializing the whole VM memory on the "
+"fork unless it was requested, as explained on the point above. Still "
+"impressive results but current usage is limited to fuzzing."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:189
+#: 4fb42310eb644c91aede15ced6a76770
+msgid "Preload queue"
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:192
+#: 6f70b90dc58d49d7acd7a6fdeb316ccd
+msgid ""
+"**Description**: Start disposables and queue them in a disposable template "
+"feature, requested disposables will prefer to retrieve disposables from this "
+"list."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:196
+#: bed1c9a79186404c965336261bd5a218
+msgid ""
+"Because the qube is running prior to being requested, multiple components "
+"have to be patched to support it to various levels off difficulty. Excluding "
+"from backups to allowing removal of disposable templates that only have "
+"preloaded disposables to even stranger issues such as deferring net qube "
+"change from a preloaded disposable where the old net qube has already been "
+"purged from the system."
+msgstr ""
+
+#: ../../../developer/services/disposablevm-implementation.rst:197
+#: 0de9eaab966d41bcaff614555c99c2a8
+msgid ""
+"The biggest difference between the queue and the other alternatives is that "
+"this solution works, is reliable and fulfills all requirements. A proper "
+"solution would be patching upstream Xen to implement :abbr:`CoW (Copy-on-"
+"Write)`, but that would involve a lot more work than what the Qubes Team can "
+"provide with current resources."
+msgstr ""

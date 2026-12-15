@@ -1,0 +1,1215 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:3
+#: 2a330b06bbaf412d8c69c31ff78b2aea
+msgid "Installation guide"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:6
+#: f17e88a0964c487fa25f7ad1bd93f75f
+msgid ""
+"Welcome to the Qubes OS installation guide! This guide will walk you through "
+"the process of installing Qubes. Please read it carefully and thoroughly, as "
+"it contains important information for ensuring that your Qubes OS "
+"installation is functional and secure."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:10
+#: 8341b15f61b7410fb8f395e50f0fae7b
+msgid "Pre-installation"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:14
+#: f7615c94dc8f45769bd556b96ba725f5
+msgid "Hardware requirements"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:19
+#: 4a86b78928614c54bc6c3d0d06cd7d24
+msgid ""
+"Qubes has no control over what happens on your computer before you install "
+"it. No software can provide security if it is installed on compromised "
+"hardware. Do not install Qubes on a computer you don’t trust. "
+"See :doc:`installation security </user/downloading-installing-upgrading/"
+"install-security>` for more information."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:21
+#: b377371257644d53a65eee2976c47286
+msgid ""
+"Qubes OS has very specific :doc:`system requirements </user/hardware/system-"
+"requirements>`. To ensure compatibility, we strongly recommend "
+"using :doc:`Qubes-certified hardware </user/hardware/certified-hardware/"
+"certified-hardware>`. Other hardware may require you to perform significant "
+"troubleshooting. You may also find it helpful to consult the `Hardware "
+"Compatibility List <https://www.qubes-os.org/hcl/>`__."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:23
+#: 47416f16ecff47bf937bcb610ff1965c
+msgid ""
+"Even on supported hardware, you must ensure that `IOMMU-based virtualization "
+"<https://en.wikipedia.org/wiki/"
+"Input%E2%80%93output_memory_management_unit#Virtualization>`__ is activated "
+"in the BIOS or UEFI. Without it, Qubes OS won’t be able to enforce "
+"isolation. For Intel-based boards, this setting is called Intel "
+"Virtualization for Directed I/O (**Intel VT-d**) and for AMD-based boards, "
+"it is called AMD I/O Virtualization Technology (or simply **AMD-Vi**). This "
+"parameter should be activated in your computer’s BIOS or UEFI, alongside the "
+"standard Virtualization (**Intel VT-x**) and AMD Virtualization (**AMD-V**) "
+"extensions. This `external guide <https://web.archive.org/web/20200112220913/"
+"https://www.intel.in/content/www/in/en/support/articles/000007139/server-"
+"products.html>`__ made for Intel-based boards can help you figure out how to "
+"enter your BIOS or UEFI to locate and activate those settings. If those "
+"settings are not nested under the Advanced tab, you might find them under "
+"the Security tab."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:27
+#: 6e4f66602cca40bc81412960576be1e1
+msgid ""
+"Qubes OS is not meant to be installed inside a virtual machine as a guest "
+"hypervisor. In other words, *nested virtualization* is not supported. In "
+"order for a strict compartmentalization to be enforced, Qubes OS needs to be "
+"able to manage the hardware directly."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:30
+#: 3a368c72694e4631bd86a33365b4e4ab
+msgid "Copying the ISO onto the installation medium"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:33
+#: 84bc4903f27b4974adc614741d7524c3
+msgid ""
+"Pick the most secure existing computer and OS you have available for "
+"downloading and copying the Qubes ISO onto the installation medium. "
+"`Download <https://www.qubes-os.org/downloads/>`__ a Qubes ISO. The size of "
+"each Qubes ISO is available on the `downloads <https://www.qubes-os.org/"
+"downloads/>`__ page by hovering over the download button."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:35
+#: 42a0656dcabb4f8dad27a989f2ffb94c
+msgid ""
+"If your Internet connection is unstable and the download is interrupted, you "
+"could:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:37
+#: d27940fe8c274cd48d905cce69c5e871
+msgid ""
+"resume the partial download with ``wget --continue`` in case you are "
+"currently using wget for downloading;"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:38
+#: 7f4b8aa1dddc48229a41a8a01c647ffe
+msgid "use a download-manager with resume capability;"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:39
+#: 2429fce1e9a348ce8876506c6a441c76
+msgid ""
+"or alternatively you can download installation ISO via BitTorrent that "
+"sometimes enables higher download speeds and more reliable downloads of "
+"large files."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:43
+#: b78057a573bf4346982da810b60a4b29
+msgid ""
+"Any file you download from the internet **could be malicious**, even if it "
+"appears to come from a trustworthy source. Our philosophy is "
+"to :ref:`distrust the infrastructure <introduction/faq:what does it mean to "
+"\"distrust the infrastructure\"?>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:45
+#: 43fd09430cb04069ab4ae450b1ef2cfc
+msgid ""
+"Regardless of how you acquire your Qubes ISO, :doc:`verify its authenticity "
+"</project-security/verifying-signatures>` before continuing."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:47
+#: 926d1d1756574f0e94d735122623f300
+msgid ""
+"**Once the ISO has been verified as authentic**, you should copy it onto the "
+"installation medium of your choice, such as a USB drive, dual-layer DVD, or "
+"Blu-ray disc. The instructions below assume you’ve chosen a USB drive as "
+"your medium. If you’ve chosen a different medium, please adapt the "
+"instructions accordingly."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:49
+#: 200814d17a92478cadc5c9cd3f3efb6a
+msgid ""
+"There are important :doc:`security considerations </user/downloading-"
+"installing-upgrading/install-security>` to keep in mind when choosing an "
+"installation medium."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:52
+#: ca5026e8d02f486bb4759745e9022415
+msgid "Linux ISO to USB"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:56
+#: 5c5000eba2e34c8c88fa4c7eb00c5733
+msgid ""
+"Be careful to choose the correct device when copying the ISO, or you may "
+"lose data. We strongly recommended making a full backup before modifying any "
+"devices."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:58
+#: ce8da2f6d5fe40e9ba81775ae65fa53b
+msgid ""
+"On Linux, if you choose to use a USB drive, copy the ISO onto the USB "
+"device, e.g. using ``dd``:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:64
+#: 38896e4136b940f8ac51e1a732c4ddf4
+msgid ""
+"Change :file:`Qubes-R{X}-x86_64.iso` to the filename of the version you’re "
+"installing, and change :file:`/dev/sd{Y}` to the correct target device "
+"e.g., :file:`/dev/sdc`). Make sure to write to the entire device "
+"(e.g., :file:`/dev/sdc`) rather than just a single partition (e.g., :file:`/"
+"dev/sdc1`). If you are doing this within Qubes OS, you must make sure that "
+"you have attached the whole device to your qube, not just a partition. The "
+"path of your target device will then be :file:`/dev/xvd{Y}` such as :file:`/"
+"dev/xvdi` - avoid writing to a single partition (e.g., :file:`/dev/xvdi1`)."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:66
+#: da773efb76a8426a9f2e46362fa8ee9c
+msgid ""
+"**Advanced users** may wish to :ref:`re-verify their installation media "
+"after writing <project-security/verifying-signatures:how to re-verify "
+"installation media after writing>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:69
+#: 96f00b2e12ab40ca8e05558de8564dbf
+msgid "Windows ISO to USB"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:72
+#: 1bd1c414075a4f00a215550568677fce
+msgid ""
+"On Windows, you can use the `Rufus <https://rufus.ie/>`__ tool to write the "
+"ISO to a USB key. Be sure to select “Write in DD Image mode” *after* "
+"selecting the Qubes ISO and pressing “START” on the Rufus main window."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:76
+#: 193deea57edd4e3691227d974c0dec6f
+msgid ""
+"Using Rufus to create the installation medium means that you `won’t be able "
+"<https://github.com/QubesOS/qubes-issues/issues/2051>`__ to choose the “Test "
+"this media and install Qubes OS” option mentioned in the example below. "
+"Instead, choose the “Install Qubes OS” option."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:78
+#: 8cfe3e5fb5034748bc9430c1ee58164d
+msgid "|Rufus menu|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:376
+#: 1d0c35fa4ad54f24ae8d0c06c584fc58
+msgid "Rufus menu"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:80
+#: 7fd7b85282204d50a0a9a93a669005f8
+msgid "|Rufus DD image mode|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:377
+#: 45090031d4624a4b9983fa3ce78747e3
+msgid "Rufus DD image mode"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:83
+#: e9824b16e13540e8a1e52c7e4a31148a
+msgid "Installation"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:86
+#: d8ba6cdcd9ff4112ad18a3a45bf80805
+msgid ""
+"This section will demonstrate a simple installation using mostly default "
+"settings."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:89
+#: dae2e3e98b73483eb68e2f4ed44848a1
+msgid "Getting to the boot screen"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:92
+#: 7b153f10597a438f80435b94157554ff
+msgid ""
+"“Booting” is the process of starting your computer. When a computer boots "
+"up, it first runs :term:`low-level software <firmware>` before the main "
+"operating system. Depending on the computer, this low-level software may be "
+"called the `“BIOS” <https://en.wikipedia.org/wiki/BIOS>`__ or `“UEFI” "
+"<https://en.wikipedia.org/wiki/Unified_Extensible_Firmware_Interface>`__."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:94
+#: 0b5ef3622ad84c07a15547d8c1f7b697
+msgid ""
+"Since you’re installing Qubes OS, you’ll need to access your computer’s BIOS "
+"or UEFI menu so that you can tell it to boot from the USB drive to which you "
+"just copied the Qubes installer ISO."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:96
+#: 94d7f7e4bbfd45779d9593389bdbde97
+msgid ""
+"To begin, power off your computer and plug the USB drive into a USB port, "
+"but don’t press the power button yet. Right after you press the power "
+"button, you’ll have to immediately press a specific key to enter the BIOS or "
+"UEFI menu. The key to press varies from brand to "
+"brand. :kbd:`Esc`, :kbd:`Del`, and :kbd:`F10` are common ones. If you’re not "
+"sure, you can search the web for ``<COMPUTER_MODEL> BIOS key`` or "
+"``<COMPUTER_MODEL> UEFI key`` (replacing ``<COMPUTER_MODEL>`` with your "
+"specific computer model) or look it up in your computer’s manual."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:98
+#: dc0b0a2ecd184c7e80fb6c521277e58b
+msgid ""
+"Once you know the key to press, press your computer’s power button, then "
+"repeatedly press that key until you’ve entered your computer’s BIOS or UEFI "
+"menu. To give you an idea of what you should be looking for, we’ve provided "
+"a couple of example photos below."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:100
+#: 353469e936bc4f7b89033ac2f8592492
+msgid "Here’s an example of what the BIOS menu looks like on a ThinkPad T430:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:102
+#: 54fd3e02bbe944c4a98d334a0aaea66b
+msgid "|ThinkPad T430 BIOS menu|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:378
+#: 3a6a661d640944a7b1c442a28e5cf4bf
+msgid "ThinkPad T430 BIOS menu"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:104
+#: 6632bd1a46f741b1985a12a2e1c8d9d8
+msgid "And here’s an example of what a modern UEFI menu looks like:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:106
+#: 85111bcba6224ca2a2a71a38302d047d
+msgid "|UEFI menu|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:379
+#: e11cc2aebee54b1ba1e35803d110694b
+msgid "UEFI menu"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:108
+#: 9d986611eee34ee2983b32a1d4173f1e
+msgid ""
+"Once you access your computer’s BIOS or UEFI menu, you’ll want to go to the "
+"“boot menu”, which is where you tell your computer which devices to boot "
+"from. The goal is to tell the computer to boot from your USB drive so that "
+"you can run the Qubes installer. If your boot menu lets you select which "
+"device to boot from first, simply select your USB drive. (If you have "
+"multiple entries that all look similar to your USB drive, and you’re not "
+"sure which one is correct, one option is just to try each one until it "
+"works.) If, on the other hand, your boot menu presents you with a list of "
+"boot devices in order, then you’ll want to move your USB drive to the top so "
+"that the Qubes installer runs before anything else."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:110
+#: 77acb2efc4dd4f1bbd2e3f95f0d9cc3b
+msgid ""
+"Then, if you are on a computer using UEFI, you’ll have to disable `Secure "
+"Boot <https://en.m.wikipedia.org/wiki/UEFI#SECURE-BOOT>`__ to allow Qubes OS "
+"to boot."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:112
+#: 1e1e8ee1e0234fa48f9e1a27e7f199e0
+msgid ""
+"Once you’re done with the settings, save your changes. How you do this "
+"depends on your BIOS or UEFI, but the instructions should be displayed right "
+"there on the screen or in a nearby tab. (If you’re not sure whether you’ve "
+"saved your changes correctly, you can always reboot your computer and go "
+"back into the boot menu to check whether it still reflects your changes.) "
+"Once your BIOS or UEFI is configured the way you want it, reboot your "
+"computer. This time, don’t press any special keys. Instead, let the BIOS or "
+"UEFI load and let your computer boot from your USB drive. If you’re "
+"successful in this step, after a few seconds you’ll be presented with the "
+"Qubes installer screen:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:114
+#: d79ea6cd792e4facb5bc9f7a53e6a29e
+msgid "|Boot screen|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:380
+#: 1aa707bf586642e4a353344b1d6dceb6
+msgid "Boot screen"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:116
+#: e85fa021ca544352aa142c5497f16444
+msgid ""
+"From here, you can navigate the boot screen using the arrow keys on your "
+"keyboard. Pressing the “Tab” key will reveal options. You can choose one of "
+"five options:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:118
+#: d4d69b67a59e4290a8cb9b3c88408b34
+msgid "Install Qubes OS"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:120
+#: fa0a6493cabf4337b8ea98f9fc1960de
+msgid "Test this media and install Qubes OS"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:122
+#: 7d8c78bb32a3495198576a2230cee5fc
+msgid "Troubleshooting - verbose boot"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:124
+#: 3106a3dc29054f9e9f608fd7d39787c9
+msgid "Rescue a Qubes OS system"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:126
+#: 268eb917d1794ab4894c739763c03520
+msgid "Install Qubes OS 4.2.1 using kernel-latest"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:130
+#: 0f075c5da2a94923996ec7a4d54c2099
+msgid "Select the option to test this media and install Qubes OS."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:134
+#: 35f4138e62df4b05a1650c1198017331
+msgid ""
+"If the latest stable release is not compatible with your hardware, you may "
+"wish to consider installing using the latest kernel. Be aware that this has "
+"not been as well tested as the standard kernel."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:136
+#: 41510ccd6e76466093b66e0dc4e6beaf
+msgid ""
+"If the boot screen does not appear, there are several options to "
+"troubleshoot. First, try rebooting your computer. If it still loads your "
+"currently installed operating system or does not detect your installation "
+"medium, make sure the boot order is set up appropriately. The process to "
+"change the boot order varies depending on the currently installed system and "
+"the motherboard manufacturer. If **Windows 10** is installed on your "
+"machine, you may need to follow specific instructions to change the boot "
+"order. This may require an `advanced reboot <https://support.microsoft.com/"
+"en-us/help/4026206/windows-10-find-safe-mode-and-other-startup-settings>`__."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:139
+#: 3bfbd89bfe724aaba58c025511892291
+msgid "The installer home screen"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:142
+#: 1c5fb3d8a854470e9c3e4cedb69e6b80
+msgid ""
+"On the first screen, you are asked to select the language that will be used "
+"during the installation process. When you are done, select **Continue**."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:144
+#: dedc47d6057247edbbea6dce37e8beb0
+msgid "|Language selection window|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:381
+#: 8a7eef9c3d7f4e41a4a89742bade71bf
+msgid "Language selection window"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:146
+#: 80a183f03ed34ebebcef08300adead48
+msgid ""
+"Prior to the next screen, a compatibility test runs to check whether IOMMU-"
+"virtualization is active or not. If the test fails, a window will pop up."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:148
+#: 27718adab80a4ee68fa7318bff2bd849
+msgid "|Unsupported hardware detected|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:382
+#: 682c688896db4600b42bd85127dc5e6b
+msgid "Unsupported hardware detected"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:150
+#: bc75d061aad741348ea6a5cf73d7bb8f
+msgid ""
+"Do not panic. It may simply indicate that IOMMU-virtualization hasn’t been "
+"activated in the BIOS or UEFI. Return to the :ref:`user/downloading-"
+"installing-upgrading/installation-guide:hardware requirements` section to "
+"learn how to activate it. If the setting is not configured correctly, it "
+"means that your hardware won’t be able to leverage some Qubes security "
+"features, such as a strict isolation of the networking and USB hardware."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:152
+#: 66986975b1b648c59a1c0291fb94848f
+msgid ""
+"If the test passes, you will reach the installation summary screen. The "
+"installer loads Xen right at the beginning. If you can see the installer’s "
+"graphical screen, and you pass the compatibility check that runs immediately "
+"afterward, Qubes OS is likely to work on your system!"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:154
+#: f1ac63729e7e4df28462603b51a0b006
+msgid ""
+"Like Fedora, Qubes OS uses the Anaconda installer. Those that are familiar "
+"with RPM-based distributions should feel at home."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:157
+#: 864f50049ad74c478551fce73cb26ad1
+msgid "Installation summary"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:160
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:206
+#: b7f9f6f8841b41aaa2060094847aa8c9 52d29fa885ae44cf8dedeb0350c45d4e
+msgid "Did you know?"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:162
+#: 6f38bda57ea644baa4d5afabfbd8eb96
+msgid ""
+"The Qubes OS installer is completely offline. It doesn’t even load any "
+"networking drivers, so there is no possibility of internet-based data leaks "
+"or attacks during the installation process."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:164
+#: 09f601e80b8c485f8b6dc3ebc5b6339d
+msgid ""
+"The Installation summary screen allows you to change how the system will be "
+"installed and configured, including localization settings. At minimum, you "
+"are required to select the storage device on which Qubes OS will be "
+"installed."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:166
+#: 3c8cc5e244894ebebc210900a0f9ac88
+msgid "|Installation summary screen awaiting input|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:383
+#: 873ee2865be1465eabec4711da8506c3
+msgid "Installation summary screen awaiting input"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:169
+#: 0f15b2074c9a42cca9c7e63ba7487c96
+msgid "Localization"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:172
+#: 6b15cdab28274a6687f93db6037f362c
+msgid ""
+"Let’s assume you wish to add a German keyboard layout. Go to Keyboard "
+"Layout, press the “Plus” symbol, search for “German” as indicated in the "
+"screenshot and press “Add”. If you want it be your default language, select "
+"the “German” entry in the list and press the arrow button. Click on “Done” "
+"in the upper left corner, and you’re ready to go!"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:174
+#: 955bea9c1bef469bb387b29ffe394fa5
+msgid "|Keyboard layout selection|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:384
+#: 21abbcbd78424ba1b5e5843b30fc5cf1
+msgid "Keyboard layout selection"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:176
+#: b01631e9d8dc433b976487ee32c6a70f
+msgid ""
+"The process to select a new language is similar to the process to select a "
+"new keyboard layout. Follow the same process in the “Language Support” entry."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:178
+#: ca5a410d276747f59855283e4a0062ff
+msgid "|Language support selection|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:385
+#: 3600b79e16794f97a2f0fd50416a6e18
+msgid "Language support selection"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:180
+#: c515dfeae79e4bba87afff39062ebcaf
+msgid ""
+"You can have as many keyboard layout and languages as you want. Post-"
+"install, you will be able to switch between them and install others."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:182
+#: 6fb82d7f10684524843352b8d5f67162
+msgid ""
+"Don’t forget to select your time and date by clicking on the Time & Date "
+"entry."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:184
+#: 7582d6c696ff4ebb9910eb240b9cb51e
+msgid "|Time and date|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:386
+#: c084f6684ff9439f9edd55c7e06ac411
+msgid "Time and date"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:187
+#: e72b89cbb5694d4ba6c1a002828987ba
+msgid "Installation destination"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:190
+#: fa21f251b4f749289f4453b89c3f6bd6
+msgid ""
+"Under the System section, you must choose the installation destination. "
+"Select the storage device on which you would like to install Qubes OS."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:194
+#: b231e1f5b4c1485ea59702142d2212c1
+msgid ""
+"Be careful to choose the correct installation target, or you may lose data. "
+"We strongly recommended making a full backup before proceeding."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:196
+#: bc783f447ed145b7af9821aff4b3cca5
+msgid ""
+"Your installation destination can be an internal or external storage drive, "
+"such as an SSD, HDD, or USB drive. The installation destination must have a "
+"least 32 GiB of free space available."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:200
+#: 44fd505140824dd89a95f8e670311cbe
+msgid ""
+"The installation destination cannot be the same as the installation medium. "
+"For example, if you’re installing Qubes OS *from* a USB drive *onto* a USB "
+"drive, they must be two distinct USB drives, and they must both be plugged "
+"into your computer at the same time. (**Note:** This may not apply to "
+"advanced users who partition their devices appropriately.)"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:202
+#: 1d133c1c90404bc4b454c3d84165eb97
+msgid ""
+"Installing an operating system onto a USB drive can be a convenient way to "
+"try Qubes. However, USB drives are typically much slower than internal SSDs. "
+"We recommend a very fast USB 3.0 drive for decent performance. Please note "
+"that a minimum storage of 32 GiB is required. If you want to install Qubes "
+"OS onto a USB drive, just select the USB device as the target installation "
+"device. Bear in mind that the installation process is likely to take longer "
+"than it would on an internal storage device."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:204
+#: aacb0e3560fa4171883014f6f30d34ab
+msgid "|Select storage device screen|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:387
+#: e06b0397caeb46b19e904e631b6e045f
+msgid "Select storage device screen"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:208
+#: b2c3598954274bf59f0b7ea51c74a22b
+msgid ""
+"By default, Qubes OS uses `LUKS <https://en.wikipedia.org/wiki/"
+"Linux_Unified_Key_Setup>`__ /`dm-crypt <https://en.wikipedia.org/wiki/Dm-"
+"crypt>`__ to encrypt everything except the ``/boot`` partition."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:210
+#: 574928a58a754dcd9364f9b8fe55b13c
+msgid ""
+"As soon as you press **Done**, the installer will ask you to enter a "
+"passphrase for disk encryption. The passphrase should be complex. Make sure "
+"that your keyboard layout reflects what keyboard you are actually using. "
+"When you’re finished, press **Done**."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:214
+#: 9e72f16830e34f1e9f78e6d2f9b5ac3f
+msgid ""
+"If you forget your encryption passphrase, there is no way to recover it."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:216
+#: 3223b41387314ba4bcfda42a5ba5efd5
+msgid "|Select storage passphrase|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:388
+#: 5a63327e3fb5437781f3d00d8438e5c3
+msgid "Select storage passphrase"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:219
+#: 77a07db61b5046208653ef3c5405a646
+msgid "Create your user account"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:222
+#: 80e3f9c5b49948c6876200244fd43ac2
+msgid ""
+"Select “User Creation” to create your user account. This is what you’ll use "
+"to log in after disk decryption and when unlocking the screen locker. This "
+"is a purely local, offline account in :term:`dom0`. By design, Qubes OS is a "
+"single-user operating system, so this is just for you."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:224
+#: 6b85163fa1494085a717c94fcbd3d58e
+msgid ""
+"The new user you create has full administrator privileges and is protected "
+"by a password. Just as for the disk encryption, this password should be "
+"complex. The root account is deactivated and should remain as such."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:226
+#: b7c282f2a1ca4864915eb69a912c8be6
+msgid "|Account name and password creation window.|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:389
+#: 5c36a4bb03df436d81175b3ee4dab607
+msgid "Account name and password creation window."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:231
+#: c6b3b772278e486f89227d6234dddd07
+msgid "Begin Installation"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:236
+#: aa2cad5d683b480d91df3a48c275cd9e
+msgid ""
+"When you have completed all the items marked with the warning icon, press "
+"**Begin Installation**."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:238
+#: 53298e2a3dbb431bb1acbca421a1c20a
+msgid "Installation can take some time."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:240
+#: faf60245fbbc4ba4af453cbda5150147
+msgid "|Windows showing installation complete and Reboot button.|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:390
+#: f10736c88b92431f9b4693916ffdd8e7
+msgid "Windows showing installation complete and Reboot button."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:242
+#: 03a9e93b181d4d289ac8671196511833
+msgid ""
+"When the installation is complete, press **Reboot System**. Don't forget to "
+"remove the installation medium, or else you may end up seeing the installer "
+"boot screen again. Also disconnect any *unneeded* USB devices which are "
+"connected to the machine, including Security dongles, mouse or keyboard. (Do "
+"not disconnect USB mouse or keyboard if these are your primary devices). If "
+"you do not do this the second stage install might take decisions on your "
+"behalf lowering your security model (ie: dongles or USB keyboard being "
+"connected on next boot will punch holes so that USB keyboard can be used to "
+"control dom0, which might or might not be desired)."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:245
+#: 0ed44e701db84ba89ee96dfc947b004a
+msgid "Post-installation"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:249
+#: 439f30d9a1954c1eb180225b78b14b04
+msgid "First boot"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:252
+#: b92f06d0b85d41dbaa2330d2440110b1
+msgid ""
+"If the installation was successful, you should now see the GRUB menu during "
+"the boot process."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:254
+#: 6e471b83d4ae4e35a7b691b4459c8bab
+msgid "|Grub boot menu|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:391
+#: 821a6fab301846c3b7d0375c3d644044
+msgid "Grub boot menu"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:256
+#: 014a8196045e4e9799b4e9259871993e
+msgid ""
+"Just after this screen, you will be asked to enter your encryption "
+"passphrase."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:258
+#: da4e0db5367c42faad45ca8a49dce0cd
+msgid "|Screen to enter device decryption password|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:392
+#: a160236a88d24ce7929e6b82f1afc5c2
+msgid "Screen to enter device decryption password"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:261
+#: 52856a5edea245a98193597613a06e7a
+msgid "Initial Setup"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:264
+#: 537058e6892143469364167129069315
+msgid ""
+"You’re almost done. Before you can start using Qubes OS, some configuration "
+"is needed."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:266
+#: 103253e323e447508fe02cec8e886802
+msgid ""
+"|Window with link for final configuration| Click on the item marked with the "
+"warning triangle to enter the configuration screen. |Initial configuration "
+"menu|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:393
+#: ee17a4248abb42e09ffc4767b6d9fdb1
+msgid "Window with link for final configuration"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:394
+#: 8587888855f14872b7e55a969f0266fd
+msgid "Initial configuration menu"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:268
+#: 999f4df3ff7944838f5c30cc8891dfe3
+msgid ""
+"By default, the installer will create a number of :term:`qubes <qube>` "
+"(depending on the options you selected during the installation process). "
+"These are designed to give you a more ready-to-use environment from the get-"
+"go."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:270
+#: 44e4afd4d5484260a212b0ef348253ca
+msgid "Let’s briefly go over the options:"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:273
+#: 17660c4fc87f4e2fa0a7a904b7b91e29
+msgid "Templates Configuration"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:275
+#: f547f308f31347dc8348bd83f4bfb898
+msgid ""
+"This section provides the :term:`templates <template>` you wish to install "
+"and which one to use as the default one. The default template settings can "
+"always be changed after this initial configuration too."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:278
+#: 59924bc26848405eb291ea72c97236a2
+msgid "Main Configuration"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:280
+#: 0f0af7e9f5334c3bb0b08a597c937215
+msgid ""
+":guilabel:`Create default system qubes (sys-net, sys-firewall, default "
+"DispVM)`: These are the core components of the system, required for things "
+"like internet access."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:282
+#: b1eb274fe0d34ad9b83bb164d0651393
+msgid ""
+":guilabel:`Make sys-firewall and sys-usb disposable`: The :term:`qubes "
+"<qube>` responsible for firewalling/isolating network traffic and holding "
+"certain hardware devices like USB, Bluetooth adapter, integrated cameras, "
+"etc. (**sys-usb** only, if applicable) will be made :term:`disposable`. "
+"Enabled by default as it fits most users' needs."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:284
+#: c623b0f15311476b98ef823dd1795717
+msgid ""
+":guilabel:`Make sys-net disposable`: The :term:`net qube` handling your "
+"network devices will be made :term:`disposable`. This will result in loss of "
+"stored Wi-Fi passwords and therefore automatic Wi-Fi connections each "
+"time :term:`the qube <net qube>` gets booted. Disabled by default for a more "
+"user-friendly experience but if you don't mind storing the aforementioned "
+"passwords e.g. in an offline password manager, you may turn it on for "
+"privacy enhancements (no broadcasting of saved Wi-Fi network names). You "
+"might also :ref:`customize the disposable net qube so that your Wi-Fi "
+"credentials will be passed dynamically <user/advanced-topics/disposable-"
+"customization:Change application settings dynamically>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:286
+#: 1290cca5fcfc4da0878afe1fccd63568
+msgid ""
+":guilabel:`Preload disposable qubes based on the default DispVM (faster "
+"usage)`: If your computer has enough memory, this option will be enabled by "
+"default and :ref:`transparently enqueue several disposables in the "
+"background for faster startup <user/how-to-guides/how-to-use-"
+"disposables:Faster disposable startup (preloading)>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:288
+#: 24b6d1bc72994598a45c049a558edc8a
+msgid ""
+":guilabel:`Create default application qubes (personal, work, untrusted, "
+"vault)`: These are how you compartmentalize your digital life. There's "
+"nothing special about the ones the installer creates. They're just "
+"suggestions that apply to most people. If you decide you don't want them, "
+"you can always delete them later, and you can always :doc:`create your own </"
+"user/how-to-guides/how-to-organize-your-qubes>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:290
+#: 3bcf108f468c425ea6e9f52459e11cff
+msgid ""
+":guilabel:`Use a qube to hold all USB controllers (create a new qube called "
+"sys-usb by default)`: A dedicated :term:`qube` that holds certain hardware "
+"devices like USB, Bluetooth adapter, integrated cameras, etc. (**sys-usb**) "
+"will be created."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:292
+#: 04605653b76f4d67a9f18bc62e9051c8
+msgid ""
+":guilabel:`Use sys-net qube for both networking and USB devices`: certain "
+"hardware devices will be held by **sys-net** instead. You should select this "
+"option if you rely on a USB device for network access, such as a USB modem "
+"or a USB Wi-Fi adapter, as this option will make the experience with them "
+"more user-friendly and seamless."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:294
+#: 3c191aa2e4354507a377490a9a5a38b4
+msgid ""
+":guilabel:`Automatically accept USB mice (discouraged)`: If enabled, upon "
+"the connecting of a device that presents itself as a USB mouse, it will be "
+"automatically forwarded to :term:`dom0`. Disabled by default so once such "
+"device is connected, manual user interaction is required to confirm "
+"forwarding that device. This results in additional security benefits - e.g. "
+"a malicious device presenting itself as a mouse will be rendered useless "
+"until a confirmation dialog in :term:`dom0` is accepted."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:296
+#: efae15b0f39044caa5e9078e38c6949e
+msgid ""
+":guilabel:`Automatically accept USB keyboard (discouraged if non-USB "
+"keyboard is available)`: See the point above about USB mice. The same "
+"applies here. Enabling this is mostly beneficial to modern stationary "
+"workstations where only a USB keyboard can be used for typing. If you can "
+"use a PS/2 keyboard (generally laptops use an emulated PS/2 for their "
+"internal keyboards), you may want to leave this option disabled for "
+"additional security."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:300
+#: 509577ad2e6c45a9833ce54c100889fa
+msgid ""
+"**Note:** When choosing to automatically accept USB mice or keyboards, be "
+"aware of the :ref:`security considerations <user/security-in-qubes/device-"
+"handling-security:USB Security>`. For troubleshooting non-working devices, "
+"see :ref:`this document <user/how-to-guides/how-to-use-usb-devices:Using USB "
+"keyboards and other input devices>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:302
+#: 1136152a43f24b5b8801d403ca89aa07
+msgid ""
+":guilabel:`Create Whonix Gateway and Workstation qubes (sys-whonix, anon-"
+"whonix)`: If you want to use `Whonix <https://www.whonix.org/wiki/Qubes>`__, "
+"you should select this option."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:304
+#: 9d8e07f951c44b089ce9b7213d0db11c
+msgid ""
+":guilabel:`Enable system and template updates over the Tor anonymity network "
+"using Whonix`: If you select this option, then whenever you install or "
+"update software in :term:`dom0` or a :term:`templates <template>`, the "
+"internet traffic will go through Tor."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:307
+#: 1c962490877746fbb24d947534d04258
+msgid "Advanced Configuration"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:309
+#: 3d81a786dfa0421597ce119112f26f66
+msgid ""
+":guilabel:`Use custom storage pool`: Here you can specify custom names for "
+"the LVM pool holding your :term:`qubes <qube>`' filesystems as well as LVM "
+"Volume Group name. Unless you're preparing a customized environment on your "
+"machine (e.g. dual booting distinct Qubes OS releases), you can leave this "
+"option unchecked."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:311
+#: 08adc2ac920144e4964e0843922430b5
+msgid ""
+":guilabel:`Do not configure anything (for advanced users)`: This is for very "
+"advanced users only. If you select this option, you'll have to set "
+"everything up manually afterward."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:314
+#: c55ccb214f724c2ab71be38e93917cd5
+msgid ""
+"When you’re satisfied with your choices, press **Done**. This configuration "
+"process may take a while, depending on the speed of your computer and the "
+"selected options described above (the more :term:`templates <template>` to "
+"be installed, the longer the configuration process will take)."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:316
+#: b380940cf8144e37bee164faff5c70af
+msgid ""
+"After configuration is done, you will be greeted by the login screen. Enter "
+"your password and log in."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:318
+#: e7b27cf1d08a444189feb6d1d90350aa
+msgid "|Login screen|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:395
+#: f8ff8f6914ee4448bda253fb3c7e8b90
+msgid "Login screen"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:320
+#: 4093b0f937ff4b0d8a70679552f2d6ee
+msgid "Congratulations, you are now ready to use Qubes OS!"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:322
+#: 040ae9706d8748ad82951c04c37b5f7e
+msgid "|Desktop menu|"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:396
+#: 90d775ed39934c27af918ddf3bead3ef
+msgid "Desktop menu"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:325
+#: 9f58307229e24142b066f588bc53df37
+msgid "Next steps"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:329
+#: 974f15643674434a97b0453fb7a7914a
+msgid "Updating"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:332
+#: 66b0a2acc7fd40858a8d01acf7136807
+msgid ""
+"Next, :doc:`update </user/how-to-guides/how-to-update>` your installation to "
+"ensure you have the latest security updates. Frequently updating is one of "
+"the best ways to remain secure against new threats."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:335
+#: 6c399ed6c7af49b68204d474a25a3950
+msgid "Security"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:338
+#: d588ab434ff24fc98318836d727901b5
+msgid ""
+"The Qubes OS Project occasionally issues `Qubes Security Bulletins (QSBs) "
+"<https://www.qubes-os.org/security/qsb/>`__ as part of the :doc:`Qubes "
+"Security Pack (qubes-secpack) </project-security/security-pack>`. It is "
+"important to make sure that you receive all QSBs in a timely manner so that "
+"you can take action to keep your system secure. (While :ref:`user/"
+"downloading-installing-upgrading/installation-guide:updating` will handle "
+"most security needs, there may be cases in which additional action from you "
+"is required.) For this reason, we strongly recommend that every Qubes user "
+"subscribe to the :ref:`qubes-announce <introduction/support:qubes-announce>` "
+"mailing list."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:340
+#: 25de0fca3f89458697049f360b208e60
+msgid ""
+"In addition to QSBs, the Qubes OS Project also publishes `Canaries <https://"
+"www.qubes-os.org/security/canary/>`__, XSA summaries, :term:`templates "
+"<template>` releases and end-of-life notices, and other items of interest to "
+"Qubes users. Since these are not essential for all Qubes users to read, they "
+"are not sent to :ref:`qubes-announce <introduction/support:qubes-announce>` "
+"in order to keep the volume on that list low. However, we expect that most "
+"users, especially novice users, will find them helpful. If you are "
+"interested in these additional items, we encourage you to subscribe to the "
+"`Qubes News RSS feed <https://www.qubes-os.org/feed.xml>`__ or join one of "
+"our other :doc:`venues </introduction/support>`, where these news items are "
+"also announced."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:342
+#: 22e5c6aee0544a3f9a9e71e56e0fa1fc
+msgid ""
+"For more information about Qubes OS Project security, please see "
+"the :doc:`security center </project-security/security>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:345
+#: 548f82227a39488786b3d420b20b5200
+msgid "Backups"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:348
+#: b31b9276d5de454188bea0246ecbd8d8
+msgid ""
+"It is extremely important to make regular backups so that you don’t lose "
+"your data unexpectedly. The :doc:`Qubes backup system </user/how-to-guides/"
+"how-to-back-up-restore-and-migrate>` allows you to do this securely and "
+"easily."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:351
+#: b5109459aec8402d81fa712e261e4147
+msgid "Submit your HCL report"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:354
+#: 6aad72f5be93476a9c39149c36f7ca4c
+msgid ""
+"Consider giving back to the Qubes community and helping other users "
+"by :ref:`generating and submitting a Hardware Compatibility List (HCL) "
+"report <user/hardware/how-to-use-the-hcl:generating and submitting new "
+"reports>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:357
+#: c52984470ee646929b22799fb6c69dc8
+msgid "Get Started"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:360
+#: ebe380dc398b4203b27db30528fcacc8
+msgid ""
+"Find out :doc:`Getting Started </introduction/getting-started>` with Qubes, "
+"check out the other :ref:`How-To Guides <how-to-guides>`, and learn "
+"about :ref:`Templates <templates>`."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:363
+#: 22b5d595a8284ea7ae45860c3f94c417
+msgid "Getting help"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:366
+#: 0afac6c3b17d4a07b424278f188b9684
+msgid ""
+"We work very hard to make the :doc:`documentation </index>` accurate, "
+"comprehensive useful and user friendly. We urge you to read it! It may very "
+"well contain the answers to your questions. (Since the documentation is a "
+"community effort, we’d also greatly appreciate your help in :doc:`improving "
+"</developer/general/how-to-edit-the-rst-documentation>` it!)"
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:368
+#: 706c8e3941544501bbd8351933ff145e
+msgid ""
+"If issues arise during installation, see the :doc:`Installation "
+"Troubleshooting </user/troubleshooting/installation-troubleshooting>` guide."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:370
+#: 1e911702720c42ad8a6188b2307c05d5
+msgid ""
+"If you don’t find your answer in the documentation, please see :doc:`Help, "
+"Support, Mailing Lists, and Forum </introduction/support>` for places to ask."
+msgstr ""
+
+#: ../../../user/downloading-installing-upgrading/installation-guide.rst:372
+#: 2d2a517e385d484aac015b6768d012fc
+msgid ""
+"Please do **not** email individual members of the Qubes team with questions "
+"about installation or other problems. Instead, please see :doc:`Help, "
+"Support, Mailing Lists, and Forum </introduction/support>` for appropriate "
+"places to ask questions."
+msgstr ""
