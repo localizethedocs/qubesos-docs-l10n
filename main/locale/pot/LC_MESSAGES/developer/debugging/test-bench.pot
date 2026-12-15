@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-15 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,12 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../../developer/debugging/test-bench.rst:3
-#: 2d72cabde5234a368fb176418427fb53
+#: 35e86648192f40b68b0d2f988159b2d1
 msgid "How to set up a test bench"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:6
-#: 586d2b5632804d1ca98631b41c20c5ec
+#: e3cde40252a2417ab8b70ec4011f0099
 msgid ""
 "This guide shows how to set up simple test bench that automatically test "
 "your code you’re about to push. It is written especially for ``core3`` "
@@ -31,7 +31,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:8
-#: 942e5fd71e954e4e9a828ba4c18dbf0c
+#: 007749f78ee04a7685a7545303d90dbd
 msgid ""
 "We will set up a spare machine (bare metal, not a virtual) that will be "
 "hosting our experimental Dom0. We will communicate with it via Ethernet and "
@@ -41,7 +41,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:10
-#: 06d99cb4732e47989180fa1295768d5a
+#: 7bd10c18a76a46f495f804464be8f551
 msgid ""
 "**Notice:** This setup intentionally weakens some security properties in the "
 "testing system. So make sure you understand the risks and use exclusively "
@@ -49,17 +49,17 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:13
-#: 4c0ae455e82e4599b8830ab6a11280f2
+#: 0446163f0ae040b2a152199793067f06
 msgid "Setting up the Machine"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:17
-#: bc6ffdb66eb44557805cfdee48a4f8ad
+#: de0e854110cd416f87b2fa3630e6aeda
 msgid "Install ISO"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:20
-#: 0376f54275964deeb5e0c5c5d755ab2e
+#: 55e5fb3b5e0d4f468ca1d02e716d8a4e
 msgid ""
 "First, do a clean install from the ``.iso`` :doc:`you built </developer/"
 "building/qubes-iso-building>` or grabbed elsewhere (for example `here "
@@ -68,12 +68,12 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:23
-#: db85b1c954014da9bbd9357b80b10871
+#: 1cf5db68a123421ba964c31f0c99f257
 msgid "Enabling Network Access in Dom0"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:26
-#: 8b6c198c91424ed48d9d12fd600732ca
+#: 43bc3ed88e0a4ce1bef4a9a033a1074c
 msgid ""
 "Internet access is intentionally disabled by default in dom0. But to ease "
 "the deployment process we will give it access. The following steps should be "
@@ -81,30 +81,30 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:28
-#: 2cb91e5993fc4c3281fb79e39066fb44
+#: e137534a04574afdaddf18b1712fe4f4
 msgid ""
 "**Note:** the following assume you have only one network card. If you have "
 "two, pick one and leave the other attached to ``sys-net``."
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:30
-#: ac4688c9016140cabe82b29621e37219
+#: 8bfcbeac79314c6881ebc2fd51936c35
 msgid "Remove the network card (PCI device) from ``sys-net``"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:32
-#: 1fae95d3eb3f4376b77e93c5d74888ad
+#: 1c0582e861884714bce1e7c53dcf3658
 msgid "Restart your computer (for the removal to take effect)"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:34
-#: f3cb5277e0bc464e9e8830b45c133ff8
+#: 133b9d8ec2b948319201dfac2d5c4a9f
 msgid ""
 "Install ``dhcp-client`` and ``openssh-server`` on your testbench’s dom0."
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:36
-#: 3bf4912a55c6453c938d9ba5476fd320
+#: ef6575912b274b8a9b55139f365f2627
 msgid ""
 "Save the following script in ``/home/user/bin/dom0_network.sh`` and make it "
 "executable. It should enable your network card in dom0. *Be sure to adjust "
@@ -112,7 +112,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:77
-#: 918498c5e3eb4fc992f8ba4668efa7d9
+#: d9b41038e2f546fa88c54da890b1862b
 msgid ""
 "Configure your DHCP server so your testbench gets static IP and connect your "
 "machine to your local network. You should ensure that your testbench can "
@@ -120,7 +120,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:79
-#: 0940a685f76649f6897215b7781e1a69
+#: 7312f00d90344918b6d07abcbcf8cdf7
 msgid ""
 "You’ll need to run the above script on every startup. To automate this save "
 "the following systemd service ``/etc/systemd/system/dom0-network-"
@@ -128,12 +128,12 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:95
-#: fcedcc92cb7f4a63934d1a61c1a6b3b5
+#: 58c3a07078f14e598f1947d3ffcf0e68
 msgid "Then, enable and start the SSH Server and the script on boot:"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:108
-#: 55b7ac2cee1b4e409b3989eab4d62e0c
+#: fad2c4f187e3498ba65baabdad7dc6cc
 msgid ""
 "**Note:** If you want to install additional software in dom0 and your only "
 "network card was assigned to dom0, then *instead* of the usual ``sudo qubes-"
@@ -142,12 +142,12 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:111
-#: 5561bfd656bd464b83d6807d1daa3e58
+#: a4100f5f04d1432c99bc16912922377d
 msgid "Install Tests and Their Dependencies"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:114
-#: a96d588c624f4d53988f0a616486c203
+#: 4cbc53ea32e04c3bae4a52d987872088
 msgid ""
 "A regular Qubes installation isn’t ready to run the full suite of tests. For "
 "example, in order to run the `Split GPG tests <https://github.com/QubesOS/"
@@ -157,7 +157,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:116
-#: ce7dc14db69540c6a25b4a63c65055ba
+#: 8ac653ac26cd421f883cac9357364de1
 msgid ""
 "Because of the above reason, some additional configurations need to be done "
 "to your testing environment. This can be done in an automated manner with "
@@ -167,7 +167,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:118
-#: 08f95cd5d1ec4b749657e898ddc6532c
+#: e261283fe8ee4ddea227601d3f85b78f
 msgid ""
 "The following commands should work for you, but do keep in mind that the "
 "provisioning scripts are designed for the `openQA environment <https://"
@@ -176,34 +176,34 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:149
-#: 1153126508de403db27b2a7a4a244858
+#: 0a8bc79f027c46d894c305cb5e2d85ed
 msgid "Development VM"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:153
-#: 71dff5a87f36480fae07dbe96c0cc2d8
+#: 0cc27bd5f6fa477c95dd420dc2f2fe51
 msgid "SSH"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:156
-#: b76f2011eedd4450972c45975b52f099
+#: d604212df68f4cf6891e24a1f91bd82b
 msgid ""
 "Arrange firewall so you can reach the testbench from your ``qubes-dev`` VM. "
 "Generate SSH key in ``qubes-dev``:"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:164
-#: bc0f751948a64013a4edb7cc1a6c954b
+#: a963b50e4a6242f6be934a351792ffa2
 msgid "Add the following section in ``.ssh/config`` in ``qubes-dev``:"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:177
-#: 14484168fcd14abeb2254d8d737e5eb1
+#: e29006d0e7714718a417be4344c7e9b5
 msgid "Passwordless SSH Login"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:180
-#: d5e567d570ec4e54b0385de9b945125f
+#: ab817bdb838d4dcf8821dd4ee3cb4536
 msgid ""
 "To log to your testbench without entering password every time, copy your "
 "newly generated public key (``id_ecdsa.pub``) to ``~/.ssh/authorized_keys`` "
@@ -213,39 +213,39 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:183
-#: 97a8718c3c4c48a1b7a40452e964999f
+#: cbc533d742754c65b3717e6467350d4b
 msgid "Scripting"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:186
-#: 208f4397757a4651b0d6a6be59581d10
+#: 5f69b3f78a6549d1b11bc78eeab7f158
 msgid ""
 "This step is optional, but very helpful. Put these scripts somewhere in your "
 "``${PATH}``, like ``/usr/local/bin``."
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:188
-#: aa9afc371ff34cc496a336fa03af2f73
+#: 6fa4b974890f45629ebdc0206a0f207c
 msgid "``qtb-runtests``:"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:197
-#: 1130edac704b4f759b2d6f5b5bf74114
+#: d58769d034c64465b4dfef6ef65195bc
 msgid "``qtb-install``:"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:221
-#: 3148af2b4c034ffeabeb97ad9f12b936
+#: 8fabfe918583472a8a4028cedb5d8f36
 msgid "``qtb-iterate``:"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:243
-#: 96980d920c2049ce95a4909108403a5a
+#: ee500bddd8a6416493c78851ab5ee2ac
 msgid "Hooking git"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:246
-#: c0df14d31ab44ad7af7297455c87830b
+#: 88d6658141aa4ac395c8b81e8c7ae380
 msgid ""
 "I (woju) have those two git hooks. They ensure tests are passing (or are "
 "marked as expected failure) when committing and pushing. For committing it "
@@ -255,13 +255,13 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:248
-#: 109477905ec84463b1c3c65d56639806
+#: b71b753c3c57489ba9e6f479d092fc4d
 msgid ""
 "``core-admin/.git/hooks/pre-commit``: (you may retain also the default hook, "
 "here omitted for readability)"
 msgstr ""
 
 #: ../../../developer/debugging/test-bench.rst:259
-#: 55a20fc5efc144a78bf798108f9117c8
+#: 3b12018c55d94e17ba18f6e3e1d90d22
 msgid "``core-admin/.git/hooks/pre-push``:"
 msgstr ""

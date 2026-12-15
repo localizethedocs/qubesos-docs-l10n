@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-15 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,32 +17,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../developer/system/audio.rst:3 a3896cdec1424e4f8b17048a83fb6417
+#: ../../../developer/system/audio.rst:3 75f2fcf18af94cc7b1ab09338a6aaf13
 msgid "Audio virtualization"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:6 f47a406ff3a943c6996373ae5c396095
+#: ../../../developer/system/audio.rst:6 bdcf6855db3e4d358bb4c1c6f4de93ae
 msgid ""
 "VMs on Qubes OS have access to virtualized audio through the PulseAudio "
 "module. It consists of two parts:"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:8 7aa317d5c53848e6a1af4a71b1853073
+#: ../../../developer/system/audio.rst:8 090eedc04a90498493c840ed401ce815
 msgid ""
 "``pacat-simple-vchan`` running in a dom0/Audio VM (standalone application, "
 "one per VM, connected to the PulseAudio daemon)"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:10 66e65f463df94d86868acff943cd4822
+#: ../../../developer/system/audio.rst:10 44ab05415aee49fc996cb3dfd5e7bfb5
 msgid ""
 "``module-vchan-sink`` running in a VM (loaded into the PulseAudio process)"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:15 2a83efc8193c44508559c1e37d59920f
+#: ../../../developer/system/audio.rst:15 bc0417cdd06b49c9889193261f428540
 msgid "Protocol"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:18 6fec9a6d26e6410d9cbe7d76f0f80c3e
+#: ../../../developer/system/audio.rst:18 500e6b119b4b430e9a24e7b03108ba07
 msgid ""
 "The protocol between these two parts is designed to be as simple as "
 "possible. Specifically, there is no audio format negotiation, no "
@@ -50,24 +50,24 @@ msgid ""
 "in S16LE format, 2 channels."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:20 101b9369fd8149c19698e4654c4fc4ed
+#: ../../../developer/system/audio.rst:20 a033403807604d85884b181d1c5c59ce
 msgid "These two parts are connected with two vchan links:"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:22 991776719fd74c119fcbda1f3971a0b8
+#: ../../../developer/system/audio.rst:22 2cb026d762404257830b40064088f6d2
 msgid ""
 "Connection on vchan port 4713 used to transfer audio from VM to dom0/Audio "
 "VM. There is no negotiation, no headers, etc. Only raw samples are sent over "
 "this channel."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:24 83ec73a24dc444efa7984cbc10215847
+#: ../../../developer/system/audio.rst:24 d7f988f8779e443d9c4939a2b3c731ed
 msgid ""
 "Connection on vchan port 4714 used to transfer audio from dom0/Audio VM to "
 "VM. Like the previous one, audio data is sent as raw samples."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:28 57d2941ea33148cb8f166eb114a87c18
+#: ../../../developer/system/audio.rst:28 473a997aa4b74cb3819ea5a771544c63
 msgid ""
 "Additionally, the second vchan connection (on port 4714) is used in the "
 "opposite direction (VM to dom0) to send simple notifications/commands about "
@@ -75,39 +75,39 @@ msgid ""
 "format."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:30 0f2b4d978ccc46a29345f195c03e2b49
+#: ../../../developer/system/audio.rst:30 565618257d4f4165a5ed05f0d0acb4e0
 msgid "List of defined codes:"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:32 4444a55002a94957afebf93e782f02ea
+#: ../../../developer/system/audio.rst:32 fecb7a9835224e8193ad9a59664bc873
 msgid ""
 "``0x00010001`` – VM wants to receive audio input (some process is "
 "listening); prior to this message, ``pacat-simple-vchan`` will not send any "
 "audio samples to the VM."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:34 48a45cf2c3284d6ebb4906e5323167a8
+#: ../../../developer/system/audio.rst:34 a6dae2cd3bdb4c77897fbee1e65cc503
 msgid ""
 "``0x00010000`` – VM does not want to receive audio input (no process is "
 "listening anymore); after this message, ``pacat-simple-vchan`` will not send "
 "any audio samples to the VM."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:36 d698b96243cd499788c5e4a4f15f970b
+#: ../../../developer/system/audio.rst:36 6820b9dd465d46db93dad54e8d94ef5b
 msgid ""
 "``0x00020000`` – VM does not want to send audio output; informational for "
 "dom0, to avoid buffer under runs (may affect PulseAudio calculated delays)."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:38 5de427a5e4b1435186e3439476bb37dc
+#: ../../../developer/system/audio.rst:38 b5ae612d0e5147abafcb6577ac69210f
 msgid "``0x00020001`` – VM does want to send audio output."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:43 31bc07f5ba1a4019a9ae1ac61fa8fbce
+#: ../../../developer/system/audio.rst:43 7db806d032a14e3596d6e77a5a38b6ee
 msgid "pacat-simple-vchan"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:46 88bfa68a755a478792b469b81666d2a2
+#: ../../../developer/system/audio.rst:46 0b0c80b0f9794858a3673e36e300a2c6
 msgid ""
 "This is the dom0 (or Audio VM) part of the audio virtualization. It is "
 "responsible for transferring audio samples between the PulseAudio daemon in "
@@ -121,7 +121,7 @@ msgid ""
 "command ``xl list`` can be used."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:48 8bc7aef623d344ec829cfec65c09c88e
+#: ../../../developer/system/audio.rst:48 5108faaf7ee3479ea4f6582a276bdfcd
 msgid ""
 "Audio input to the VM is not sent by default. It needs to be both requested "
 "by the VM part and explicitly enabled in ``pacat-simple-vchan``. The "
@@ -129,41 +129,41 @@ msgid ""
 "``pacat-simple-vchan`` is controlled over system D-Bus:"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:50 ba102b2d0d904f5292220117f1f1e585
+#: ../../../developer/system/audio.rst:50 6eee3504aeac47a8812ba1bc70f970fd
 msgid ""
 "destination: ``org.qubesos.Audio.VMNAME`` (where ``VMNAME`` is the VM’s name)"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:52 bfd4a1e70ff14f169e1faeec9e163cf2
+#: ../../../developer/system/audio.rst:52 7a30003457584ad280984af4fd93171f
 msgid "object path: ``/org/qubesos/audio``"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:54 18df1b889c9245d49176a69efb240f9b
+#: ../../../developer/system/audio.rst:54 0a889aab2db84d7a8ee62a1e2e1d31ac
 msgid "interface: ``org.qubesos.Audio``"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:56 ed107136c65e44dfb87964bf8a301887
+#: ../../../developer/system/audio.rst:56 eff6ef7a71a84a2abfb0f5df9512bee6
 msgid ""
 "property: ``RecAllowed`` (which can be set using the "
 "``org.freedesktop.DBus.Properties`` interface)"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:60 a7dc8a64d29643b586668131d774f6c9
+#: ../../../developer/system/audio.rst:60 2db320d168bc41d7a993e16fb16422a7
 msgid ""
 "In Qubes R4.1 and later, ``pacat-simple-vchan`` is controlled over a UNIX "
 "socket at ``/var/run/qubes/audio-control.VMNAME`` (where ``VMNAME`` is the "
 "VM’s name). Supported commands:"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:62 f47c68fe7e6342c59a6e4440aebd42f1
+#: ../../../developer/system/audio.rst:62 7237d961f4dc4737a8f2867c9fcb3e31
 msgid "``audio-input 1\\n`` - enable audio input"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:64 24cdb295a7b14c8da949c94eee867e3f
+#: ../../../developer/system/audio.rst:64 c5875732348c490c8a3ff0247b89c681
 msgid "``audio-input 0\\n`` - disable audio input"
 msgstr ""
 
-#: ../../../developer/system/audio.rst:68 49c1efcb95df41ef88546bc3802d667c
+#: ../../../developer/system/audio.rst:68 10f74dac53a64720aff89c3b2b76ecc2
 msgid ""
 "These commands can be sent using the ``qubes.AudioInputEnable+VMNAME`` and "
 "``qubes.AudioInputDisable+VMNAME`` qrexec services, respectively. The "
@@ -172,7 +172,7 @@ msgid ""
 "a key means that the ``pacat-simple-vchan`` for a given VM is not running."
 msgstr ""
 
-#: ../../../developer/system/audio.rst:70 1a06a563953d46b1b818423fa1face28
+#: ../../../developer/system/audio.rst:70 6bc901c15e10405988550ee5ae46aad8
 msgid ""
 "In either version, it is exposed to the user as device of class ``mic``, "
 "which can be attached to a VM (for example, using the ``qvm-device mic`` "
