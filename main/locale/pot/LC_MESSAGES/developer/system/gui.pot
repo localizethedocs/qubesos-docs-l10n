@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-15 04:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,87 +17,87 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../developer/system/gui.rst:3 6c4e5fed9c494cbda063a2084be5095c
+#: ../../../developer/system/gui.rst:3 78b519298fe44b99ab452f53ae827e86
 msgid "GUI virtualization"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:5 7bfc7f92c26341768ad19c0a885ad366
+#: ../../../developer/system/gui.rst:5 df6eeea457054adbbea10ac30e7ef74c
 msgid "``qubes-gui`` and ``qubes-guid`` processes"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:7 1c4b849d0dbe45829841cdfc0a1c5823
+#: ../../../developer/system/gui.rst:7 669ba157ecd94d73b5623e531b77460a
 msgid ""
 "All AppVM X applications connect to local (running in AppVM) Xorg servers "
 "that use the following “hardware” drivers:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:9 b0dccb402b794957ac371aabba8b472a
+#: ../../../developer/system/gui.rst:9 091451266dc54e54bdc7b805a9477620
 msgid ""
 "``dummyqsb_drv`` - video driver, that paints onto a framebuffer located in "
 "RAM, not connected to real hardware"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:10 991c1f29d6004a8f9e5720cd8bddd10f
+#: ../../../developer/system/gui.rst:10 9320808571e94049bd398580478121d5
 msgid ""
 "``qubes_drv`` - it provides a virtual keyboard and mouse (in fact, more, see "
 "below)"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:12 ee85c48a20264849b18f55116c7b5c22
+#: ../../../developer/system/gui.rst:12 b7f9df6937094b76adcccd1a0c345779
 msgid ""
 "For each AppVM, there is a pair of ``qubes-gui`` (running in AppVM) and "
 "``qubes-guid`` (running in the AppVM’s GuiVM, dom0 by default) processes "
 "connected over vchan. The main responsibilities of ``qubes-gui`` are:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:14 f95517a9b5dc40eab22798dd74f41101
+#: ../../../developer/system/gui.rst:14 47b0d7de7d6d4bb1a8124f342732444a
 msgid ""
 "call XCompositeRedirectSubwindows on the root window, so that each window "
 "has its own composition buffer"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:15 760b7cee1183400fb188e3308f4ed439
+#: ../../../developer/system/gui.rst:15 5f7faa7b31254af68e0acfbd30759d31
 msgid ""
 "instruct the local Xorg server to notify it about window creation, "
 "configuration and damage events; pass information on these events to dom0"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:16 8e6a20ba271145469788be2bc23f1fcc
+#: ../../../developer/system/gui.rst:16 dfb08d8cab4f4d759a5bc9b121cf4481
 msgid ""
 "receive information about keyboard and mouse events from dom0, tell ``qubes-"
 "drv`` to fake appropriate events"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:17 ../../../developer/system/gui.rst:24
-#: 9af51793d8a54c58b3981c8e3d58176f 2ad498a8f3af465ebce8a221c8b89ae3
+#: 18476291c7614a1fa63041ea2d61a798 0063346674c64d7792077cb3d2175810
 msgid ""
 "receive information about window size/position change, apply them to the "
 "local window"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:19 4f2c5f72a82b477d8701d0db70dd03ad
+#: ../../../developer/system/gui.rst:19 b1eb2118d1af4ee0bb658931d0badbfd
 msgid "The main responsibilities of ``qubes-guid`` are:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:21 8313819b45ed4af3a860943cb35f45db
+#: ../../../developer/system/gui.rst:21 21d6796d291d420a9c0033d0415cad66
 msgid ""
 "create a window in dom0 whenever an information on window creation in AppVM "
 "is received from ``qubes-gui``"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:22 ac3af17828cc4e60a53c6a19f377fb9d
+#: ../../../developer/system/gui.rst:22 17f69477ca824e1ba776b92f785d2ccc
 msgid ""
 "whenever the local window receives XEvent, pass information on it to AppVM "
 "(particularly, mouse and keyboard data)"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:23 ce0e344090ac445ea5ab9e8579bcab67
+#: ../../../developer/system/gui.rst:23 4a1ca2bf4a21401686e0388844d5ebd3
 msgid ""
 "whenever AppVM signals damage event, tell local Xorg server to repaint a "
 "given window fragment"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:26 df3eb6fa348a4710b6b2035327dfe5cf
+#: ../../../developer/system/gui.rst:26 de922070baae49db84fa0f9ff94a5751
 msgid ""
 "Note that keyboard and mouse events are passed to AppVM only if a window "
 "belonging to this AppVM has focus. AppVM has no way to get information on "
@@ -105,11 +105,11 @@ msgid ""
 "of local AppVM keyboard only) or synthesize and pass events to other AppVMs."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:29 a5ea7701432243eb93411b2a831a1ba8
+#: ../../../developer/system/gui.rst:29 4797a2cbd3e640adb38626cf830cba0f
 msgid "Window content updates implementation"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:31 e953ff0adcc84527aa2fae44c2f26585
+#: ../../../developer/system/gui.rst:31 7d5fb58aff2842009ea458799aa1afab
 msgid ""
 "Typical remote desktop applications, like VNC, pass information on all "
 "changed window content in-band (say, over tcp). As that channel has limited "
@@ -118,41 +118,41 @@ msgid ""
 "window, upon its creation or size change:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:33 b090f1b8004241d29e92d9597f86d35b
+#: ../../../developer/system/gui.rst:33 601dc60befe741f086716f0f92bf1941
 msgid ""
 "Old ``qubes-gui`` versions will ask ``qubes-drv`` driver for the list of "
 "physical memory frames that hold the composition buffer of a window, and "
 "pass this to dom0 via the deprecated ``MFNDUMP`` message."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:34 0a5401b3c67045cab5c4465a79a693ac
+#: ../../../developer/system/gui.rst:34 da048395e3274ddbbbe308c4a46f8e1a
 msgid ""
 "New ``qubes-gui`` versions will rely on ``qubes-drv`` having allocated "
 "memory using gntalloc, and then pass the grant table indexes gntalloc has "
 "chosen to the GUI daemon using the ``WINDOW_DUMP`` message."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:36 985521dea48f48cca1271263e0ac0a36
+#: ../../../developer/system/gui.rst:36 b2bcc679282149db84a69354f524cdf5
 msgid ""
 "Now, ``qubes-guid`` has to tell the dom0 Xorg server about the location of "
 "the buffer. There is no supported way (e.g. Xorg extension) to do this zero-"
 "copy style. The following method is used in Qubes:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:38 e5b41b55b2c24beda6676a085887ede1
+#: ../../../developer/system/gui.rst:38 2e4a0f700d574ebeb25ecfb6173304aa
 msgid ""
 "in dom0, the Xorg server is started with ``LD_PRELOAD``-ed library named "
 "``shmoverride.so``. This library hooks all function calls related to shared "
 "memory."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:39 33b585c7f068422ca84eae495b7a78d8
+#: ../../../developer/system/gui.rst:39 f6bf61a86bca4e768c56f0d0b5272b12
 msgid ""
 "``qubes-guid`` creates a shared memory segment, and then tells Xorg to "
 "attach it via ``MIT-SHM`` extension"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:40 41f19e4106b140a68e2a698bcf5e338d
+#: ../../../developer/system/gui.rst:40 9e37ed98e6984e379f1446f12a851502
 msgid ""
 "when Xorg tries to attach the segment (via glibc ``shmat``) "
 "``shmoverride.so`` intercepts this call and instead maps AppVM memory via "
@@ -160,14 +160,14 @@ msgid ""
 "``xengnttab_map_domain_grant_refs`` for the ``WINDOW_DUMP`` message."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:41 767d0274b09a4451bd44e982edb4757d
+#: ../../../developer/system/gui.rst:41 6e744bc864b94f51a9f4add336aaec63
 msgid ""
 "afterwards, we can use MIT-SHM functions, such as ``XShmPutImage``, to draw "
 "onto a dom0 window. ``XShmPutImage`` will paint with DRAM speed, and many "
 "drivers use DMA to make this even faster."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:43 d307c46402c34340a41f7444e3fab8e2
+#: ../../../developer/system/gui.rst:43 abe4c6a521314f5cbb26439d4e8bbfc1
 msgid ""
 "The important detail is that ``xc_map_foreign_pages`` verifies that a given "
 "mfn range actually belongs to a given domain id (and the latter is provided "
@@ -178,35 +178,35 @@ msgid ""
 "not helpful to an attacker."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:45 f68781c106154f7ea60b9d5d634f7e40
+#: ../../../developer/system/gui.rst:45 9a7d3845e71e47f09b6b18c01c3a3320
 msgid "To sum up, this solution has the following benefits:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:47 67626f76715444859d3dc0e712da6505
+#: ../../../developer/system/gui.rst:47 88500195278a4da8bdf9d79ac589544f
 msgid "window updates at DRAM speed"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:48 b00345da810e4e798dbb21b8af5ac2c4
+#: ../../../developer/system/gui.rst:48 705725c90577408ea2b0215e6b925596
 msgid "no changes to Xorg code"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:49 c71e4b9cb019434fbf5d6074f66efec6
+#: ../../../developer/system/gui.rst:49 2be807e106f24398916e6c5eb6d0c654
 msgid "minimal size of the supporting code"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:51 bb827fdc72fc4255b50bb38e11776468
+#: ../../../developer/system/gui.rst:51 a79a5d7bd62c454b96254ef04e152829
 msgid ""
 "There are two reasons that ``WINDOW_DUMP`` is preferred over ``MFNDUMP``:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:53 0de0db8a499e4abbb1ae099adef752de
+#: ../../../developer/system/gui.rst:53 d38144b063674d53984ca1c2bfd7e170
 msgid ""
 "``xc_map_foreign_pages`` can only be used by dom0, as it allows accessing "
 "all memory of any VM. Allowing any VM other than dom0 to do this would be a "
 "security vulnerability."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:54 7e1b88acd44549f0b3d7b4b2964e7e30
+#: ../../../developer/system/gui.rst:54 37b09afdaf4048f9862281bad810452f
 msgid ""
 "``xc_map_foreign_pages`` requires the guest physical address of the pages to "
 "map, but normal userspace processes (such as ``qubes-gui`` or Xorg) do not "
@@ -214,7 +214,7 @@ msgid ""
 "``u2mfn`` out-of-tree kernel module."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:56 5327e8b5f20b48ff9a5181c2a071619d
+#: ../../../developer/system/gui.rst:56 269bd1eac9f948b48b09f683a0678483
 msgid ""
 "Currently, using ``WINDOW_DUMP`` does come at a performance cost, because "
 "the AppVM’s X server must copy the pages from the application to the "
@@ -223,22 +223,22 @@ msgid ""
 "memory shared by another process."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:58 a4ab4cbdaa0349f697456907dbae2f43
+#: ../../../developer/system/gui.rst:58 b5a23c89dc0c4a6ca6650eb615242f39
 msgid "gui.png"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:62 ac23ea193b254995b6b82b8057cdf55c
+#: ../../../developer/system/gui.rst:62 a6708dcc5b33405e814b2874e8bd17a4
 msgid "Security markers on dom0 windows"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:64 04ca03bd7097484b8ae2497f336045cb
+#: ../../../developer/system/gui.rst:64 35bad2272a754ec397914370b5c425d1
 msgid ""
 "It is important that the user knows which AppVM a given window belongs to. "
 "This prevents a rogue AppVM from painting a window pretending to belong to "
 "other AppVM or dom0 and trying to steal, for example, passwords."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:66 5689d402ca4946ef98c3293fbed18af9
+#: ../../../developer/system/gui.rst:66 d5facdac4ad44425bdf7193ac94a39f4
 msgid ""
 "In Qubes, a custom window decorator is used that paints a colourful frame "
 "(the colour is determined during AppVM creation) around decorated windows. "
@@ -248,23 +248,23 @@ msgid ""
 "guid`` draws a two-pixel colourful frame inside it manually."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:69 abc3069be3f64cf2a5d6bf436f0f0bb3
+#: ../../../developer/system/gui.rst:69 d447000ed1f24200adf96e311589b222
 msgid "Clipboard sharing implementation"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:71 739b0317d0d34ad6af3c254c6e2dcd32
+#: ../../../developer/system/gui.rst:71 5d6c4a722f94414c80081dae8feb196f
 msgid ""
 "Certainly, it would be insecure to allow AppVM to read/write the clipboards "
 "of other AppVMs unconditionally. Therefore, the following mechanism is used:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:73 f36c7bbbdd7c4a4e8246c8c8354b6afa
+#: ../../../developer/system/gui.rst:73 2a82661deb2f41bd88383ba01a742019
 msgid ""
 "there is a “qubes clipboard” in dom0 - its contents are stored in a regular "
 "file in dom0 as ``/run/qubes/qubes-clipboard.bin``."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:74 6b80c7c96fef4de2bf121e47c5c224e7
+#: ../../../developer/system/gui.rst:74 ad0ffe94864d444db34df49f6ea91aa0
 msgid ""
 "if the user wants to copy local AppVM clipboard to qubes clipboard, she must "
 "focus on any window belonging to this AppVM, and press **Ctrl-Shift-C**. "
@@ -273,7 +273,7 @@ msgid ""
 "followed by clipboard contents."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:75 95b32e41b75442ea9c3bc893936eff61
+#: ../../../developer/system/gui.rst:75 d9e422379d71487dbf7c9b7c6423c414
 msgid ""
 "the user focuses on other AppVM window, presses **Ctrl-Shift-V**. This "
 "combination is trapped by ``qubes-guid``, and ``CLIPBOARD_DATA`` message "
@@ -282,7 +282,7 @@ msgid ""
 "applications normally."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:76 484f9c14c9c74fd3bfe77186549293eb
+#: ../../../developer/system/gui.rst:76 6350e7814879430d80f203df0ddb164d
 msgid ""
 "a supplementary JSON metadata file will be saved as ``/run/qubes/qubes-"
 "clipboard.bin.metadata`` on global clipboard copy or paste actions. "
@@ -294,31 +294,31 @@ msgid ""
 "There should be no leading white-space."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:78 c500546ad84b490596be1a6d77ec1257
+#: ../../../developer/system/gui.rst:78 624d6a6be3e74bcdaf4485592818a4c8
 msgid ""
 "This way, the user can quickly copy clipboards between AppVMs. This action "
 "is fully controlled by the user, it cannot be triggered/forced by any AppVM."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:81 5306cf49a5554bde95abb67bdba2959d
+#: ../../../developer/system/gui.rst:81 3264f959ea53466b8a5de37c7066ef1a
 msgid "``qubes-gui`` and ``qubes-guid`` code notes"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:83 c6ddfcd55a734cde9981782eb0345c5e
+#: ../../../developer/system/gui.rst:83 876577263dfd4b4c8be999effbc4d367
 msgid ""
 "Both applications are structured similarly. They use ``select`` function to "
 "wait for any of these two event sources:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:85 be6be878186a4fa5b72b5fe0021a2d37
+#: ../../../developer/system/gui.rst:85 94cea0e1e2e24f41a55c2bd3410fa09a
 msgid "messages from the local X server"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:86 826af173da194368b0e649f05783d1f4
+#: ../../../developer/system/gui.rst:86 278d6d040a6d4c078aaf9a3e8672f57f
 msgid "messages from the vchan connecting to the remote party"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:88 4f44659a8a744eb1ab08dafee0a9164a
+#: ../../../developer/system/gui.rst:88 ac9699bfbde945dfb850c905482a1790
 msgid ""
 "The XEvents are handled by the ``handle_xevent_eventname`` function, and "
 "messages are handled by ``handle_messagename`` function. One should be very "
@@ -326,31 +326,31 @@ msgid ""
 "vchan messages are buffered, and ``select`` will not wake for each message."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:90 ad69704ef4984ca395d22e3e72f69fc9
+#: ../../../developer/system/gui.rst:90 e8ea096c279848c1964313b653429be7
 msgid ""
 "If one changes the number/order/signature of messages, one should increase "
 "the ``QUBES_GUID_PROTOCOL_VERSION`` constant in ``messages.h`` include file."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:92 9d9e7ca7a1c046239180e78b1f91abee
+#: ../../../developer/system/gui.rst:92 85d04cc7fb9d41ed852fcab2cd63fa44
 msgid ""
 "``qubes-guid`` writes debugging information to ``/var/log/qubes/"
 "qubes.domain_id.log`` file; ``qubes-gui`` writes debugging information to ``/"
 "var/log/qubes/gui_agent.log``. Include these files when reporting a bug."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:95 86483a98b5d34ab191d25cf836f2a71c
+#: ../../../developer/system/gui.rst:95 1a9e04b022dd4dfbab6ac98a34f021b1
 msgid "AppVM -> GuiVM messages"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:97 742219cfe54c4a14bb4e7c325a92b4da
+#: ../../../developer/system/gui.rst:97 ed98dd5cc55e41318fe98bd18c0f2d4f
 msgid ""
 "Proper handling of the below messages is security-critical. Note that all "
 "messages except for ``CLIPBOARD``, ``MFNDUMP``, and ``WINDOW_DUMP`` have "
 "fixed size, so the parsing code can be small."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:99 6b4951c03e57459593c6be112ccf8e62
+#: ../../../developer/system/gui.rst:99 0d64380b531241a8b9e486a236f109e2
 msgid ""
 "The ``override_redirect`` window attribute is explained at `Override "
 "Redirect Flag <https://tronche.com/gui/x/xlib/window/attributes/override-"
@@ -359,114 +359,114 @@ msgid ""
 "sec-4.html#WM_TRANSIENT_FOR>`__."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:101 4fce9aabaa1245e9bf76accadd9f4bd5
+#: ../../../developer/system/gui.rst:101 4acf088f113d407fab174aacc93fdefb
 msgid ""
 "Window manager hints and flags are described in the `Extended Window Manager "
 "Hints (EWMH) spec <https://standards.freedesktop.org/wm-spec/latest/>`__, "
 "especially under the ``_NET_WM_STATE`` section."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:103 02853d91cf154f3b810edc3a5f36ff11
+#: ../../../developer/system/gui.rst:103 0808f23c6dd942fcadf3a6e6dba1b3fc
 msgid "Each message starts with the following header:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:118 0fc4ba9400b5492a913c5a6b9b6a6de5
+#: ../../../developer/system/gui.rst:118 be94fc195521404eb391b0beec0a6e61
 msgid "This header is followed by message-specific data:"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:126 ../../../developer/system/gui.rst:312
-#: 0a7a4f13d76948bdbc7b025adf9b8de2 f0e3eeb44a8e4398a550394aef2ccb6e
+#: a6db124d54e2471c9768ae35fffaf43a a81ed5c2396d495e843407ce38773d6b
 msgid "Message name"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:127 ../../../developer/system/gui.rst:313
-#: 7f75ca0f1d37462f95245595acb0501a 76b6f45c21ff457ba11d936607a07fb1
+#: e36b0ec52c06458abb229889df41dbde de857df2cb7548a0bb29aff097f4bc80
 msgid "Structure after header"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:128 ../../../developer/system/gui.rst:314
-#: 48c9270ffe5e44aa823cf2c479ebe080 64c892e96cda4a719b9c43c9c09f4946
+#: 13f85a97cd4a4150b217148a5371ef40 0912a6cf18e14a129f5a45e1fa71c2e1
 msgid "Action"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:130 ../../../developer/system/gui.rst:411
-#: cf61e352008d4508bce5b901157cb643 8e4dfbe2dbd648898564af7e27338276
+#: 2fce3ebb9d684ffb84acb09228f117ae fd18475baac04aaa8768e208b7abd9ec
 msgid "MSG_CLIPBOARD_DATA"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:131 58c2c87bfde84c978a8c592645e1b899
+#: ../../../developer/system/gui.rst:131 9d1fee3eff61431a944977d2a660319d
 msgid ""
 "amorphic blob (in protocol before 1.2, length determined by the “window” "
 "field, in 1.2 and later - by untrusted_len in the header)"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:132 c46d0f035f1b4cbda1e47375ef0c9487
+#: ../../../developer/system/gui.rst:132 d966391903c245d385326a20876711a6
 msgid "Store the received clipboard content (not parsed in any way)"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:134 4e944918612d4ac5b986c461234a88ce
+#: ../../../developer/system/gui.rst:134 b6e9254ba3ea459c93afbd0fb1c8d7eb
 msgid "MSG_CREATE"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:145 e06a2dc41bd24a998da1554914815972
+#: ../../../developer/system/gui.rst:145 47e1f63232ca4933ba7548270e66c3e1
 msgid "Create a window with given parameters"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:147 e1f19c8415464185b1c7afb6d1a42982
+#: ../../../developer/system/gui.rst:147 e9f6a18191034f74a6122d24059f2af0
 msgid "MSG_DESTROY"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:148 ../../../developer/system/gui.rst:162
 #: ../../../developer/system/gui.rst:218 ../../../developer/system/gui.rst:377
-#: ../../../developer/system/gui.rst:408 d206c083eaef4beda5189168796e7ab0
-#: 88f6c61ab599414a9fcede60d3fc0cd2 d9d02dfca1c749c2a2e742c7516c34b6
-#: d9fd2f1853a64413836f3215dba735ea 2d52f3ea69fe4586bdcc2d5a718517fd
+#: ../../../developer/system/gui.rst:408 c355cda3f79047b0a497387fad2bfaeb
+#: cb90f2c185964d8db76d4988177752c2 3bbeaafef9ed49be8b538b4ed47975aa
+#: c522312bbd6642029eb9e4d7de242b48 da74f6fb9be44e5ab4f34967aa498fe8
 msgid "None"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:149 8e9e2febf0b64134ae41983e1a63793e
+#: ../../../developer/system/gui.rst:149 0514eaa134f54cbbac41a80450a2cdaa
 msgid "Destroy a window"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:151 ../../../developer/system/gui.rst:366
-#: 341f7c5b7f7a4a68a86e0913ae12d4a5 97935010a1e14497a6a47b838e1849da
+#: 87329102cbe0424fb2a4c1d0ff816712 e0f63e9af7e34929ba0393dbdeac51be
 msgid "MSG_MAP"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:159 ../../../developer/system/gui.rst:374
-#: 79c8c3d41a5f40b390ffbabb25ef2709 c0ef759553d24525bfee35d8e4262c41
+#: 4e1636bda075407584b342c17d1933fc e52792b7b0474360a7373a3154a74a4a
 msgid "Map a window with given parameters"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:161 c9eddf1b502e46e5a666eca732938a3c
+#: ../../../developer/system/gui.rst:161 0a877e55c4174a1486e0ffc5f62b569c
 msgid "MSG_UNMAP"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:163 775b3d2a3be4426883e4210205ca44e3
+#: ../../../developer/system/gui.rst:163 a72ed8e0ebcf438cb87be62837e5a5ad
 msgid "Unmap a window"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:165 ../../../developer/system/gui.rst:353
-#: 3d19bcdfc2a948ada1ee4e77eeae2e34 7a347681a4784e758fc6fbfd386b6cd5
+#: 2cd969fe66e144cb8bd2ba61fe2efc73 ed9447ee1f0a4ae5835054b266e3a307
 msgid "MSG_CONFIGURE"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:176 ../../../developer/system/gui.rst:364
-#: c4374ebe8394464586df609c28c7660d 3e6089c2f9d54cc481866283cddd36cb
+#: 13c09433954c4c408c4cb82ec44d37b0 a006e8e694014805b4f1a85144e5d16d
 msgid "Change window position/size/type"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:178 f874363409d84c958f696da01dc387ec
+#: ../../../developer/system/gui.rst:178 33117d395647472890001b981ae6063c
 msgid "MSG_MFNDUMP"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:192 0c07a63abe004a3fbb82a8f89b454c57
+#: ../../../developer/system/gui.rst:192 b39fa225cabd498a8c460da8719239be
 msgid ""
 "Retrieve the array of mfns that constitute the composition buffer of a "
 "remote window."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:194 f7022757376549e7ab7cd04dfc7da587
+#: ../../../developer/system/gui.rst:194 d021baa09fc24680b5a826729c7e42a0
 msgid ""
 "The “num_mfn” 32bit integers follow the shm_cmd structure; “off” is the "
 "offset of the composite buffer start in the first frame; “shmid” and “domid” "
@@ -474,197 +474,197 @@ msgid ""
 "we can use the same structure when talking to ``shmoverride.so``."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:196 da3342882829483784f965fb299f2bb6
+#: ../../../developer/system/gui.rst:196 ba8c0b0e723946bea3b7b7be68928a8a
 msgid "MSG_SHMIMAGE"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:206 1e8a1c8701a746c9b6f3d282d5c3593e
+#: ../../../developer/system/gui.rst:206 f11816a4ebfa406f9b4ff231348c7da1
 msgid "Repaint the given window fragment"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:208 443f4540f091416088e91979c571d71b
+#: ../../../developer/system/gui.rst:208 a7468608ca8e412d865403ec6cbfbc70
 msgid "MSG_WMNAME"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:215 461835d9ada247c2873a4685269c52cf
+#: ../../../developer/system/gui.rst:215 80f2c723e0d641a3bea57cdf21c86180
 msgid ""
 "Set the window name. Only printable characters are allowed, and by default "
 "non-ASCII characters are not allowed."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:217 21c7dae833b145c8922583f066466450
+#: ../../../developer/system/gui.rst:217 8a967fb21e304b5d9e73a0a3786ef9cc
 msgid "MSG_DOCK"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:219 13bac20d2e0540f9a736e46f62753c85
+#: ../../../developer/system/gui.rst:219 6e4c21650139476aaed456b13a23506d
 msgid "Dock the window in the tray"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:221 a8ad3c5cc56f4411b76cc10e1b7b33f9
+#: ../../../developer/system/gui.rst:221 3e24a0ff14664901ac56600f8c256bbe
 msgid "MSG_WINDOW_HINTS"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:236 aa4416bbc24249f89516d000b60faac2
+#: ../../../developer/system/gui.rst:236 67dc00a4bb5e468db85347a2cb93195c
 msgid "Size hints for window manager"
 msgstr ""
 
 #: ../../../developer/system/gui.rst:238 ../../../developer/system/gui.rst:423
-#: 20d3fbd8d7e94b86b87dbbc9f03db1fe 65849fa18e0c4dc2b2bf0d34d2d6b551
+#: 35b9995a688b43b888884f510ae83c56 f51e15db2a35433e88a0735ac361f4de
 msgid "MSG_WINDOW_FLAGS"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:246 1b9aa514b3b341bba14d1d01f6ee2e48
+#: ../../../developer/system/gui.rst:246 d5c5dd84db4546c9a7613c658914df2a
 msgid ""
 "Change window state request; fields contains bitmask which flags request to "
 "be set and which unset"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:248 da6beac947a441b1a57e7204a214f83a
+#: ../../../developer/system/gui.rst:248 696af2311a2d449d81bc00a0c2cdfd43
 msgid "MSG_CURSOR"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:255 1e1030572b4c45e488c65b31c0201460
+#: ../../../developer/system/gui.rst:255 967e45eef0f0417e8dd39e971d4c5b1b
 msgid ""
 "Update cursor pointer for a window. Supported cursor IDs are default cursor "
 "(0) and `X Font cursors <https://tronche.com/gui/x/xlib/appendix/b/>`__ "
 "(with 0x100 bit set)."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:257 9cdb4a82a8ae454981203c0b95e3341e
+#: ../../../developer/system/gui.rst:257 0d745392abda4c51818309798a8b0f50
 msgid "MSG_WMCLASS"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:265 555c9da9a1e24f0b89dd08b4ec7976f7
+#: ../../../developer/system/gui.rst:265 be33908031b14b4abb14f6888396d3d3
 msgid "Set the WM_CLASS property of a window."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:267 b492b03802f54536b81e88ab54d3df52
+#: ../../../developer/system/gui.rst:267 db0dbc8d996b47bb8db1554d14913b69
 msgid "MSG_WINDOW_DUMP"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:277 016f1811884d4b6ebaa3d289537897b1
+#: ../../../developer/system/gui.rst:277 bbb88937aef94e85941bcb0bce0af744
 msgid ""
 "Header for shared memory dump command of type hdr.type. Currently only "
 "``WINDOW_DUMP_TYPE_GRANT_REFS``  (0) is supported."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:278 e21696aefc484b849ab05450414bb933
+#: ../../../developer/system/gui.rst:278 3c2c41c6b7e248dcbff9ad6745ef7421
 msgid "WINDOW_DUMP_TYPE_GRANT_REFS"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:286 008b7c2e27864a658df537c19018c4a5
+#: ../../../developer/system/gui.rst:286 b3dd336b7cb7471ba11c80ec186f51e7
 msgid "Grant references that should be mapped into the compositing buffer."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:292 83e0b30e62754f049871e39885c7d492
+#: ../../../developer/system/gui.rst:292 88e2743f02494935bff7e5150c7d193e
 msgid "GuiVM -> AppVM messages"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:294 5971b76ed2d848e980601b130bd07a91
+#: ../../../developer/system/gui.rst:294 635a431905064ddebbcdd79ea3ad2a0a
 msgid "Proper handling of the below messages is NOT security-critical."
 msgstr ""
 
-#: ../../../developer/system/gui.rst:296 a49d67635edb4587bc3d3ca3e46f2f7a
+#: ../../../developer/system/gui.rst:296 72129010727a421681e73276553764ba
 msgid "Each message starts with the following header"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:305 412803de56e641238d9d750a268ce461
+#: ../../../developer/system/gui.rst:305 0715dd235a17448d8465ca0859a5fa7e
 msgid "The header is followed by message-specific data:"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:316 1da52cb7d5f94752af5f2d870bd52cb0
+#: ../../../developer/system/gui.rst:316 97db9807c10644b09186481880c71ffd
 msgid "MSG_KEYPRESS"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:327 5eea2e9106ba425ea1f03bea19663e07
+#: ../../../developer/system/gui.rst:327 a9209b697d5b49879a64cca7d7f9de00
 msgid "Tell ``qubes_drv`` driver to generate a keypress"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:329 23a9e35fa2f64bd78151535bcc9be190
+#: ../../../developer/system/gui.rst:329 14455f6cc48a43e6a5808febf3c61e45
 msgid "MSG_BUTTON"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:340 8bf63d7b6cce40aca0cc0388d4f122cb
+#: ../../../developer/system/gui.rst:340 387bb62b7e564fe4a28320fbaf925c16
 msgid "Tell   ``qubes_drv``  driver to generate mouseclick"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:342 59332713372b413d8ded9b2ca7ead1ed
+#: ../../../developer/system/gui.rst:342 90c3ec82199a46609a0f3759206d1380
 msgid "MSG_MOTION"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:352 6e26d126aa164e42948831de100095d8
+#: ../../../developer/system/gui.rst:352 99be17e557c84b978a1e250475916956
 msgid "Tell  ``qubes_drv``  driver to generate motion event"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:376 f2c1cf05a156403c8de1b5665cddaf3f
+#: ../../../developer/system/gui.rst:376 1954331387b840d4ba4dc9832f6b0fdd
 msgid "MSG_CLOSE"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:378 e1717a69774743de9d60fbaab6d703cf
+#: ../../../developer/system/gui.rst:378 62fac72993ed41d1b009642d51007400
 msgid "send wmDeleteMessage to the window"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:380 dc5b11c97f0c4c46a5d354df8d2b94b3
+#: ../../../developer/system/gui.rst:380 cef20e23a5a0469d8e995cf3f7161aa6
 msgid "MSG_CROSSING"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:393 7ed01164bfe04616af79f80aa59b93e9
+#: ../../../developer/system/gui.rst:393 fd1e740dd08144e9a3e3f57365c15e51
 msgid "Notify window about enter/leave event"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:395 3c0915f39bac41e8811c182fd3a4300f
+#: ../../../developer/system/gui.rst:395 8e854a46b0544564b6ee277c1a46d75a
 msgid "MSG_FOCUS"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:405 8e9c3c80a21e4dafa38449ccf5d8a3f2
+#: ../../../developer/system/gui.rst:405 da1e0b7b0e044174903738b3578e360f
 msgid "Raise a window, XSetInputFocus"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:407 ce144265a05b4448a63f63b535db99f0
+#: ../../../developer/system/gui.rst:407 dd7cc2ad25b74f51a18cd37259a1976e
 msgid "MSG_CLIPBOARD_REQ"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:409 0fae6c1650554ff7bc886b1b278d9089
+#: ../../../developer/system/gui.rst:409 af240ccf39e0441db7a9d3e801c3ae50
 msgid "Retrieve the local clipboard, pass contents to gui-daemon"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:412 3fa13279d5864cb4b163a37953c306d3
+#: ../../../developer/system/gui.rst:412 028f3535703c4626af077f8987469e77
 msgid "amorphic blob"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:413 94e810eea0e443c3b4dbc150f0dfb6cd
+#: ../../../developer/system/gui.rst:413 0c869881294747268375259ad3bdb771
 msgid "Insert the received data into local clipboard"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:415 4e29f90698d74fbba425823b5ec0c4cb
+#: ../../../developer/system/gui.rst:415 2815a5ef7e274f4ea71fa515d5d25d41
 msgid "MSG_EXECUTE"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:416 a94b384d4dfb4c9b93d8098c103815e3
+#: ../../../developer/system/gui.rst:416 1049391f8723427592136f1590c22de4
 msgid "Obsolete"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:417 05406887aa8b4e7a90a53913e308f094
+#: ../../../developer/system/gui.rst:417 9416ed708c4445a3bec2159b1c8a4e71
 msgid "Obsolete, unused"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:419 071269e703b44c048766d9f9e533dc05
+#: ../../../developer/system/gui.rst:419 b0096060e1bf48f6b7aa04828c0d5520
 msgid "MSG_KEYMAP_NOTIFY"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:420 2a528ff49613419abafd9ff4444d3fd8
+#: ../../../developer/system/gui.rst:420 d342fc7126b94b65b9834ac8c6a619e3
 msgid "unsigned char remote_keys[32];"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:421 4c7b373411c84ff79a92ca7956e3208c
+#: ../../../developer/system/gui.rst:421 1adaf4cb5ccb4eaba781d450a43a397a
 msgid "Synchronize the keyboard state (key pressed/released) with dom0"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:431 89551b68f47a434a9d0ef86d98fdc71d
+#: ../../../developer/system/gui.rst:431 84009b458f8c44a68ee221fbf085b190
 msgid "Window state change confirmation"
 msgstr ""
 
-#: ../../../developer/system/gui.rst:433 eed6354893774ee5bbd4d09c7ba87dab
+#: ../../../developer/system/gui.rst:433 2b22183520584368a86e9970bbdba950
 msgid ""
 "``KEYPRESS``, ``BUTTON``, ``MOTION``, ``FOCUS`` messages pass information "
 "extracted from dom0 XEvent; see appropriate event documentation."
