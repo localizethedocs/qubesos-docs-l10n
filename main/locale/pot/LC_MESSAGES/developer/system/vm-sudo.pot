@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-21 18:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,54 +17,54 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../developer/system/vm-sudo.rst:3 f57095abd2f64c8b84bfd36bfcadfff9
+#: ../../../developer/system/vm-sudo.rst:3 c84276d743164df1aad3ab9ec5e417a3
 msgid "Passwordless root access implementation"
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:6 a17588d9e29247afb6d4a2fbc7ec8f72
+#: ../../../developer/system/vm-sudo.rst:6 8a2971369d354bf39338ea29a59f81f0
 msgid ""
 "The rationale behind passwordless root in qubes is set out :doc:`here </user/"
 "security-in-qubes/vm-sudo>`. Implementation is by the qubes-core-agent-"
 "passwordless-root package."
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:8 6922c07ab8b34fe5b9422502cd454a6a
+#: ../../../developer/system/vm-sudo.rst:8 6bb79bf214b64b0082ec674fb1b02feb
 msgid ""
 "This page sets out the configuration changes made, with (not necessary "
 "complete) list of mechanisms depending on each of them:"
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:10 465400484ab2405bb97780b8841c6e74
+#: ../../../developer/system/vm-sudo.rst:10 054e754cb7a540c1ab0143d9c3e052ca
 msgid "sudo (``/etc/sudoers.d/qubes``):"
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:21 cb1604d2c3e144ed91199261344434f2
+#: ../../../developer/system/vm-sudo.rst:21 50b137154e534e88964577c865c37d1a
 msgid "Easy user -> root access (main option for the user)."
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:23 a9a4ddeb31ad4f1fb1a9456d9b5d170d
+#: ../../../developer/system/vm-sudo.rst:23 83b7c6638c26434a9b1aecdf715d1bca
 msgid "``qvm-usb`` (not really working, as of R2)."
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:27 25fa2cacb35b443a9566f4cb719cef1b
+#: ../../../developer/system/vm-sudo.rst:27 b97e22d238e145f190206bfb077abdfe
 msgid "PolicyKit (``/etc/polkit-1/rules.d/00-qubes-allow-all.rules``):"
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:35 21aee1c2cbea472484722ab1dc60cc42
+#: ../../../developer/system/vm-sudo.rst:35 9451354354c04480835920c2e609f4dd
 msgid ""
 "PAM (``/etc/pam.d/su.qubes`` or ``/usr/share/pam-configs/su.qubes``) "
 "``auth        sufficient  pam_succeed_if.so use_uid user ingroup qubes``"
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:37 7bec50f46db548d48ac300eeadac8acf
+#: ../../../developer/system/vm-sudo.rst:37 58b634c26b6f47f6a738dea01559d26d
 msgid "NetworkManager configuration from normal user (``nm-applet``)."
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:39 d55904c7f3684e7ca4e7b38bddd2af8d
+#: ../../../developer/system/vm-sudo.rst:39 311ba678f93443f4956f132672a6560d
 msgid "Updates installation (``gpk-update-viewer``)."
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:41 3ef3f832aa2b46bd9c238814ea4dc2bb
+#: ../../../developer/system/vm-sudo.rst:41 2d948221b1904d5e875df00cadefbee5
 msgid ""
 "User can use pkexec just like sudo **Note:** above is needed mostly because "
 "Qubes user GUI session isn’t treated by PolicyKit/logind as “local” session "
@@ -73,16 +73,16 @@ msgid ""
 "welcomed anyway."
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:45 4aab84b20eb2400aa42d66fd41b19df1
+#: ../../../developer/system/vm-sudo.rst:45 f75fa34b94864d91ba8fabeca833a239
 msgid "Empty root password:"
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:47 7d3b34b98c5e4ae1883a9c2a09cb5de5
+#: ../../../developer/system/vm-sudo.rst:47 d6b72fd8fab749558fd0934703b768ef
 msgid ""
 "Used for access to ‘root’ account from text console (``qvm-console-dispvm``) "
 "- the only way to access the VM when GUI isn’t working."
 msgstr ""
 
-#: ../../../developer/system/vm-sudo.rst:49 790a626c2bfd43a3ab5b713f3f049a4c
+#: ../../../developer/system/vm-sudo.rst:49 93f702e662f445c2afaad7bece7c7238
 msgid "Can be used for easy ‘su -’ from user to root."
 msgstr ""

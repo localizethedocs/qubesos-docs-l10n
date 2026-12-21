@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-21 18:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,26 +18,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../../developer/debugging/windows-debugging.rst:3
-#: 23aad518b34c4faeb72626c7601ae2af
+#: e668b4d1fbe44196918d8213aa31aed1
 msgid "Windows debugging"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:6
-#: 581653aa68794b38b020924b405e6480
+#: 891e51289114419499269b6873944c30
 msgid ""
 "Debugging Windows code can be tricky in a virtualized environment. The guide "
 "below assumes Qubes 4.2 and Windows 7 or later VMs."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:8
-#: 0578220e2a3943ae8e7a1e294478a552
+#: e99bb7eaf3864a90ab3ae772208b235d
 msgid ""
 "User-mode debugging is usually straightforward if it can be done on one "
 "machine. Just duplicate your normal debugging environment in the VM."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:10
-#: 234c72a9fd1248aa9bfc9736f7c3df27
+#: d6b5456791994b64ad4e79d8cd76edbd
 msgid ""
 "Things get complicated if you need to perform kernel debugging or "
 "troubleshoot problems that only manifest on system boot, user logoff or "
@@ -50,12 +50,12 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:13
-#: 53a57a99ee024d889126e1d185623e99
+#: 59ea4490ac154265878abee2b0d4a278
 msgid "Important note"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:16
-#: 455c3ac747ea4e7bbf6e4abb1d5b53b9
+#: 759e2dd4b5144bddaf6a509957392d33
 msgid ""
 "Do not install Xen network PV drivers in the target VM. Network kernel "
 "debugging needs a specific type of NIC or it won’t work, the network PV "
@@ -63,7 +63,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:18
-#: 3158c139e92a4018a87ab2b6289a7d01
+#: de112e503cef49cc8d055a77e2bde299
 msgid ""
 "If you have kernel debugging active when the Xen PV drivers are being "
 "installed, make sure to disable it before rebooting (``bcdedit /set debug "
@@ -75,12 +75,12 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:23
-#: a1e315f05a02419eb80f02293bd0fd8e
+#: 7620043dcbb14dcfbf5fa7a07b147df7
 msgid "Modifying the NIC of the target VM"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:26
-#: a16d60f2c9974943b664c3712480a052
+#: 4c6104e396b44b789a774edc0fd9d564
 msgid ""
 "You will need to create a :doc:`custom libvirt config <core-admin:libvirt>` "
 "for the target VM. The following assumes the target VM is named ``target-"
@@ -88,167 +88,167 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:28
-#: 06d9b5d7b4d146bc8fd49b9ea4a0b285
+#: e71d860d8e024b9d9af867589f22f683
 msgid ""
 "Edit ``/usr/share/qubes/templates/libvirt/xen.xml`` to prepare our custom "
 "config to override just the NIC part of the global template:"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:30
-#: 122299a02d6e41c388bd15ccd727151b
+#: c15bb4f734e54c08ac6f3e666fa97af8
 msgid "add ``{% block network %}`` before ``{% if vm.netvm %}``"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:32
-#: d661c1224d4843efa6a80b1af0972bed
+#: 7f4b233202cc48c5a8ea5cd47f5e9105
 msgid "add ``{% endblock %}`` after the matching ``{% endif %}``"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:36
-#: aa20ef6d265a41af8e0bac0491427068
+#: a7f80f54cccd4ecf914c5ec647acbe00
 msgid ""
 "Copy ``/usr/share/qubes/templates/libvirt/devices/net.xml`` to ``/etc/qubes/"
 "templates/libvirt/xen/by-name/target-vm.xml``."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:38
-#: 4d134d90324849c69ff7a88c14e0a7e9
+#: 745b6c0af4ae4f738b88c574e0c942d9
 msgid "Add ``<model type='e1000'/>`` to the ``<interface>`` section."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:40
-#: 13c27ec055cb4bc5824e2426142af641
+#: 3b3b7b26d6ec4c3aa945213d246e3c26
 msgid "Enclose everything within ``{% block network %}`` + ``{% endblock %}``."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:42
-#: f5ef658f48fb4f8ca58cd02d998b68d2
+#: be2303b41cc64b47a87cf1c0874bb961
 msgid "Add ``{% extends 'libvirt/xen.xml' %}`` at the start."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:44
-#: 06d37deaf47349cda41a8f9fcf931bde
+#: d4357cfadf2e43c99736fbef007dee3e
 msgid "The final ``target-vm.xml`` should look something like this:"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:65
-#: a4c3d12e28294d4ea024d34e031e6489
+#: aae8a32c6c374e549a2be4788862967e
 msgid ""
 "Start ``target-vm`` and verify in the device manager that a “Intel PRO/1000 "
 "MT” adapter is present."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:70
-#: 912924ed04144a16b2fe48521094f627
+#: 247fd33ea6644f739f6008f6a1e6addb
 msgid "Host and target preparation"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:73
-#: 2265e487c464469097de14d303736120
+#: d13290d3c6604dbaa3e2448ef12b554a
 msgid ""
 "On ``host-vm`` you will need WinDbg, which is a part of the `Windows SDK "
 "<https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/>`__."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:75
-#: 2f9e635456bd4c58bf9ff36dfc41999e
+#: 2e204345db23430288a8637acc5fd710
 msgid "Copy the ``Debuggers`` directory from Windows SDK to ``target-vm``."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:77
-#: 0ae560491c6e49549eec51c09a07be73
+#: a871525c4d914ba9bae8c876ba81d599
 msgid ""
 "In both ``host-vm`` and ``target-vm`` switch the windows network to private "
 "(it tends to be public by default)."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:79
-#: b5dae2fafb8e4e738a0bfc5616600db6
+#: 234c367724c64639bb86717e341461bc
 msgid ""
 "Either turn off the windows firewall or enable all ICMP-in rules in both VMs."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:81
-#: 983421d9a3c94d668e78f3cb8cef555f
+#: c39e70e9367640ac9f962e1090855176
 msgid ""
 "In ``firewall-vm`` edit ``/rw/config/qubes-firewall-user-script`` to connect "
 "both Windows VMs, add:"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:83
-#: 963bf384e60f40aaa0831f89dba78f78
+#: 5b1af2f0d97c42ab9babe499427db329
 msgid "``iptables -I FORWARD 2 -s <target-vm-ip> -d <host-vm-ip> -j ACCEPT``"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:85
-#: 6814a59b18e346ac80397564997fe89b
+#: 5b0f3dad8065439caa8478e9d42847a1
 msgid "``iptables -I FORWARD 2 -s <host-vm-ip> -d <target-vm-ip> -j ACCEPT``"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:87
-#: c556573ecbe9460f82342f7b80a3abb2
+#: 72d9b5d65b9d4b16ba0d9ad80e792efe
 msgid ""
 "run ``/rw/config/qubes-firewall-user-script`` so the changes take effect "
 "immediately"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:91
-#: 6097bd734f3d4810ab8b052ddb29f739
+#: 963db245448645cca0289f7e9dbecaa9
 msgid "Make sure both VMs can ping each other."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:93
-#: 51434686a77447d9a16f08c347c3a39c
+#: 2dacc4e4fe7f47368516816bdca7ab06
 msgid "In ``target-vm``:"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:95
-#: 342abd72307447f7a2e3d98692d28de1
+#: e8fdf0d3d8514095bd7c49b8eb4ee94e
 msgid "start elevated ``cmd`` session"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:97
-#: e0ea65db8d7d4a7b9b157a6309c66680
+#: d252d0d37ae14a98b43e467df765ee43
 msgid "``cd sdk\\Debuggers\\x64``"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:99
-#: 17434534681d4ca48f230a0974b992c0
+#: 974edbd6cabe47ea82167516c0dbcfa7
 msgid "``kdnet`` should show that the NIC is supported, note the busparams:"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:108
-#: 9c892f34e6044bf5b30e907d68b1c1b1
+#: 2d97824920c9489c88d6bbf78f4162d5
 msgid "``bcdedit /debug on``"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:110
-#: 7b59af688d7b40379fe34a213496ea6b
+#: 907028510cf349a4b073e25b26e66d1e
 msgid ""
 "``bcdedit /dbgsettings net hostip:<host-vm-ip> port:50000 key:1.1.1.1`` (you "
 "can customize the key)"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:112
-#: 4c45132c8bd84c8bb21f03e92f2ad9b5
+#: 615429b7d9dd465fb9aad98b58fca87c
 msgid ""
 "``bcdedit /set \"{dbgsettings}\" busparams x.y.z`` (use the busparams "
 "``kdnet`` has shown earlier)"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:116
-#: 925d875a85214d3292ec642ec5db86d8
+#: b4836b2c5e2c44f6b75f0f1c403bd654
 msgid ""
 "In ``host-vm`` start WinDbg: ``windbg -k net:port=50000,key=1.1.1.1``. It "
 "will listen for target’s connection."
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:118
-#: 827b3889c8274a03a410295634444fe2
+#: ed2eeff7d27c4752b0501ffb4579826e
 msgid "Reboot ``target-vm``, debugging should start:"
 msgstr ""
 
 #: ../../../developer/debugging/windows-debugging.rst:131
-#: 98c327dcaa7146048e9a00d260c40d92
+#: 80b1bfc52b93434aad61399cc59c7666
 msgid "Happy debugging!"
 msgstr ""

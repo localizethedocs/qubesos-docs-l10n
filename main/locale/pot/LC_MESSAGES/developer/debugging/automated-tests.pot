@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-21 18:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,40 +18,41 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../../developer/debugging/automated-tests.rst:3
-#: e06979619d86499f881b8f28477a2f61
+#: c04c3bb514e147d2bf467872c8ac7071
 msgid "Automated tests"
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:7
-#: 90bbaa2d83af4ee9a974749c7904f4fc
+#: fd8365b5240047fc8582f044ec090780
 msgid "Unit and Integration Tests"
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:10
-#: e9cd4986645f4530a704eb26d69a1db1
+#: 32d29db0fc7c48cc98f2245977259ff6
 msgid ""
 "Starting with Qubes R3 we use `python unittest <https://docs.python.org/3/"
-"library/unittest.html>`__ to perform automatic tests of Qubes OS. Despite "
-"the name, we use it for both `unit tests <https://en.wikipedia.org/wiki/"
+"library/unittest.html>`__ to write automatic tests of Qubes OS. Despite the "
+"name, we use it for both `unit tests <https://en.wikipedia.org/wiki/"
 "Unit_tests>`__ and `integration tests <https://en.wikipedia.org/wiki/"
 "Integration_tests>`__. The main purpose is, of course, to deliver much more "
-"stable releases."
+"stable releases. Since Qubes R4.4, the tests run with `pytest <https://"
+"docs.pytest.org/>`__."
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:12
-#: 167d8d7c6ebb4ccdbe15c362384376ac
+#: 4bbedee934174ddaa26e35dff2d98d80
 msgid ""
 "The integration tests must be run in dom0, but some unit tests can run "
 "inside a VM as well."
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:15
-#: efd50355bc244fdb9d1bc4d435ca7f3a
+#: de5e46a280ec4cdab8a9866d713c3e79
 msgid "Integration & unit testing in dom0"
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:18
-#: 54218567e4b443f7a08ced94a2cdb58d
+#: aa34b7ad94b544b8841b14a382b34b7a
 msgid ""
 "Integration tests are written with the assumption that they will be executed "
 "on dedicated hardware and must be run in dom0. All other unit tests can also "
@@ -59,14 +60,14 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:20
-#: 8136d4965c7644e1a0445720ee935838
+#: 3c9e185ff9294d7e83f3fecf09d31b1e
 msgid ""
 "**Do not run the tests on installations with important data, because you "
 "might lose it.**"
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:22
-#: 5311d62bfff04c158d2a3317ef1d8998
+#: 4892e07d0ec94a928c8baa9b77e4d9d5
 msgid ""
 "All the VMs with a name starting with ``test-`` on the installation are "
 "removed during the process, and all the tests are recklessly started from "
@@ -74,7 +75,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:24
-#: 2844c3288a2b4dd3a2effc32f436a618
+#: f29e4af593394d4caaa7247eadcbbac6
 msgid ""
 "First you need to build all packages that you want to test. Please do not "
 "mix branches as this will inevitably lead to failures. Then setup Qubes OS "
@@ -82,102 +83,176 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:26
-#: 6bcd35dc55c34d17bc016135e2f502c4
+#: d3b04f80e9ae4d649dc2efac55bcdf56
 msgid ""
 "For testing you’ll have to stop the ``qubesd`` service as the tests will use "
 "its own custom variant of the service: ``sudo systemctl stop qubesd``"
 msgstr ""
 
 #: ../../../developer/debugging/automated-tests.rst:28
-#: 8547233654084c47bdfdf53016ec7518
+#: 5f712daa0b6545e49f837947bb284bff
 msgid "Don’t forget to start it after testing again."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:30
-#: 575b2bd2720f4b5ba2930f58fd688a52
+#: ../../../developer/debugging/automated-tests.rst:31
+#: c3a6f3e864ec461398018f09542121f8
+msgid "Running the tests with pytest (R4.4 and later)"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:33
+#: e3f26c53ef6a40f59fbf30dc50c86ea7
+msgid "To run the tests of one module:"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:35
+#: 184b4eb1810947708e245823ba44b0af
+msgid "``sudo -E python3 -m pytest -v --pyargs qubes.tests.integ.basic``"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:37
+#: 7265c1f6869440689b339a654dcb3684
+msgid ""
+"``--pyargs`` makes pytest take Python module names instead of file paths. "
+"You can give several modules."
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:39
+#: 5143af8f6cea4573b526bc0b768b3486
+msgid "To run all the tests:"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:41
+#: dc611373e375423e80d88d9185471480
+msgid ""
+"``sudo -E python3 -m pytest -v -o python_files='*.py' --pyargs qubes.tests``"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:43
+#: 2fdfe8da363f41dfb13ce47e7341694b
+msgid ""
+"By default, pytest only looks for tests in files named ``test_*.py``. The ``-"
+"o python_files='*.py'`` option makes it look in every file."
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:45
+#: 956e6d32451243659d8e90fb7cb56a68
+msgid ""
+"To run only some tests, use ``-k`` with a part of their names, or give the "
+"name of a test after ``::``. The tests for each template are in classes "
+"named after the template, like ``VmNetworking_debian-13-xfce``:"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:52
+#: fe9b776bbfc7489a930aa7c1ac2aff1c
+msgid ""
+"Add ``--collect-only -q`` to list the tests without running them, and ``--"
+"junitxml=FILE`` to save the results as JUnit XML."
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:54
+#: d19c88c10d484f1eb610fb7d018b6917
+msgid ""
+"The first ``Ctrl-C`` stops the run after the current test and its cleanup. A "
+"second ``Ctrl-C`` interrupts the current test."
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:56
+#: 8f9e4476f9e4478d9b338bf681ef4743
+msgid ""
+"pytest refuses to run the integration tests while ``qubesd`` runs (see "
+"``QUBES_TEST_ALLOW_RUNNING_ALONG_QUBESD`` below)."
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:59
+#: 0138b3e151e14cd4bdaee1ea44a6cb5f
+msgid "Running the tests with the unittest runner (R4.3 and earlier)"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:61
+#: 903075e2dee74e6e830863e3b46d636a
 msgid "To start testing you can then use the standard python unittest runner:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:32
-#: 35603e09669042e59c1111c5f146f421
+#: ../../../developer/debugging/automated-tests.rst:63
+#: 38a8738ca42d435797104f865525b793
 msgid "``sudo -E python3 -m unittest -v qubes.tests``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:34
-#: d3ab39285bbf4526b654c6b2254151cb
+#: ../../../developer/debugging/automated-tests.rst:65
+#: 8814c095251a4bf4971f97f570d596e1
 msgid "Alternatively, use the custom Qubes OS test runner:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:36
-#: 5c6afb6a56014486b140a19bcb23e411
+#: ../../../developer/debugging/automated-tests.rst:67
+#: 7d3bc092bf0648f5956a2b26008bc8e4
 msgid "``sudo -E python3 -m qubes.tests.run -v``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:38
-#: f718c6ecd52a4203bb017512f0d6ea01
+#: ../../../developer/debugging/automated-tests.rst:69
+#: e6a51849ef904f30a4a7cde83056729b
 msgid ""
 "Our test runner runs mostly the same as the standard one, but it has some "
 "nice additional features like colored output and not needing the "
 "“qubes.test” prefix."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:40
-#: dacc17d9ed1b466f9b3935b07ac14159
+#: ../../../developer/debugging/automated-tests.rst:71
+#: a10da4d1f5214878a41fe0db3f6d3b37
 msgid "You can use ``python3 -m qubes.tests.run -h`` to get usage information:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:83
-#: e97a76b56b5342b4863da850d23d21fb
+#: ../../../developer/debugging/automated-tests.rst:114
+#: e2ba0b94512f4357bedd1f2bc5534fa5
 msgid ""
 "For instance, to run only the tests for the fedora-21 template, you can use "
 "the ``-l`` option, then filter the list:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:110
-#: c872eac2b0134a519d444695d621f6a4
+#: ../../../developer/debugging/automated-tests.rst:141
+#: d410de2179934ab183bb463763d5860c
 msgid ""
 "Some developers script this part, so you can provide arguments to the script "
 "and it handles ``qubesd``. Save the following contents to :file:`~/run-"
 "tests`:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:124
-#: 10d8d0445a7f4c6e844557cdb7185056
+#: ../../../developer/debugging/automated-tests.rst:155
+#: 841f6d01857d4ea98f02c48f18f6db16
 msgid "And run:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:130
-#: 02e514aa8cbf4a1ca077c8908633e09e
+#: ../../../developer/debugging/automated-tests.rst:161
+#: 0ddd14446a714454932b70e9f2421bb8
 msgid "You might even almost complete test names and shell expansion:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:136
-#: db400bfa3e254f6a88abf35372f737be
+#: ../../../developer/debugging/automated-tests.rst:167
+#: 923232a5ff8c4a84bb735d59eb44d342
 msgid "Example test run:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:138
-#: 79b2ca26d90944cc997cddffd4862827
+#: ../../../developer/debugging/automated-tests.rst:169
+#: a4fc231d43a449f2a6ef7cc8907d0a0e
 msgid "snapshot-tests2.png"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:143
-#: 2985f7fd4a124e1cb8ebadb5e450e676
+#: ../../../developer/debugging/automated-tests.rst:174
+#: f3095cc8cd7346a7a0b9c8628e33f87d
 msgid ""
 "Tests are also compatible with nose2 test runner, so you can use this "
 "instead:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:150
-#: 8aa45bbcc3d9467986bf468eaca1c1f1
+#: ../../../developer/debugging/automated-tests.rst:181
+#: f4faf342b3d441109f842d6de548938c
 msgid ""
 "This may be especially useful together with various nose2 plugins to store "
 "tests results (for example ``nose2.plugins.junitxml``), to ease presenting "
 "results. This is what we use on `OpenQA <https://open.qa/>`__."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:152
-#: 9cf74eee9ddf423dabbf9a3d56d43960
+#: ../../../developer/debugging/automated-tests.rst:183
+#: 85a303491538458081fd1eb1dfc7da52
 msgid ""
 "If you cancel the test, normally by ``Ctrl-C | SIGINT`` repeatedly, you "
 "might not be able to start the next test, it will hang. To solve that, "
@@ -185,29 +260,29 @@ msgid ""
 "again."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:155
-#: c36c6cec6a324d97b3243533ab20232d
+#: ../../../developer/debugging/automated-tests.rst:186
+#: e5bace6bb54348f2af837abd750fef51
 msgid "Unit testing inside a VM"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:158
-#: 5230df4e7aa74b1c992f84c1c8fba337
+#: ../../../developer/debugging/automated-tests.rst:189
+#: 3c99ce8012e4426888112f11e05f7da3
 msgid ""
 "Many unit tests will also work inside a VM. However all of the tests "
 "requiring a dedicated VM to be run (mostly the integration tests) will be "
 "skipped."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:160
-#: 8ba0584aa53142b291fafc299445654c
+#: ../../../developer/debugging/automated-tests.rst:191
+#: 5687f582228440c1bc6a10066602ad75
 msgid ""
 "Whereas integration tests are mostly stored in the `qubes-core-admin "
 "<https://github.com/QubesOS/qubes-core-admin>`__ repository, unit tests can "
 "be found in each of the Qubes OS repositories."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:162
-#: 43452df798074dee89a494db9ec13670
+#: ../../../developer/debugging/automated-tests.rst:193
+#: 8482f5e5c4dc4b0980e2e4c2cd0f0403
 msgid ""
 "To for example run the ``qubes-core-admin`` unit tests, you currently have "
 "to clone at least `qubes-core-admin <https://github.com/QubesOS/qubes-core-"
@@ -215,40 +290,52 @@ msgid ""
 "qubes-core-qrexec>`__ repository in the branches that you want to test."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:164
-#: 232dc289fae94b64a46453e8ede1c337
+#: ../../../developer/debugging/automated-tests.rst:195
+#: e79882ecf9444a42bfe2c6f0a43cef18
 msgid ""
 "The below example however will assume that you set up a build environment as "
 "described in the :doc:`Qubes Builder documentation </developer/building/"
 "qubes-builder-v2>`."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:166
-#: 85e39f81814f4bd4b8543417151d264b
+#: ../../../developer/debugging/automated-tests.rst:197
+#: b987a87d9bbd45389e3a4d7be415495d
 msgid ""
 "Assuming you cloned the ``qubes-builder`` repository to your home directory "
 "inside a fedora VM, you can use the following commands to run the unit tests:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:181
-#: 22b20abd61fd42128efe58ab0924c7cd
-msgid "To run only the tests related to e.g. ``lvm``, you may use:"
+#: ../../../developer/debugging/automated-tests.rst:212
+#: 32a2e2f8f6414bd59d4b008d37b29aea
+msgid ""
+"``./run-tests`` passes its arguments to pytest. To run only the tests "
+"related to e.g. ``lvm``, you may use:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:183
-#: 16fd9d86114d4a568c7276643726b648
+#: ../../../developer/debugging/automated-tests.rst:214
+#: 9b773e79faa94ad28bddd6df746e6d55
+msgid "``./run-tests -v -k lvm``"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:216
+#: 035336d06a5e40daa1f2f547d63d629d
+msgid "On R4.3 and earlier, ``./run-tests`` uses the unittest runner instead:"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:218
+#: b9c217d577d34d0d827dc5a992ebc53b
 msgid "``./run-tests -v $(python3 -m qubes.tests.run -l | grep lvm)``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:185
-#: cf15ccd37a994b6b8d15cd770f017184
+#: ../../../developer/debugging/automated-tests.rst:220
+#: 5d55e75b51e145ba8b7e2eea7be19b3d
 msgid ""
 "You can later re-use the created virtual environment including all of the "
 "via ``pip3`` installed packages with ``source ~/python35/bin/activate``."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:187
-#: d1ecc433defb4f818891866868695db6
+#: ../../../developer/debugging/automated-tests.rst:222
+#: 8b75a8361fac4050924d51392c31b63b
 msgid ""
 "We recommend to run the unit tests with the Python version that the code is "
 "meant to be run with in dom0 (3.5 was just an example above). For instance, "
@@ -258,80 +345,89 @@ msgid ""
 "for the Python version of the current stable branch."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:190
-#: 94563b11e6324357bd52ff09aeab96fe
+#: ../../../developer/debugging/automated-tests.rst:225
+#: 335a945fe98748fe9df42f3ea1a67670
 msgid "Tests configuration"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:193
-#: ec3a18f0e12d46039e5a3f5e97cb1a77
+#: ../../../developer/debugging/automated-tests.rst:228
+#: 9dc0cfcf551f42ccb2abef0a45e97ecb
 msgid "Test runs can be altered using environment variables:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:195
-#: a41b6af9cffa4ac7a86dc543a4b3b049
+#: ../../../developer/debugging/automated-tests.rst:230
+#: a609918d576b4524899af6334229c3fd
 msgid ""
 "``DEFAULT_LVM_POOL`` - LVM thin pool to use for tests, in ``VolumeGroup/"
 "ThinPool`` format"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:197
-#: c2371ec122174258a06014058f3237bc
+#: ../../../developer/debugging/automated-tests.rst:232
+#: d80dede459e54d00a3a063c8cc17ff85
 msgid ""
 "``QUBES_TEST_PCIDEV`` - PCI device to be used in PCI passthrough tests (for "
 "example sound card)"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:199
-#: fd504c7339b544ae8159bb6fe204c763
+#: ../../../developer/debugging/automated-tests.rst:234
+#: 77532f7fee314790b1b6d9b25d0ba8c5
 msgid ""
 "``QUBES_TEST_TEMPLATES`` - space separated list of templates to run tests "
 "on; if not set, all installed templates are tested"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:201
-#: b37af76f6e124ebbab79dc1028fb2bc7
+#: ../../../developer/debugging/automated-tests.rst:236
+#: 0765457576e8459688d1956d33f3590b
 msgid ""
 "``QUBES_TEST_LOAD_ALL`` - load all tests (including tests for all templates) "
 "when relevant test modules are imported; this needs to be set for test "
 "runners not supporting `load_tests protocol <https://docs.python.org/3/"
-"library/unittest.html#load-tests-protocol>`__"
+"library/unittest.html#load-tests-protocol>`__; pytest sets it itself in dom0"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:206
-#: 23156c99536d4595953523ae93562ba5
+#: ../../../developer/debugging/automated-tests.rst:238
+#: 3071353dbba94e3cafc6d88ef91cace1
+msgid ""
+"``QUBES_TEST_ALLOW_RUNNING_ALONG_QUBESD`` - with pytest, run the integration "
+"tests even while ``qubesd`` runs; this is dangerous and will result in an "
+"inconsistent system state"
+msgstr ""
+
+#: ../../../developer/debugging/automated-tests.rst:243
+#: 5e5c60e4604346d5bde883adc4ce20e3
 msgid "Adding a new test to core-admin"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:209
-#: 161f37fc89c5452d91160634943b5746
+#: ../../../developer/debugging/automated-tests.rst:246
+#: 9732e365127e4c7f989738535fb92894
 msgid ""
 "After adding a new unit test to `core-admin/qubes/tests <https://github.com/"
 "QubesOS/qubes-core-admin/tree/master/qubes/tests>`__ you’ll have to include "
 "it in `core-admin/qubes/tests/__init__.py <https://github.com/QubesOS/qubes-"
-"core-admin/tree/master/qubes/tests/__init__.py>`__"
+"core-admin/tree/master/qubes/tests/__init__.py>`__. pytest does not use this "
+"list, so this is only needed for the unittest runner (R4.3 and earlier)."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:212
-#: a3c5758dc3244d67bbf10615c0e9e32e
+#: ../../../developer/debugging/automated-tests.rst:249
+#: 908f2247ff364c12a005f6bc5c1a6f03
 msgid "Editing ``__init__.py``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:215
-#: c28d5f63f59447bebe0c481a65323001
+#: ../../../developer/debugging/automated-tests.rst:252
+#: 0a119e63ebf3419aa5b60fb419b49762
 msgid ""
 "You’ll also need to add your test at the bottom of the ``__init__.py`` file, "
 "in the method ``def load_tests``, in the for loop with ``modname``. Again, "
 "given the hypothetical ``example.py`` test:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:232
-#: 9a5c6545e6044fef810e73c504b87fc2
+#: ../../../developer/debugging/automated-tests.rst:269
+#: 44f383209bd14d549a6a67eb828508f7
 msgid "Testing PyQt applications"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:235
-#: 33f98787509b4ab3a9c106f62a098e4f
+#: ../../../developer/debugging/automated-tests.rst:272
+#: 9adce6ce93084df9a808f7af16dbb4b9
 msgid ""
 "When testing (Py)QT applications, it’s useful to create a separate "
 "QApplication object for each test. But QT framework does not allow multiple "
@@ -342,20 +438,20 @@ msgid ""
 "SEGV. Below you can find steps for the proper cleanup:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:283
-#: 1efba057f2874ebba6b3910ff830a8b6
+#: ../../../developer/debugging/automated-tests.rst:320
+#: 17de804e150f468e89a2f1e847b89ab6
 msgid "Automated tests with openQA"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:286
-#: 21a44ff7aeb94c44b08c3340e8ab90e0
+#: ../../../developer/debugging/automated-tests.rst:323
+#: 77710c1aa4074603b9d5d9f79fb7c1e5
 msgid ""
 "**URL:** https://openqa.qubes-os.org/ **Tests:** https://github.com/QubesOS/"
 "openqa-tests-qubesos"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:288
-#: fd544b9afc8c433f92d730cfb65d6d83
+#: ../../../developer/debugging/automated-tests.rst:325
+#: e81c323b36764c33b5c1ab341a3f470c
 msgid ""
 "Manually testing Qubes OS and its installation is a time-consuming process. "
 "We use `OpenQA <https://open.qa/>`__ to automate this process. It works by "
@@ -365,8 +461,8 @@ msgid ""
 "output to screenshots of a successful installation."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:290
-#: 38fa2f58258d419fb71dac6ba823602f
+#: ../../../developer/debugging/automated-tests.rst:327
+#: 49b87d6bda524dc3b6972344522a9bfa
 msgid ""
 "Using openQA to automatically test the Qubes installation process works "
 "since Qubes 4.0-rc4 on 2018-01-26, provided that the versions of KVM and "
@@ -376,20 +472,20 @@ msgid ""
 "works well, which is sufficient for automated installation testing."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:292
-#: bb0c4db4d6084c0e9143e569f2914fb4
+#: ../../../developer/debugging/automated-tests.rst:329
+#: fb9238a5c92d4765844bbcfe0b8d99d5
 msgid ""
 "Thanks to present and past donors who have provided the infrastructure for "
 "Qubes’ openQA system with hardware that meets these requirements."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:295
-#: 4e0adfaebba44137b12826fcf0cba0fb
+#: ../../../developer/debugging/automated-tests.rst:332
+#: b634897b58fa44a9a31c6849170f97b8
 msgid "How to add openQA test"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:297
-#: 51946a3cf10949e0a6e1e748472ae280
+#: ../../../developer/debugging/automated-tests.rst:334
+#: 4418873c47024db18fe1f635a3da03fe
 msgid ""
 "openQA tests integration of your PR will the rest of the system, therefore, "
 "for that, if your code is not tested yet buy unittests because of reasons, "
@@ -398,124 +494,124 @@ msgid ""
 "case for now."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:299
-#: f551f615e8ea4793bb1901c68c86c321
+#: ../../../developer/debugging/automated-tests.rst:336
+#: 531ef8d3095c44afba6b548062a362fe
 msgid ""
 "If your code may hang, use a timeout on a section of the code. This avoids "
 "holding openQA hostage for too long, which otherwise is capped to "
 "``MAX_JOB_TIME``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:301
-#: 114efc90b6ed47f1b183aa686d5e6c8a
+#: ../../../developer/debugging/automated-tests.rst:338
+#: 6e3cff673da94fd3af48993a86ebdece
 msgid ""
 "Performance tests runs on hardware ``@hw*``. Everything else, should run on "
 "Qubes in KVM on a best effort basis, exclusion depends on maintainers "
 "decision."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:303
-#: f1ba21148aad438d88f9ce9fede3f337
+#: ../../../developer/debugging/automated-tests.rst:340
+#: 141d3ff8a8ca4d5e8ba4b19449579d4a
 msgid "openQA, you might love or hate it, but you need it:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:305
-#: aee7282f9ea14a379b7836653deea2f7
+#: ../../../developer/debugging/automated-tests.rst:342
+#: 815110cb8774426cbcc48b0c413d045f
 msgid ""
 "Qubes in KVM is slow and memory restricted to 8GB of RAM, that is on purpose:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:306
-#: fdb7c00e935046d098b2ceed2b365a06
+#: ../../../developer/debugging/automated-tests.rst:343
+#: 88c04ad9cf2d41dcb9663dfb07bb37aa
 msgid ""
 "Helps catch leaky objects, might be code that runs after the test is "
 "finished, sometimes an ``asyncio.Future``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:307
-#: c3a372280961412bb569b5363ac3d6e4
+#: ../../../developer/debugging/automated-tests.rst:344
+#: 462d7d46aaf6438bb1da403d06ed5325
 msgid "Ensures changes are compliant with minimum system requirements"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:308
-#: 286c049f89c14731977f085b849dc580
+#: ../../../developer/debugging/automated-tests.rst:345
+#: 6cbea7f1a87e4bfd8e65f2ace58cd2a3
 msgid "Ability to run simultaneous tests on single worker without conflicts"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:309
-#: 05a7789819c24903a56d0dca528a1771
+#: ../../../developer/debugging/automated-tests.rst:346
+#: 5f2529d74f844f3083643413e6e12ed2
 msgid "Runs on a pool of certified systems to guarantee future compatibility"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:311
-#: 282b6b7201c5484d8b4f5d7b2a81d01b
+#: ../../../developer/debugging/automated-tests.rst:348
+#: 9e4b528cc75e4474a5f917edef919585
 msgid ""
 "You might want to \"simulate\" openQA slowness to reproduce errors that you "
 "might not see on a more powerful system. You can do so by configuring the "
 "following options in Xen command line: ``maxcpus=2``, ``availmem=8192M``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:314
-#: 32b0af5c35f64eb6985d949aebb92f5a
+#: ../../../developer/debugging/automated-tests.rst:351
+#: cb518aca3207474797ef4022924e2c2a
 msgid "How to schedule openQA"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:316
-#: 4958e475e8ff42df8f462257276b4e0d
+#: ../../../developer/debugging/automated-tests.rst:353
+#: dd8456e4ef9248d3a9bf65a0834336e8
 msgid "The process is the following:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:318
-#: 179d8437ee484646b4404e73513db4a7
+#: ../../../developer/debugging/automated-tests.rst:355
+#: d4f59acdde5c49e3a856f49ac9701f16
 msgid "Github comment on PR: developer interaction"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:319
-#: 3257dda5736c400a99e80dbc207b17a2
+#: ../../../developer/debugging/automated-tests.rst:356
+#: 384ea3c8e398445dae6ec8cda4107f9f
 msgid "Gitlab pipeline: fetch sources, builds and publishes to openQA"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:320
-#: 9f3b6eb231064c1b80d43de43ff4ecc7
+#: ../../../developer/debugging/automated-tests.rst:357
+#: dd41be5b0fdf410fb147812a19cd0226
 msgid "openQA pipeline: automated tests"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:321
-#: 651b9b4c60cb449e9f225041c333b96c
+#: ../../../developer/debugging/automated-tests.rst:358
+#: a23ed49dcf0e4f9c9189dd98b4f38043
 msgid "qubesos-bot comment: brings results to PR, editing comment if existent"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:323
-#: 59a8a499bd11491393303f2d1770124d
+#: ../../../developer/debugging/automated-tests.rst:360
+#: 739f977fab444dbc9869380f198f68b1
 msgid ""
 "Only the first step, scheduling via Github comment, requires developer "
 "intervention."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:327
-#: 02e66da38e3445a7a1b5b1e5e90aea50
+#: ../../../developer/debugging/automated-tests.rst:364
+#: a0ddfb34dd02429a8ea8efb16b84f7a1
 msgid "Add label to your PR on Github"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:329
-#: ee7385e5975f4955b8ffc2ae2c024221
+#: ../../../developer/debugging/automated-tests.rst:366
+#: 1635859613cf4118bb5b62bfc3d2bbc3
 msgid "Only necessary if testing more than one PR"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:330
-#: dd71273036f44019b409ac684b15e392
+#: ../../../developer/debugging/automated-tests.rst:367
+#: 58f1ca4c2d6140beb875361726481afb
 msgid "Ask the maintainer to allow your account to assign labels"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:331
-#: cf288e4a64e74bc4a998f224c9dd9efa
+#: ../../../developer/debugging/automated-tests.rst:368
+#: 3db7706ca72543fea504b6d454fc2d4a
 msgid ""
 "Only the maintainer can create labels, unless given individually on a per "
 "repository basis"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:333
-#: 9baa5fb34ed548b599cfac0f7721a69f
+#: ../../../developer/debugging/automated-tests.rst:370
+#: a5aaaf8f2223404c85a5147682b497cb
 msgid ""
 "Click the top most search box on `Github <https://github.com>`__ and use the "
 "following query with the label you want to add to your PR: ``org:QubesOS "
@@ -524,145 +620,145 @@ msgid ""
 "maintainer to add more labels to each desired repository."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:337
-#: e30455e6afa249d7b698a31f4026cc7d
+#: ../../../developer/debugging/automated-tests.rst:374
+#: 945440f380cf42a3b44b78e6fe21f1bd
 msgid "Comment on Github"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:339
-#: 72032dac274345a485da316d4bce4820
+#: ../../../developer/debugging/automated-tests.rst:376
+#: 07519ad6ba424364b6477334d9b7af01
 msgid ""
 "To schedule, comment on a PR ``openQArun`` to test that PR, optionally, add "
 "filters:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:341
-#: d5a1fae9f1ce404aa7c91af75383cef0
+#: ../../../developer/debugging/automated-tests.rst:378
+#: 09012ead5d014ebb917dbea3217c7377
 msgid "``PR_LABEL``: All PRs with such label"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:342
-#: c9b2109d14d049d9930694f25bf8917c
+#: ../../../developer/debugging/automated-tests.rst:379
+#: 3afa8e8743e647a5960cc2008a510319
 msgid "``TEST``: Only selected tests, CSV"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:343
-#: b001626ee6e44a069e9ee85826281530
+#: ../../../developer/debugging/automated-tests.rst:380
+#: b04fad4c6a00455aac23ba324e58799f
 msgid "``SELINUX_TEMPLATES``: Installs selinux on specified templates, CSV"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:344
-#: 52529fd4bba0463baca6dc6a74e8aaca
+#: ../../../developer/debugging/automated-tests.rst:381
+#: 0d10eccd7e6f47128511df10f71fa924
 msgid "``TEST_TEMPLATES``: Test only selected templates, CSV"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:345
-#: 3570c75e5c7f43ff987acb0c49b10183
+#: ../../../developer/debugging/automated-tests.rst:382
+#: 3f72c916b56242ec8db5afc88de6e9a7
 msgid "``UPDATE_TEMPLATES``: Update only selected templates, CSV"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:346
-#: c08360038ee746bbaa2baed52a5e93cd
+#: ../../../developer/debugging/automated-tests.rst:383
+#: aed07b94c4834c6fac05f96108a2d8ab
 msgid "``DEFAULT_TEMPLATE``: Specify default template"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:347
-#: 16fa8bf6229c4213bc1951d0ea16497a
+#: ../../../developer/debugging/automated-tests.rst:384
+#: c80b2474cd914c9d8f46dac6256754a2
 msgid "``FLAVOR``: ``pull-requests``, ``kernel``, ``whonix``, ``templates``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:348
-#: 47eb76b058fb4dd3ae6e3d2b46331829
+#: ../../../developer/debugging/automated-tests.rst:385
+#: 19c1c1b2bd9f4a3cb5d5649aa0fafa63
 msgid "``KERNEL_VERSION``: ``stable``, ``latest``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:349
-#: 12f1de1fc55f40448699a6f1da82b039
+#: ../../../developer/debugging/automated-tests.rst:386
+#: 4c3ec881930340e4aa24467af314711b
 msgid "``QUBES_TEST_MGMT_TPL``: Select ``management_dispvm`` template"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:350
-#: 8d08461aae154e85b8c7be55fa6b2761
+#: ../../../developer/debugging/automated-tests.rst:387
+#: 638fc12b3c8745179aa8d7686f04097b
 msgid "``DISTUPGRADE_TEMPLATES``: Dist upgrade only selected templates"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:351
-#: 9a345a91c25c4db5b98fe362d11cdee9
+#: ../../../developer/debugging/automated-tests.rst:388
+#: 013d50c8641e4321a0ef62f9d5c161e9
 msgid "``MACHINE``: Runs on specified ``hw*``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:353
-#: 587778dc404b45c19b473b277fa2c3de
+#: ../../../developer/debugging/automated-tests.rst:390
+#: b5fcc8bf95c64b9a9c10dff01cac9a72
 msgid "Notes:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:355
-#: afa9a1bbc23a46139e13fafdd594f3e4
+#: ../../../developer/debugging/automated-tests.rst:392
+#: f8920c8685ff47faadf805dd8ca21c61
 msgid "These are ``and`` filters, when combined, all must match"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:356
-#: 4e01c2c6cb854b2fb35371c4da690d20
+#: ../../../developer/debugging/automated-tests.rst:393
+#: e1722dce42b44d4fb28416966d68ee27
 msgid "If a test is already assigned to a ``hw``, don't specify ``MACHINE``"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:358
-#: bdcdd308ae344d3e92508ab1e04c1fd1
+#: ../../../developer/debugging/automated-tests.rst:395
+#: 403e8f323b3940f6adee865519e9c4e2
 msgid "Examples:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:379
-#: 6dd5cfa0722d45a2b80e068092d38682
+#: ../../../developer/debugging/automated-tests.rst:416
+#: dd484eff8954455795640e4860758a29
 msgid "Gitlab pipeline"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:381
-#: 3cf452898c5b4ea59e9c77e407c1b005
+#: ../../../developer/debugging/automated-tests.rst:418
+#: ec945020d20a42acafb6ca5ee754a33f
 msgid ""
 "Find your `Gitlab pipeline <https://gitlab.com/QubesOS/qubes-continuous-"
 "integration/-/pipelines>`__ and wait till completion."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:383
-#: 4d82e39b459f4a6da919b53ec8d602db
+#: ../../../developer/debugging/automated-tests.rst:420
+#: 77fdb3d6d6fc49d1aea22075b3808e0a
 msgid ""
 "In less than 20 seconds after the Github comment, the pipeline will have the "
 "``Running`` status"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:384
-#: ee8cb62721f54da8832679976264145f
+#: ../../../developer/debugging/automated-tests.rst:421
+#: 74d70730db6c439798f2405ad73bed82
 msgid ""
 "Takes at minimum 10 minutes to complete, if covering more components, it can "
 "take more than 1 hour"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:385
-#: fbd7b5e0e8684eaf816d5d828bee282f
+#: ../../../developer/debugging/automated-tests.rst:422
+#: b191cac8475f494fbea5b998e7e256f6
 msgid ""
 "Only the maintainer can cancel pipelines at this stage because of Gitlab's "
 "lax permission system"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:389
-#: c1957be12831449f91dbfcb66c46f1da
+#: ../../../developer/debugging/automated-tests.rst:426
+#: 778513f9b5814de98e2ed253c00fe325
 msgid "openQA pipeline"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:391
-#: 1b688f926a4946f1b2cf879180ca1ec2
+#: ../../../developer/debugging/automated-tests.rst:428
+#: af8528b775004b51a80552b2b3416e80
 msgid ""
 "Find your test in `openQA pull requests group <https://openqa.qubes-os.org/"
 "group_overview/11>`__."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:394
-#: e8de42cff265460083b607036e69ff5b
+#: ../../../developer/debugging/automated-tests.rst:431
+#: 321f8e7a999f4a25bd200fb4d230d608
 msgid "**Cancellation**:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:396
-#: 0ebbadf651664b158269b3d751d2f32b
+#: ../../../developer/debugging/automated-tests.rst:433
+#: c21d44f7360b44c3958cba4540c1c01b
 msgid ""
 "Sometimes, you might want to cancel a test because it is using outdated "
 "code. For that, `login to openQA <https://openqa-qubes-os.org/login>`__ and "
@@ -671,67 +767,67 @@ msgid ""
 "status of the job"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:397
-#: 3cbe0d197fc44477a8c3916b15a2fdd2
+#: ../../../developer/debugging/automated-tests.rst:434
+#: 3f18420a5a444577b69069378d803dbb
 msgid ""
 "Don't cancel ``install_default_upload@hw*``, it can leave system boot order "
 "in weird state, breaks further tests, requiring manual intervention to fix"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:401
-#: 16c3553138be4918be7a9904c49a615c
+#: ../../../developer/debugging/automated-tests.rst:438
+#: 33f49ca6479042579ee127419412dbcf
 msgid "Check out results"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:403
-#: 23693def9d0740e59a46f65fca5dba38
+#: ../../../developer/debugging/automated-tests.rst:440
+#: 1c9b18ce2ca74319b86a067bd1acdc02
 msgid ""
 "qubesos-bot does comment on Github a summary of the results, providing links "
 "to jobs that failed. Click on such link and you will be redirected "
 "especifically to the test that failed, at the **Details tab**."
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:405
-#: 9f1ae570268540689a67eb84e48d59cb
+#: ../../../developer/debugging/automated-tests.rst:442
+#: be3f20626e2f4978b33f096120f2c458
 msgid "**Settings tab**:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:407
-#: 9d3172be47c2445397e0314ee4189f13
+#: ../../../developer/debugging/automated-tests.rst:444
+#: 556661a7a82c493aa80c6ad5a6ebf8f9
 msgid "``PULL_REQUESTS``: Included PRs and commit used"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:408
-#: 632ecf1f80e94f8aa9bfd2430c1c3d8b
+#: ../../../developer/debugging/automated-tests.rst:445
+#: b0163d1e2793495a929aef57c502619d
 msgid "``QEMURAM``: Memory available to the guest, normally 8192 MiB"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:409
-#: ec3a794c072c416fbeba0a2391fc6938
+#: ../../../developer/debugging/automated-tests.rst:446
+#: 5a2d416c7aff4306a5d6d57cb787c533
 msgid ""
 "``MAX_JOB_TIME``: How much time, in seconds, a job can take, until timeout "
 "is reached"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:411
-#: 58ea433e191f46f3844290e83cd831c3
+#: ../../../developer/debugging/automated-tests.rst:448
+#: 12d8257836654702b3ef587389804cef
 msgid "**Details tab**:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:413
-#: 2c6bdbf73e2c4841b0497d10793a2e0d
+#: ../../../developer/debugging/automated-tests.rst:450
+#: f639fa2979cd4fbebd740170898b2b38
 msgid "Find red signs, failure is near"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:414
-#: 6fb706fb2fa74097a9c884449ffab02d
+#: ../../../developer/debugging/automated-tests.rst:451
+#: a4ac9af556504027a49c26990e7dde8d
 msgid ""
 "When clicking an image, there is a video icon on the top right to jump to "
 "video right when that image was made"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:415
-#: fbc5683ca3944efc9bc65bdac14c7073
+#: ../../../developer/debugging/automated-tests.rst:452
+#: 39df6662f6704a40915b3cd503aac3cf
 msgid ""
 "Test classes ``TC_*``, are links, when clicking, you will be able to see "
 "beautiful perl code used during the test. Relevant to see why something "
@@ -739,90 +835,90 @@ msgid ""
 "uploads"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:417
-#: dfa3c906e6b14df69737aa6be6cbcaa5
+#: ../../../developer/debugging/automated-tests.rst:454
+#: e2358a2e8495470f93e2a9b748824b83
 msgid "**Logs & Assets**:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:419
-#: 6f1f16d8bb924fb3bf489918cdcd4ff1
+#: ../../../developer/debugging/automated-tests.rst:456
+#: a7e138da14904f71be146c90b8d46161
 msgid ""
 "``Video``: Screencast, you will most likely need to right click and set "
 "slower speed. To disable time stamp, click on CC then Off"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:420
-#: 9a1107e48fd5448892a0514cc1fa21f4
+#: ../../../developer/debugging/automated-tests.rst:457
+#: b80b048af8f3453ab320ee56544a4ae5
 msgid ""
 "``sut_packages.txt``: List of packages available on each qube at the "
 "beginning of the test"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:421
-#: 2acad43febf5404d99729517f1e01882
+#: ../../../developer/debugging/automated-tests.rst:458
+#: 2aa161a64c604452b67356748c087ab7
 msgid "``vars.json``: JSON variant of **Settings tab**"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:422
-#: de1ba3c4e89b4d59b732be6d5dbc81e7
+#: ../../../developer/debugging/automated-tests.rst:459
+#: dfeeef3f4a154cb888207354b566c0b7
 msgid "``serial0.txt``: Dom0 serial output"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:423
-#: a19a64e7211944eda59c662edb97ee4a
+#: ../../../developer/debugging/automated-tests.rst:460
+#: 54a003385b354b15b2178dd4ab9a3e70
 msgid "``serial_terminal.txt``: Dom0 serial console"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:424
-#: 66174ce2ecb04ebab415d90d82da808b
+#: ../../../developer/debugging/automated-tests.rst:461
+#: 4d49d9af0fe0461faf6d617a3107cd3a
 msgid "``system_tests-var_log.tar.gz``: Dom0 directory :file:`/var/log/`"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:425
-#: ead44e8e3dc449f391a8edbac5c35ac3
+#: ../../../developer/debugging/automated-tests.rst:462
+#: 51fe1911d41643dc9156a3008bf41863
 msgid "``system_tests-tests-TEST.log``: Test results"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:426
-#: 7a2e75843c0f4b52aea571b137d77861
+#: ../../../developer/debugging/automated-tests.rst:463
+#: d5fb376a287d4bcda887a38449ccabcc
 msgid ""
 "``system_tests-*(hypervisor|guest*).log``: Dom0 directory :file:`/var/log/"
 "xen/console` with all qubes involved in a test that failed"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:427
-#: cf1ec5c898b941da807a99b6b9c23c11
+#: ../../../developer/debugging/automated-tests.rst:464
+#: 23cc9cad49a84b539073949d2f64175b
 msgid ""
 "``system_tests-qvm-prefs-QUBE.log``: ``qvm-prefs`` of qubes running before "
 "test"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:428
-#: 7269fddb4967490080e42a2231ff120f
+#: ../../../developer/debugging/automated-tests.rst:465
+#: 3fa461ff615b45e49f5a06315255485b
 msgid ""
 "``system_tests-((user-journalctl|journalctl|libxl-driver|xen-"
 "hotplug).log|.xsession-errors)``: Dom0 logs added since the test started"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:429
-#: 8334c570ecbd4c04ba389d63265732e7
+#: ../../../developer/debugging/automated-tests.rst:466
+#: 137cf3fa65bc4b0db758caad94f3f170
 msgid ""
 "``system_tests-objgraph*``: Memory leak graphs generated by graphviz "
 "displayed as image. Image might be huge, farewell"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:431
-#: 9cb241bca805447692a62fe2379e964e
+#: ../../../developer/debugging/automated-tests.rst:468
+#: b85405472b6b46ebacf1003b863b5be6
 msgid "``*.qcow2``: Disk image / snapshot"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:434
-#: 8bea28eeceea410f9ce1081dc81fe8bb
+#: ../../../developer/debugging/automated-tests.rst:471
+#: b48525ed3b88473c8a84c3f0f72bd319
 msgid "Looking for patterns in tests"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:437
-#: c8192f473ae24b8bbef3db8d414bf46a
+#: ../../../developer/debugging/automated-tests.rst:474
+#: 98a329238adc48f3ab7c118e1cf29089
 msgid ""
 "In order to better visualize patterns in tests the `openqa_investigator "
 "<https://github.com/QubesOS/openqa-tests-qubesos/blob/master/utils/"
@@ -830,48 +926,48 @@ msgid ""
 "test data to make graph plots. Here is an example:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:439
-#: 3f9d4f2f9c804f3bb2a7c3d90b3f166e
+#: ../../../developer/debugging/automated-tests.rst:476
+#: d41edab221bc430d9e82899e8bc225e3
 msgid "openqa-investigator-splitgpg-example.png"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:444
-#: 6233e0e8cc7b45a690e4434dabc2339d
+#: ../../../developer/debugging/automated-tests.rst:481
+#: 0d4b4d7185144749affd02f9a71285fb
 msgid "Some outputs:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:446
-#: 1e5bfba226f04650bc354355e35b1acb
+#: ../../../developer/debugging/automated-tests.rst:483
+#: 4366cf23345a47f88c652c55bfa4eaf7
 msgid "plot by tests"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:448
-#: 688ea28849ed45dfa519f77161760362
+#: ../../../developer/debugging/automated-tests.rst:485
+#: 60306e6e2e974600bb75b542f7fc80fb
 msgid "plot by errors"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:450
-#: 824630051d7345aba85c6fc9c046f2e3
+#: ../../../developer/debugging/automated-tests.rst:487
+#: 6d7417c73b884fe4a1ec0c191e435792
 msgid "markdown"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:454
-#: 808f5fe679fa4a77800af936c5655cbe
+#: ../../../developer/debugging/automated-tests.rst:491
+#: cd052ec135064242a9a9e7f84dec563e
 msgid "Some filters:"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:456
-#: 44ef5dfc991747d2bf56d6d7bcd51d3c
+#: ../../../developer/debugging/automated-tests.rst:493
+#: 0d284ab322f345c3af93586a515809f2
 msgid "filter by error"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:458
-#: 29a0f3944f1248eab405a35053b3ae24
+#: ../../../developer/debugging/automated-tests.rst:495
+#: 03a4bdd413c64d889fcc8fb56e12e612
 msgid "filter by test name"
 msgstr ""
 
-#: ../../../developer/debugging/automated-tests.rst:462
-#: c86b6fd3b63e4874ae3a5ca33a8c2f9e
+#: ../../../developer/debugging/automated-tests.rst:499
+#: ce0e0f8601a94c9f9011f4ca62a4452d
 msgid ""
 "Check out the script’s help with ``python3 openqa_investigator.py --help`` "
 "to see all available options."
