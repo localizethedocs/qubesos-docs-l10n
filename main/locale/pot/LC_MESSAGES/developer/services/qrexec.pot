@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-21 18:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,17 +17,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../developer/services/qrexec.rst:3 849fb16fb0994357948f827abca18661
+#: ../../../developer/services/qrexec.rst:3 203623a3f7744168b4ef6dbe382bcc6d
 msgid "Qrexec: secure communication across domains"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:6 53d8706ec25c45978774cf107efe00df
+#: ../../../developer/services/qrexec.rst:6 e12f45a7884e4f2b9360119454aa8f57
 msgid ""
 "(*This page is about qrexec v3. For qrexec v2, see* :doc:`here </developer/"
 "services/qrexec2>` *.*)"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:8 e0e5cba523fd4fbca1134faf2441a278
+#: ../../../developer/services/qrexec.rst:8 4e85607401d24141a0bbec558f574e0d
 msgid ""
 "The **qrexec framework** is used by core Qubes components to implement "
 "communication between domains. Qubes domains are strictly isolated by "
@@ -43,11 +43,11 @@ msgid ""
 "allows users and developers to use and design secure inter-VM tools."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:11 3323f7bdfbba4882a031c7d28dea2419
+#: ../../../developer/services/qrexec.rst:11 89d8b36dee48480984450985e7571033
 msgid "Qrexec basics: architecture and examples"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:14 f85a357361694d238f008e41e8a0de1e
+#: ../../../developer/services/qrexec.rst:14 c89e5bbac86442b8a2cda7a488d82349
 msgid ""
 "Qrexec is built on top of *vchan*, a Xen library providing data links "
 "between VMs. During domain startup, a process named ``qrexec-daemon`` is "
@@ -65,18 +65,18 @@ msgid ""
 "``qrexec-client`` process."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:16 44aafed6e78546e3bbbfbf75328789bb
+#: ../../../developer/services/qrexec.rst:16 1440dc5b3b674412b59eac0dc2dc2bf0
 msgid "qrexec basics diagram"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:19 6249001b6f4d46af904d461e4ca41369
+#: ../../../developer/services/qrexec.rst:19 7fb998bd383745eb94f085d914ac6af2
 msgid ""
 "The ``qrexec-client`` command is used to make connections to VMs from dom0. "
 "For example, the following command creates an empty file called ``hello-"
 "world.txt`` in the home folder of ``someVM``:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:27 7c344eb02456486f8bed7e773d369a59
+#: ../../../developer/services/qrexec.rst:27 531dd582bfe847cb9f69da89ae38d6ab
 msgid ""
 "The string before the colon specifies which user will run the command. The "
 "``-e`` flag tells ``qrexec-client`` to exit immediately after sending the "
@@ -86,7 +86,7 @@ msgid ""
 "between dom0 and someVM (in this case, a remote shell):"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:35 4d8b9a2791e34278b23ede1a793059af
+#: ../../../developer/services/qrexec.rst:35 132be35d9a05405d9e40c65e3ea6851c
 msgid ""
 "The ``qvm-run`` command is heavily based on ``qrexec-client``. It also "
 "handles additional activities, e.g. starting the domain if the domain is not "
@@ -94,24 +94,24 @@ msgid ""
 "``qvm-run``."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:37 3b1e5fcb465347c5bf0d54529ab9f064
+#: ../../../developer/services/qrexec.rst:37 981300cc6461481d861781b5459d2438
 msgid ""
 "There can be an almost arbitrary number of ``qrexec-client`` processes for a "
 "given domain. The limiting factor is the number of available vchan channels, "
 "which depends on the underlying hypervisor, as well the domain’s OS."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:39 f117f309ebd8499eb0dd7ab671968910
+#: ../../../developer/services/qrexec.rst:39 d8c5ef1eae8c4f56a6af500bdaa43be9
 msgid ""
 "For more details on the qrexec framework and protocol, see “:doc:`Qubes RPC "
 "internals </developer/services/qrexec-internals>`.”"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:42 935afe57ffe747498bf8470b386efba3
+#: ../../../developer/services/qrexec.rst:42 699bd1860f39454e83e4bd58145e0431
 msgid "Qubes RPC services"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:45 4df1cb160d2840dd9871ba4393cef7b3
+#: ../../../developer/services/qrexec.rst:45 ec046b03b83b4677a6c225622b54efe0
 msgid ""
 "Some common tasks (like copying files between VMs) have an RPC-like "
 "structure: a process in one VM (say, the file sender) needs to invoke and "
@@ -120,7 +120,7 @@ msgid ""
 "actions."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:47 d7f190ac4edb4e279904b6e38a823752
+#: ../../../developer/services/qrexec.rst:47 fa8d1390212e4bbc930484ebc08170ce
 msgid ""
 "Inter-VM communication must be tightly controlled to prevent one VM from "
 "taking control of another, possibly more privileged, VM. The design decision "
@@ -129,7 +129,7 @@ msgid ""
 "framework."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:49 c7db657636324e9b8b19a50a59dc63f0
+#: ../../../developer/services/qrexec.rst:49 648bca5fce4e48caa3ee33e8904e9396
 msgid ""
 "Note that bare qrexec provides ``VM <-> dom0`` connectivity, but the command "
 "execution is always initiated by dom0. There are cases when a VM needs to "
@@ -138,7 +138,7 @@ msgid ""
 "target as well."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:51 e80085fae6fc401ab9fc2fa6aba15852
+#: ../../../developer/services/qrexec.rst:51 8ff3f8778274459a816a224b3f2eefb5
 msgid ""
 "Thanks to the framework, RPC programs are very simple – both RPC client and "
 "server just use their stdin/stdout to pass data. The framework does all the "
@@ -148,15 +148,15 @@ msgid ""
 "is to pass ``@dispvm`` as the remote domain name."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:54 ca935c6e2b1c49ecabc4b678fd54f660
+#: ../../../developer/services/qrexec.rst:54 126b09b3168c4e7190bf433a1186e206
 msgid "Qubes RPC administration"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:58 d64c7e5e3ea1437589a1722ca78f45a6
+#: ../../../developer/services/qrexec.rst:58 611c2d8c98304cad8abfd2924d9b1c8a
 msgid "Policy files"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:60 27173371f3664ee3843338028a6f7014
+#: ../../../developer/services/qrexec.rst:60 8271af84b2e94c8b96322e44761e5edf
 msgid ""
 "The dom0 directories ``/etc/qubes/policy.d/`` and ``/run/qubes/policy.d/`` "
 "contain files that set policy for each available RPC action that a VM might "
@@ -164,21 +164,21 @@ msgid ""
 "default policy settings."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:61 1bdad28d26e84fed81b753a47fbf8795
+#: ../../../developer/services/qrexec.rst:61 b8bffd4d9d794b47947e3d006141c69e
 msgid ""
 "When making changes to existing policies it is recommended that you create a "
 "*new* policy file starting with a lower number, like ``/etc/qubes/policy.d/"
 "30-user.policy``."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:62 14b0b8925c564db79285554b60f87581
+#: ../../../developer/services/qrexec.rst:62 e80e5bc547c7412391daed79a2c54ff1
 msgid ""
 "You may keep your custom policies in one file like ``/etc/qubes/policy.d/30-"
 "user.policy``, or you may choose to have multiple files, like ``/etc/qubes/"
 "policy.d/10-copy.policy``, ``/etc/qubes/policy.d/10-open.policy``."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:63 0f744ed5d3ea4e8d8cf6cefa36214eb0
+#: ../../../developer/services/qrexec.rst:63 bdedebaa77ee43a0833c80a0dbf9f943
 msgid ""
 "Together the contents of these files make up the RPC access policy database: "
 "the files are merged, with policies in lower number files overriding "
@@ -187,11 +187,11 @@ msgid ""
 "specified which takes precedence, so you should avoid this situation."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:66 36acacb371534a0d809de7987957b045
+#: ../../../developer/services/qrexec.rst:66 96ee6e3f41664690866644b9fa7964d1
 msgid "Policies are defined in lines with the following format:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:74 c18f6bcfff064d068df57ce0e0b27a18
+#: ../../../developer/services/qrexec.rst:74 1a10b07810304a4ba2b9d173e9847517
 msgid ""
 "You can specify the source and destination by name or by one of the reserved "
 "keywords such as ``*``, ``@dispvm``, or ``dom0``. (Of these three, only "
@@ -201,7 +201,7 @@ msgid ""
 "using *tags* and *types* are also available (and discussed below)."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:76 80ff7f14475a40518471ec14cb9c119f
+#: ../../../developer/services/qrexec.rst:76 5e173304d0264243bb1343a4878f197e
 msgid ""
 "Whenever a RPC request for an action is received, the domain checks the "
 "first matching line of the files in ``/etc/qubes/policy.d/`` and ``/run/"
@@ -213,7 +213,7 @@ msgid ""
 "denied."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:78 37a8168d7c5740648283679cbfeb6be4
+#: ../../../developer/services/qrexec.rst:78 ef83ad81efcb4a39867b554a9311f247
 msgid ""
 "Files in ``/run/qubes/policy.d/`` are deleted when the system is rebooted. "
 "This is useful for temporary policy that contains the name or UUID of a "
@@ -222,19 +222,19 @@ msgid ""
 "automatically by a qrexec call to dom0."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:81 fbee121978e040e6b7fbadf0ff69c5cd
+#: ../../../developer/services/qrexec.rst:81 06bc982786db46a6b322c9aa5bfd50ef
 msgid "Making an RPC call"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:84 a38c6a544cb44d07818b914ba91c12ba
+#: ../../../developer/services/qrexec.rst:84 7d20103e1c124131858ee6efa2cc8553
 msgid "From outside of dom0, RPC calls take the following form:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:92 3111c1f2f6e140a492243b6aaacc308e
+#: ../../../developer/services/qrexec.rst:92 1810a7fa25f44b59afa0827fe2558183
 msgid "For example:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:100 72d9e6c9e2634e7ea39d1c2abad002b5
+#: ../../../developer/services/qrexec.rst:100 a72213111aa340849833fd4a22d3ac61
 msgid ""
 "Note that only stdin/stdout is passed between RPC server and client – "
 "notably, no command line arguments are passed. By default, stderr of client "
@@ -242,17 +242,17 @@ msgid ""
 "running."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:102 196791e597004d8b8c4f641398fc7d88
+#: ../../../developer/services/qrexec.rst:102 5ccb0522c335421d9187ec8b8feaaf70
 msgid ""
 "It is also possible to call service without specific client program – in "
 "which case server stdin/out will be connected with the terminal:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:111 ea64121ab2b849c986b9fb4930841f75
+#: ../../../developer/services/qrexec.rst:111 4277f304455248ea984babad7cc6d2b3
 msgid "Answering an RPC call"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:114 1077c274d49546ef9463919a72e4dd87
+#: ../../../developer/services/qrexec.rst:114 5c56ed0e26f044d39ef32778f31d562e
 msgid ""
 "In order for a RPC call to be answered in the target VM, a file in either of "
 "the following locations must exist, containing the file name of the program "
@@ -260,18 +260,18 @@ msgid ""
 "have executable permission set (``chmod +x``):"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:116 a0e6a766ade74eb595959b670d18f0ef
+#: ../../../developer/services/qrexec.rst:116 ac8df45e234a4682b39dd3341aef80ff
 msgid ""
 "``/etc/qubes-rpc/RPC_ACTION_NAME`` when you make it in the template qube;"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:117 f9a431975cb24cc7a08cdb97ce883962
+#: ../../../developer/services/qrexec.rst:117 8278e8599fb1441581f99250ef696d18
 msgid ""
 "``/usr/local/etc/qubes-rpc/RPC_ACTION_NAME`` for making it only in an app "
 "qube."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:119 d03d9b1683454501bcecb0c375614c70
+#: ../../../developer/services/qrexec.rst:119 d85ef9a840834915a124ed5e822bac39
 msgid ""
 "The source VM name can then be accessed in the server process via "
 "``QREXEC_REMOTE_DOMAIN`` environment variable. (Note the source VM has *no* "
@@ -279,26 +279,26 @@ msgid ""
 "provided by dom0, and so is trusted.)"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:122 8994ae24982c4adda236bee18b8e0c12
+#: ../../../developer/services/qrexec.rst:122 85dbeba150114ae59a3e30ff3ecbbaee
 msgid "Specifying VMs: tags, types, targets, etc."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:125 96b13a484ff1401698e6d441fd855751
+#: ../../../developer/services/qrexec.rst:125 7e86cd00b8624cd0898359f4d00b3cb8
 msgid ""
 "There are severals methods for specifying source/target VMs in RPC policies."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:127 236a5217bf534fc6a4156efbb480612e
+#: ../../../developer/services/qrexec.rst:127 17d63c53e08f4a168a758faaf4d83e7f
 msgid "``@tag:some-tag`` - meaning a VM with tag ``some-tag``"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:129 dd47b7884aae4d18a4a4517474c8f787
+#: ../../../developer/services/qrexec.rst:129 e35a6dca29454ead91c7d2def428bb9a
 msgid ""
 "``@type:type`` - meaning a VM of ``type`` (like ``AppVM``, ``TemplateVM`` "
 "etc)"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:133 3063976e81ba4de7bc48a0bafa4f0bcb
+#: ../../../developer/services/qrexec.rst:133 ef0338b603f94453a6b2cb0203c2bd0f
 msgid ""
 "Target VM can be also specified as ``@default``, which matches the case when "
 "calling VM didn’t specified any particular target (either by using "
@@ -308,7 +308,7 @@ msgid ""
 "example:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:141 941a4e4d084347b2b6ce1be31dc8b311
+#: ../../../developer/services/qrexec.rst:141 1ae9e7b52eed40888edcd6c289fe5bbc
 msgid ""
 "Adding such policy itself will not force usage of this particular "
 "``DISP_VM`` - it will only allow it when specified by the caller. But "
@@ -317,7 +317,7 @@ msgid ""
 "specify it:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:149 98dad4556f0d475fb063d50edb2792a4
+#: ../../../developer/services/qrexec.rst:149 5af782b057d94aec9f2b3af8cfc1e241
 msgid ""
 "Note that without redirection, this rule would allow using default "
 "Disposable VM (``default_dispvm`` VM property, which itself defaults to "
@@ -327,7 +327,7 @@ msgid ""
 "it. This is because the redirection happens *after* considering the action."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:151 00095ceded174be290d7e0a8537012d4
+#: ../../../developer/services/qrexec.rst:151 1fd2d88d283d4b8eb9f6b919ae9580a9
 msgid ""
 "The policy confirmation dialog (``ask`` action) allows the user to specify "
 "target VM. User can choose from VMs that, according to policy, would lead to "
@@ -337,7 +337,7 @@ msgid ""
 "For example:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:161 ccae7e9e0e2c4e3da3539e823362038d
+#: ../../../developer/services/qrexec.rst:161 7493e0c5305647ebb9a706eda0300dce
 msgid ""
 "The first rule allows calls from ``work-mail`` to ``work-archive``, without "
 "any confirmation. The second rule will ask the user about calls from ``work-"
@@ -349,11 +349,11 @@ msgid ""
 "default."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:164 dfe7eacc71f943298717a9bd96cb2662
+#: ../../../developer/services/qrexec.rst:164 808e62af09e44d0587d5e516baafc0eb
 msgid "RPC services and security"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:167 7a54114ee3dd467d826a645660d1c86b
+#: ../../../developer/services/qrexec.rst:167 224752c41ae94b589e653f5812e0e629
 msgid ""
 "Be very careful when coding and adding a new RPC service. Unless the offered "
 "functionality equals full control over the target (it is the case with "
@@ -363,17 +363,17 @@ msgid ""
 "AppVMs, thus wise usage of it increases security."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:169 4cea0ad068c04c7493586a05115180e3
+#: ../../../developer/services/qrexec.rst:169 0c122b549c424276a5e4ea666a0ecc51
 msgid ""
 "For example, this command will run the ``firefox`` command in a DisposableVM "
 "based on ``work``:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:177 b9352d0b626d4c7eb840d5d80e806bf5
+#: ../../../developer/services/qrexec.rst:177 75afdffe35a74dd4b0f22d8244472b93
 msgid "By contrast, consider this command:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:185 e79eb193f3494a36a47d404c000acf18
+#: ../../../developer/services/qrexec.rst:185 7894343ff7244228b29249ea48a25c53
 msgid ""
 "This will look for a ``firefox.desktop`` file in a standard location in a "
 "DisposableVM based on ``work``, then launch the application described by "
@@ -394,11 +394,11 @@ msgid ""
 "files."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:188 afd16b50d858438eabd4c8eb14156de4
+#: ../../../developer/services/qrexec.rst:188 57c8a141c0c24e42bb92c68baf9eba1d
 msgid "Service policies with arguments"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:191 c0593e56da9347568bbf072591970c9c
+#: ../../../developer/services/qrexec.rst:191 dbdfbf63c9db4a8e909e4180b8fac8e0
 msgid ""
 "Sometimes a service name alone isn’t enough to make reasonable qrexec "
 "policy. One example of such a situation is :doc:`qrexec-based USB "
@@ -409,7 +409,7 @@ msgid ""
 "multiple files any time we wanted to update the service."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:193 2726d1dad9c14e6cb3ea06599348b104
+#: ../../../developer/services/qrexec.rst:193 0dd3911c44d3484699802c3b0be0eacc
 msgid ""
 "For this reason it is possible to specify a service argument, which will be "
 "subject to a policy. A service argument can make service policies more fine-"
@@ -420,7 +420,7 @@ msgid ""
 "make a mistake.)"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:195 247d483d11bc4c198044e7e2b280dd42
+#: ../../../developer/services/qrexec.rst:195 2b07a65e539c4737a773926f23f65507
 msgid ""
 "The argument is specified in the second column of the policy line, as "
 "+ARGUMENT. If the policy uses “*” as an argument, then it will match any "
@@ -430,13 +430,13 @@ msgid ""
 "depending on the argument:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:205 773ef5faf05b46b08c1131da3df9655e
+#: ../../../developer/services/qrexec.rst:205 ff603c18cea441209a2b980ba9c40174
 msgid ""
 "When calling a service that takes an argument, just add the argument to the "
 "service name separated with ``+``."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:213 ae102c3b893c48fb914849a2ed5a6571
+#: ../../../developer/services/qrexec.rst:213 89fab240926f44f3882dddac62e84a03
 msgid ""
 "The script will receive ``ARGUMENT`` as its argument. The argument will also "
 "become available as the ``QREXEC_SERVICE_ARGUMENT`` environment variable. "
@@ -444,27 +444,27 @@ msgid ""
 "service argument."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:215 12a6a234e59e4d8a92754e48d2fec759
+#: ../../../developer/services/qrexec.rst:215 cf282513be4841639991ed55a0f40839
 msgid ""
 "See :ref:`developer/services/qrexec:rpc service with argument (file reader)` "
 "for an example of an RPC service using an argument."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:218 3567686a205e40ef975f57d9c91ed6f0
+#: ../../../developer/services/qrexec.rst:218 e4eea1c9c513417e99f5a156e17a3520
 msgid "Qubes RPC examples"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:221 2aa2daa489d542db94f4ee72bfede48f
+#: ../../../developer/services/qrexec.rst:221 8d5b65a22d1a4c3da78c47c84ec959d1
 msgid ""
 "To demonstrate some of the possibilities afforded by the qrexec framework, "
 "here are two examples of custom RPC services."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:224 dd972b53aaa64d95b95b8dff82e3bf14
+#: ../../../developer/services/qrexec.rst:224 44ddec014bb3400982251282913038a6
 msgid "Simple RPC service (addition)"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:227 b623c82b23824a5cbed5dd0ca8ea6075
+#: ../../../developer/services/qrexec.rst:227 91367fa51dee4509a32c34609282cd72
 msgid ""
 "We can create an RPC service that adds two integers in a target domain (the "
 "server, call it “anotherVM”) and returns back the result to the invoker (the "
@@ -472,13 +472,13 @@ msgid ""
 "save it with the path ``/usr/bin/our_test_add_client``:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:237 b4e35b5a16b94bd1a95eae5e0ee69759
+#: ../../../developer/services/qrexec.rst:237 1512a5161ee245668fb8b767b09dc37c
 msgid ""
 "Our server will be anotherVM at ``/usr/bin/our_test_add_server``. The code "
 "for this file is:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:247 1649623565804e4fb9e67caa4e140e36
+#: ../../../developer/services/qrexec.rst:247 4b6eb38f641c4c6f921753d32e5f6272
 msgid ""
 "We’ll need to create a service called ``test.Add`` with its own definition "
 "and policy file in dom0. Now we need to define what the service does. In "
@@ -488,39 +488,39 @@ msgid ""
 "sure the file has executable bit set!):"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:255 54df98e41ca44af6b2577dc489a3fd8c
+#: ../../../developer/services/qrexec.rst:255 539304c913ab4542b588efd09aab6893
 msgid ""
 "The administrative domain will direct traffic based on the current RPC "
 "policies. In dom0, create a file at ``/etc/qubes/policy.d/30-test.policy`` "
 "containing the following:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:263 1c4f88bffca74d6f87831b9820d58e25
+#: ../../../developer/services/qrexec.rst:263 5e2d1ef35654428581fd3a39ad8ed9ea
 msgid "This will allow our client and server to communicate."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:265 96bad6bbe44a4fa5bb91dc58a6ce2b08
+#: ../../../developer/services/qrexec.rst:265 5a56b426522940c28643a4cb97765ef0
 msgid ""
 "Before we make the call, ensure that the client and server scripts have "
 "executable permissions. Finally, invoke the RPC service."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:273 9098ddc9ce1443e496a043e9a5c4853a
+#: ../../../developer/services/qrexec.rst:273 56b75f9e1be44d9e8a6e97dc9682b48f
 msgid "We should get “3” as answer. (dom0 will ask for confirmation first.)"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:275 6fabd287dc02454b9251135121d8ed6d
+#: ../../../developer/services/qrexec.rst:275 437bc3cdb19c4367b1b60f082692f732
 msgid ""
 "**Note:** For a real world example of writing a qrexec service, see this "
 "`blog post <https://blog.invisiblethings.org/2013/02/21/converting-untrusted-"
 "pdfs-into-trusted.html>`__."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:278 aca267910b9b4650976e6065fcae23c4
+#: ../../../developer/services/qrexec.rst:278 f80901a3c5d048da84bccdc317948fc0
 msgid "RPC service with argument (file reader)"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:281 bae4417f9df14cd6b095a35eb12dc0f5
+#: ../../../developer/services/qrexec.rst:281 e9809e599b7049d389f3473da53d6fbb
 msgid ""
 "Here we create an RPC call that reads a specific file from a predefined "
 "directory on the target. This example uses an :ref:`argument <developer/"
@@ -530,46 +530,46 @@ msgid ""
 "script will be needed."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:283 f920b0e1b0054a0dad63b8060dd1ec74
+#: ../../../developer/services/qrexec.rst:283 1ed16197cd784e0cba0c4134adbda7d2
 msgid ""
 "First, on your target VM, create two files in the home directory: "
 "``testfile1`` and ``testfile2``. Have them contain two different “Hello "
 "world!” lines."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:285 0c54025c63c84a019ad640bc272e14e3
+#: ../../../developer/services/qrexec.rst:285 ffaf2face8cd4755b0c4ed70edb097c8
 msgid ""
 "Next, we define the RPC service. On the target VM, place the code below at "
 "``/etc/qubes-rpc/test.File``:"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:299 f2f5bc4715f24af6816dc53c35416e62
+#: ../../../developer/services/qrexec.rst:299 ff7ea833ad6e479882cbe7c954e50a2f
 msgid ""
 "Make sure the file is executable! (The service argument is already sanitized "
 "by qrexec framework. It is guaranteed to not contain any spaces or slashes, "
 "so there should be no need for additional path sanitization.)"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:301 0cf01139ce6e48c4b9d7bd0aaf4af18c
+#: ../../../developer/services/qrexec.rst:301 ea79f3ac241646f1a1cecbbf0dff71dc
 msgid ""
 "Now we create the policy file in dom0, at ``/etc/qubes/policy.d/30-"
 "test.policy``. The contents of the file are below. Replace “source_vm1” and "
 "others with the names of your own chosen domains."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:311 f287b4a3ba9b424495bf7bb42cf7f2cf
+#: ../../../developer/services/qrexec.rst:311 43e6dd4f6e9b4a50bf71172ace9f2e3a
 msgid ""
 "With this done, we can run some tests. Invoke RPC from ``source_vm1`` via"
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:319 83326f30c59b417c983ad3a76977420b
+#: ../../../developer/services/qrexec.rst:319 d680a2e258704439aad974d2b7cd57c0
 msgid ""
 "We should get the contents of ``/home/user/testfile1`` printed to the "
 "terminal. Invoking the service from ``source_vm2`` should result in a "
 "denial, but ``testfile2`` should work."
 msgstr ""
 
-#: ../../../developer/services/qrexec.rst:329 dcf9427f56c3402da155706cc68456b3
+#: ../../../developer/services/qrexec.rst:329 27ad3ee31f8c4a63b975fa9d31c00fad
 msgid ""
 "And when invoked with other arguments or from a different VM, it should also "
 "be denied."
