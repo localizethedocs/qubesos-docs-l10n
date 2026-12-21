@@ -1,0 +1,282 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/advanced-topics/secondary-storage.rst:3
+#: 71b5bf8ee690495899385a95f2d4dbeb
+msgid "Secondary storage"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:7
+#: 0ab1448b9cf84a34855092984dd1e2de
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:10
+#: fc6700ca617942e58f336db18152d6b6
+msgid "Storing qubes on Secondary Drives"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:13
+#: af6413e680a242a391512d56624ce996
+msgid ""
+"Suppose you have a fast but small primary SSD and a large but slow secondary "
+"HDD. You may want to store a subset of your qubes on the HDD. Or if you "
+"install a second SSD, you may want to use *that* for storage of some qubes. "
+"This page explains how to use that second drive."
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:16
+#: f9532459705549a28df82e25bf34e0cd
+msgid "Instructions"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:19
+#: b337ea4e54a14f10b3dd85f92e23c4be
+msgid ""
+"Qubes 4.0 is more flexible than earlier versions about placing different VMs "
+"on different disks. For example, you can keep templates on one disk and app "
+"qubes on another, without messy symlinks."
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:21
+#: 0b48fd9f4172486684622e27b52bb194
+msgid "You can query qvm-pool to list available storage drivers:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:28
+#: f87da66013b640f59d47c92ef9f06f74
+msgid "qvm-pool driver explanation:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:39
+#: 87bc5a837c4c49a9946f8ad06bb9ca68
+msgid ""
+"In theory, you can still use file-based disk images (“file” pool driver), "
+"but they will lack some features: for example, you won’t be able to do "
+"backups without shutting down the qube."
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:41
+#: 993c1b3e327e4684bea8ab493e56394c
+msgid ""
+"Additional storage can also be added on a Btrfs filesystem. A unique feature "
+"of Btrfs is that data can be compressed transparently. The subvolume can "
+"also be backed up using snapshots for an additional layer of protection; "
+"Btrfs supports differents level of redundancy; it has parity checksum; Btrfs "
+"volumes can be expanded or shrunk. Starting or stopping a VM has less impact "
+"and less chance of causing slowdown of the system as some users have noted "
+"with LVM. Relevant information for general Btrfs configuration will be "
+"provided after the section on LVM storage."
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:44
+#: ba7fb0274f4d41bfa18a9eac1ca1a8f1
+msgid "LVM storage"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:47
+#: 04f346af95aa4b79b8c48e9b93432670
+msgid ""
+"These steps assume you have already created a separate `volume group "
+"<https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/"
+"html/logical_volume_manager_administration/vg_admin#VG_create>`__ and `thin "
+"pool <https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/"
+"6/html/logical_volume_manager_administration/"
+"thinly_provisioned_volume_creation>`__ (not thin volume) for your second "
+"drive.. See also `this example <https://www.linux.com/blog/how-full-encrypt-"
+"your-linux-system-lvm-luks>`__ if you would like to create an encrypted LVM "
+"pool (but note you can use a single logical volume if preferred, and to use "
+"the ``-T`` option on ``lvcreate`` to specify it is thin). You can find the "
+"commands for this example applied to Qubes at the bottom of this R4.0 "
+"section."
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:49
+#: 1f56d4898c124f42aa48ccce7856641b
+msgid "First, collect some information in a dom0 terminal:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:57
+#: 32cc00b1ecf74db8ab781563b7ce7ab2
+msgid ""
+"Take note of the VG and thin pool names for your second drive, then register "
+"it with Qubes, where ``<pool_name>`` is a freely chosen pool name, "
+"``<vg_name>`` is LVM volume group name and ``<thin_pool_name>`` is LVM thin "
+"pool name:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:66
+#: 282153d87fad466ba90fb3b33ca8efda
+msgid "Btrfs storage"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:69
+#: 92834608f59140a08762f91785e475a8
+msgid ""
+"Theses steps assume you have already created a separate Btrfs filesystem for "
+"your second drive, that it is encrypted with LUKS and it is mounted. It is "
+"recommended to use a subvolume as it enables snapshotting the VM data "
+"independently of any other files that you may want to store on the "
+"filesystem."
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:71
+#: 0e65d954af7b49789d0a66e023346607
+msgid ""
+"It is possible to use an existing Btrfs storage if it is configured. In "
+"dom0, available Btrfs storage can be displayed using:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:79
+#: 09fbac96d710449eb9f7e86630e8e058
+msgid ""
+"To register the storage to qubes use the following command where "
+"``<pool_name>`` is a freely chosen pool name adn ``<dir_path>`` is the "
+"mounted path to the second Btrfs storage:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:87
+#: e84f85689b6f49fca6f7ce8a10c2fb64
+msgid "Using the new pool"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:90
+#: 96833c7bc1544471845e415d6f70f070
+msgid "Now, you can create qubes in that pool:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:97
+#: c6d458baeb334d2fb1851612dad38958
+msgid ""
+"It isn’t possible to directly migrate an existing qube to the new pool, but "
+"you can clone it there, then remove the old one:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:105
+#: 404c92eec2774eda969339fec589286e
+msgid ""
+"If that was a template, or other qube referenced elsewhere (netVM or such), "
+"you will need to adjust those references manually after moving. For example:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:113
+#: 93f1e489097f4a34a522ea8170434a4d
+msgid "Example setup of second drive."
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:116
+#: 9b8e3b5e912c434192143cd700791d23
+msgid ""
+"Assuming the secondary hard disk is at /dev/sdb , you can encrypt the drive "
+"as follows. Note that the drive contents will be completely erased, In a "
+"dom0 terminal run this command - use the same passphrase as the main Qubes "
+"disk to avoid a second password prompt at boot:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:125
+#: 8d5cafdc3c8c4d6db09cb2b07a6a4026
+msgid ""
+"(The ``--sector-size=512`` argument can sometimes work around an "
+"incompatibility of storage hardware with LVM thin pools on Qubes. If this "
+"does not apply to your hardware, the argument will make no difference.)"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:127
+#: d189ebb00b4e42f6af9805227b69471a
+msgid ""
+"Note the device’s UUID (in this example “b209…”), we will use it as its luks "
+"name for auto-mounting at boot, by editing ``/etc/crypttab``, and adding "
+"this line to crypttab (replacing both “b209…” entries with your device’s "
+"UUID taken from blkid) :"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:134
+#: 60763432cb934b838380b245407d91d4
+msgid ""
+"Reboot the computer so the new luks device appears at /dev/mapper/luks-b209… "
+"You can then create the new pool by running this command in a dom0 terminal "
+"(substitute the b209… UUIDs with your UID):"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:137
+#: 28674c512f4e421cb6fedf9fbb508c10
+msgid "For LVM"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:140
+#: ../../../user/advanced-topics/secondary-storage.rst:172
+#: b9a74a0e6d3e4fdabd5efcba918563c7 38f5fb2bdf374e64b221ef2e9723b72e
+msgid "First create the physical volume:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:147
+#: 1b36ca31e9924b5db1c4323ea09bd464
+msgid ""
+"Then create the LVM volume group, we will use for example “qubes” as the :"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:154
+#: 1a13b8ec5c02413b9d279b33b7c81b55
+msgid "And then use “poolhd0” as the (LVM thin pool name):"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:161
+#: 522d66288a294cb6ad1aa6592131623e
+msgid ""
+"Finally we will tell Qubes to add a new pool on the just created thin pool:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:169
+#: 1d1d8c1f448048f2b51acb3b2f4fa269
+msgid "For Btrfs"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:180
+#: c869e966100a44e18e267011cd5f7b95
+msgid ""
+"Then mount the new Btrfs filesystem with compression enabled if desired, "
+"where ``<compression>`` can take the values ``zlib|lzo|zstd``:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:188
+#: d1586189566d4f5f918af41f35702a7f
+msgid "Create a subvolume to hold the data:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:195
+#: 54d696e732f842bc81d99c8d891ba6a2
+msgid ""
+"Finally we will tell Qubes to add a new pool on the just created Btrfs "
+"subvolume:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:202
+#: 4c3bd194215c49b4be2c8f4fe44ce887
+msgid ""
+"By default qubes will be created on the main Qubes disk (i.e. a small SSD). "
+"To create them on this secondary drive do the following on a dom0 terminal:"
+msgstr ""
+
+#: ../../../user/advanced-topics/secondary-storage.rst:210
+#: f2e3d868c5ab4601881f0448aa458141
+msgid ""
+"If you want to enable auto-mounting of the new pool,  add the relevant line "
+"to ``/etc/fstab`` , replacing ``<compression>`` with your chosen compression "
+"algorithm:"
+msgstr ""

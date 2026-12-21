@@ -1,0 +1,127 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/advanced-topics/gui-configuration.rst:3
+#: 0b07dde392584495b35c63999944f11f
+msgid "GUI configuration"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:7
+#: 2ec3027f6ccc4a8f9e026cc017fb4452
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:10
+#: 3ef0fffa56de4edf84994e83d51b2dde
+msgid "Video RAM adjustment for high-resolution displays"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:13
+#: a7145f5dc29f40e191cf28a7ece4936a
+msgid ""
+"When a qube starts, a fixed amount of RAM is allocated to the graphics "
+"buffer called video RAM. This buffer needs to be at least as big as the "
+"whole desktop, accounting for all displays that are or will be connected to "
+"the machine. By default, it is as much as needed for the current display and "
+"an additional full HD (FHD) display (1920×1080 8 bit/channel RGBA). This "
+"logic fails when the machine has primary display in FHD resolution and, "
+"after starting some qubes, a 4K display is connected. If the buffer is too "
+"small, and internal desktop resize fails."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:15
+#: c06d16a4561349ee8f5efbe817f53e46
+msgid "To increase the minimum size of the video RAM buffer:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:23
+#: 6016f4b2d84c40c99488948a5a741f8d
+msgid ""
+"Where ``$WIDTH`` × ``$HEIGHT`` is the maximum desktop size that you "
+"anticipate needing. For example, if you expect to use a 1080p display and a "
+"4k display side-by-side, that is ``(1920 + 3840) × 2160 × 4 / 1024 = "
+"48600``, or slightly more than 48 MiB per qube. After making these "
+"adjustments, the qubes need to be restarted."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:25
+#: 9d4a6d5a0dc64fd3b2e9d614d68784e3
+msgid ""
+"In the case of multiple display with different orientations or if you plug/"
+"unplug displays, the following code will set correct memory size using "
+"xrandr."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:32
+#: a4864608e54c4c639b20dbfb77dcf873
+msgid "The amount of memory allocated per qube is the maximum of:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:34
+#: 81d1c858f54147d39014308dfabacdc9
+msgid "``gui-videoram-min``"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:36
+#: 2d2ac9229aad4abcbb3d6a1f4a4349d4
+msgid "current display + ``gui-videoram-overhead``"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:40
+#: 5b3e561af4c34024866f3635d01fb966
+msgid ""
+"Default overhead is about 8 MiB, which is enough for a 1080p display (see "
+"above). So, the ``gui-videoram-overhead`` zeroing is not strictly necessary; "
+"it only avoids allocating memory that will not be used."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:44
+#: 05c4230024d3488bb43a7d19c0681e04
+msgid "Xorg configuration to mitigate tearing"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:46
+#: 39049b5956a84c148c26bb1e71567ae5
+msgid ""
+"If video playback is choppy instead of smooth, this could be because the X "
+"server is not properly configured. If you have HD graphics, then you could "
+"try placing this configuration in ``/etc/X11/xorg.conf.d/90-intel.conf``, "
+"and restarting the X server."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:58
+#: 3435d2183cf74f6e8d81dc3642c87bf7
+msgid "GUI Troubleshooting"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:60
+#: ca83a70b9090402fbb28e403c72464a3
+msgid ""
+"If the X server does not work, you can switch to another tty by "
+"pressing :kbd:`Ctrl-Alt-F2`. Once you have logged in you can examine the "
+"Xorg log file, and may be able to identify errors."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-configuration.rst:62
+#: d9bc4d5c3d61431aa2d5a6b1946108b3
+msgid ""
+"See :doc:`GUI Troubleshooting </user/troubleshooting/gui-troubleshooting>` "
+"for issues relating to the Qubes graphical user interface and how to fix "
+"them."
+msgstr ""

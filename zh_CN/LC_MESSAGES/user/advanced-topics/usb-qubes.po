@@ -1,0 +1,506 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/advanced-topics/usb-qubes.rst:3
+#: 227e9a4c5bbb4d2f8cb3fe7631f0e541
+msgid "USB qubes"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:7
+#: 8284b66c480247d18d54da4509b69e8d
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:9
+#: 0ef3e9ea71b44b3ea21778b56971ce91
+msgid ""
+"A USB qube acts as a secure handler for potentially malicious USB devices, "
+"preventing them from coming into contact with dom0 (which could otherwise be "
+"fatal to the security of the whole system). It thereby mitigates some of "
+"the :ref:`security risks of using USB devices <user/security-in-qubes/device-"
+"handling-security:usb security>`. Nonetheless, we strongly recommend "
+"carefully reading the :ref:`security warning on USB input devices <user/"
+"security-in-qubes/device-handling-security:security warning on usb input "
+"devices>` before proceeding."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:11
+#: 19cbcd66dc1c446fb50e194a44332759
+msgid ""
+"With a USB qube, every time you connect an untrusted USB device to a USB "
+"port managed by that USB controller, you will have to attach it to the qube "
+"in which you wish to use it (if different from the USB qube itself)."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:13
+#: 9435e759fdf34fc3b43f4d96d236b6d3
+msgid ""
+"If you opted to allow the Qubes installer to create a USB qube for you "
+"during the installation process, then you should already have a working USB "
+"qube, and no further action should be required. However, if you do not have "
+"a USB qube, wish to remove the one you have, or have run into some other "
+"related problem, this page can help."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:16
+#: acd2f463e1d94539bf3153c4e1352416
+msgid "USB keyboards"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:19
+#: 2d3859ae36d74df2b0c4e998067c1f6b
+msgid ""
+"If you use a USB keyboard, there is a high risk of locking yourself out of "
+"your system when experimenting with USB qubes. For example, if a USB qube "
+"takes over your sole USB controller (to which your USB keyboard is "
+"connected), then your keyboard will no longer be able to control dom0. This "
+"will prevent you from performing many essential tasks, such as entering your "
+"decryption and login passphrases, rendering your system unusable until you "
+"reinstall. This section covers various options for addressing this problem."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:21
+#: d439c3c113ff4fbcb02392e300b0c804
+msgid ""
+"In general, PS/2 keyboards are preferable to USB keyboards. However, many "
+"newer computer models lack PS/2 ports. Moreover, while most laptops use PS/2 "
+"connections for the keyboard internally, some use USB. (Check yours by "
+"examining the output of the ``lsusb`` command.) If you have a PS/2 port but "
+"still wish to use a USB keyboard, then having a backup PS/2 keyboard handy "
+"can be useful in case you accidentally lock yourself out of your system."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:24
+#: db75dbe72d59497bb3a4ccf3056f8959
+msgid "How to create a USB qube for use with a USB keyboard"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:27
+#: c713029a8749493e99f5e37fe46b457a
+msgid ""
+"If you’re reading this section, it’s likely because the installer did not "
+"allow you to create a USB qube automatically because you’re using a USB "
+"keyboard. This section will explain how to create a USB qube that you can "
+"use with your USB keyboard. This section assumes that you have only a single "
+"USB controller. If you have more than one USB controller, see :ref:`how to "
+"enable a USB keyboard on a separate USB controller <user/advanced-topics/usb-"
+"qubes:qubes 4.1: how to enable a usb keyboard on a separate usb controller>`."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:29
+#: a97be21b9cbf440a87a8b56d58eef7d5
+msgid ""
+"First, make sure you have the latest ``qubes-mgmt-salt-dom0-virtual-"
+"machines`` package by :ref:`updating dom0 <user/advanced-topics/how-to-"
+"install-software-in-dom0:how to update dom0>`. Then, enter the following "
+"command in dom0:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:37
+#: 6cbff394b5004bf69ce0ab0468c556a4
+msgid ""
+"This command will take care of all required configuration, including "
+"creating a USB qube if not already present. Note, however, that this setup "
+"will expose dom0 to USB devices while you are entering your LUKS passphrase. "
+"While only input devices (keyboards, mice, etc.) are initialized at this "
+"stage, users are advised to physically disconnect other devices from the "
+"system during this vulnerable window in order to minimize the risk."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:39
+#: 7782fa88134b422785fa884c92da8e21
+msgid ""
+"To undo these changes, see :ref:`user/advanced-topics/usb-qubes:how to "
+"remove a usb qube`."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:41
+#: f742f227ba1f4bcbafc0c3648f59b626
+msgid ""
+"If you wish to perform only a subset of this configuration (for example, you "
+"do not wish to enable the USB keyboard during boot), see the manual "
+"instructions below."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:44
+#: 18552f9374a846819e0593e879a2ba28
+msgid "Manual setup for USB keyboards"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:47
+#: 9d0bcf76625140e4a1f4421bf089a235
+msgid ""
+"In order to use a USB keyboard, you must first attach it to a USB qube, then "
+"give that qube permission to pass keyboard input to dom0. Edit the "
+"``qubes.InputKeyboard`` policy file in dom0, which is located here:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:55
+#: 7a36e00be0bd40ef925b897e05d7e90d
+msgid "Add a line like this one to the top of the file:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:63
+#: ../../../user/advanced-topics/usb-qubes.rst:139
+#: 2b8fb58f95f14795922a6b23fa53f581 d5f6f945df4f4c009fbe768d97917113
+msgid "(Change ``sys-usb`` to your desired USB qube.)"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:65
+#: 530d2b0c681a49e8ab4ed5743b0e6447
+msgid ""
+"You can now use your USB keyboard to log in to your dom0 user account (after "
+"LUKS decryption)."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:67
+#: d06718a9e82a42c0836a3d8c3483631e
+msgid ""
+"You can set up your system so that there’s a confirmation prompt each time "
+"the USB keyboard is connected. However, this will effectively disable your "
+"USB keyboard for dom0 user account login and the screen locker, so **don’t "
+"do this if you want to log into and unlock your device with a USB keyboard!"
+"** If you’re sure you wish to proceed, change the previous line to:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:75
+#: f61d9244a1d14874ba7aded62b277209
+msgid ""
+"If you wish to use a USB keyboard to enter your LUKS passphrase, you "
+"cannot :ref:`hide its USB controller from dom0 <user/advanced-topics/usb-"
+"qubes:how to hide usb controllers from dom0>`. If you’ve already hidden that "
+"USB controller from dom0, you must revert the procedure by removing the "
+"``rd.qubes.hide_all_usb`` option and employ an alternative strategy for "
+"protecting your system by physically disconnecting other devices during "
+"startup."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:77
+#: 01c25b1f22a245f59c32baa692be6d39
+msgid ""
+"**Qubes 4.1 only:** You should also add the ``usbcore.authorized_default=0`` "
+"option, which prevents the initialization of non-input devices. (Qubes ships "
+"with a USBGuard configuration that allows only input devices when "
+"``usbcore.authorized_default=0`` is set.)"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:80
+#: 4523659a564c482c879d88d697b2ee65
+msgid "Qubes 4.1: How to enable a USB keyboard on a separate USB controller"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:83
+#: ea66b4c13f884c66895758078c757ddc
+msgid ""
+"When using a USB keyboard on a system with multiple USB controllers, we "
+"recommend that you designate one of them exclusively for the keyboard (and "
+"possibly the mouse) and keep other devices connected to the other "
+"controller(s). This is often an option on desktop systems, where additional "
+"USB controllers can be plugged in as PCIe cards. In this case, the "
+"designated controller for input devices should remain in dom0 but be limited "
+"to input devices only. To set it up:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:85
+#: ccd175fa4548400abce1a58beb1f10b3
+msgid ""
+":ref:`Find the controller used for input devices <user/how-to-guides/how-to-"
+"use-usb-devices:finding the right usb controller>`."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:87
+#: ../../../user/advanced-topics/usb-qubes.rst:191
+#: ../../../user/advanced-topics/usb-qubes.rst:212
+#: e3c0d42cc3da4eb4813ef430dd54f1e2 8b8a55d24d524d28894764e00238c358
+#: ceb0ca4dedab4f68b28237cd4ce3ddca
+msgid "Open the file ``/etc/default/grub`` in dom0."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:89
+#: ../../../user/advanced-topics/usb-qubes.rst:193
+#: 12541cdaed484f7898bb603f397b61d2 fa754c3dbc9047739deec5b2e447eb6a
+msgid "Find the line that begins with ``GRUB_CMDLINE_LINUX``."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:91
+#: bc1576502c5a4801929aacbd1e503476
+msgid ""
+"Add ``usbcore.authorized_default=0`` and ``rd.qubes.dom0_usb=<BDF>`` to that "
+"line, where ``<BDF>`` is the USB controller identifier."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:93
+#: ../../../user/advanced-topics/usb-qubes.rst:197
+#: ../../../user/advanced-topics/usb-qubes.rst:218
+#: a16047297588451dbd1c0e06b68741db c5824ba925d644798d265a6eeb196ff0
+#: af63ef79d829408088c29fe5b55e28ba
+msgid "Save and close the file."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:95
+#: ../../../user/advanced-topics/usb-qubes.rst:199
+#: ef97d6acd24d4e8d8e66f11204367b8a 22b44ab4fbb64680ab081df4b33bd03f
+msgid "Run the command ``grub2-mkconfig -o /boot/grub2/grub.cfg``"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:97
+#: ../../../user/advanced-topics/usb-qubes.rst:201
+#: ../../../user/advanced-topics/usb-qubes.rst:222
+#: 912ee808f85141dcb8bdbafe1cd7b53c a1d338f208714aec9931f06bf3944489
+#: c865a945782d49729ed76abd989c7a10
+msgid "Reboot."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:99
+#: aba1ee667ebc4e73bc3b4acf6800af08
+msgid ""
+"Proceed with :ref:`creating a USB qube <user/advanced-topics/usb-qubes:how "
+"to create a usb qube>` normally. The selected USB controller will remain in "
+"dom0."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:103
+#: ea782a07802d478a9cd091bc54115905
+msgid ""
+"These options can be added during installation. (When the installer prompts "
+"for a reboot, you can switch to tty2 and perform the steps from there, after "
+"using the ``chroot /mnt/sysimage`` command.) In that case, the initial setup "
+"will create a USB qube automatically, even when a USB keyboard is in use (as "
+"long as it is connected to the designated controller)."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:106
+#: 8f5e574b106e43d69ada9cf0626c9d6f
+msgid "USB mice"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:109
+#: 413301dd5854433fa7bee923b33de19e
+msgid ""
+"Handling a USB mouse isn’t as critical as handling a keyboard, since you can "
+"log in and proceed through confirmation prompts using the keyboard alone."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:111
+#: f3cfb18abd0e44ca8e920aaad77b696b
+msgid ""
+"If you want to attach the USB mouse automatically anyway, you have to edit "
+"the ``qubes.InputMouse`` policy file in dom0, located at:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:119
+#: 93abff8d5aa64162bd485c4f0cddd57f
+msgid "The first line should read similar to:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:127
+#: 4a905dd1ef2a4656ab5b57ebd9a59179
+msgid ""
+"There will now be a confirmation prompt each time a USB mouse is attached."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:129
+#: f12ccb973fcf4b2eba3bfe66ca89006a
+msgid ""
+"If the file is empty or does not exist, something might have gone wrong "
+"during setup. Try to rerun ``qubesctl state.sls qvm.sys-usb`` in dom0."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:131
+#: 7782db018b354283a1b7f3299205c1cb
+msgid ""
+"In case you are absolutely sure you do not want to confirm mouse access from "
+"``sys-usb`` to ``dom0``, you may add the following line to the top of the "
+"file:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:142
+#: caf361854db34a5988f2b5723242ff1a
+msgid "How to create a USB qube"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:145
+#: eb45b361dde74feab7dda3256673501f
+msgid ""
+"If :ref:`automatically creating a USB qube for use with a USB keyboard <user/"
+"advanced-topics/usb-qubes:how to create a usb qube for use with a usb "
+"keyboard>` does not apply to your situation, then you may be interested in "
+"more general methods for creating USB qubes."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:147
+#: c370ecb36edc47ee98261eac0537b412
+msgid ""
+"You can create a USB qube using the management stack by executing the "
+"following command as root in dom0:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:156
+#: 73c9b333af10444387f4ba1d19f46e7d
+msgid "Manual creation"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:159
+#: bdc4914e25be43918a76385d3fe1c1ae
+msgid "You can create a USB qube manually as follows:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:161
+#: 2ec8c22447054bafbe7339370b64d40c
+msgid ""
+"Read the :doc:`PCI devices </user/how-to-guides/how-to-use-pci-devices>` "
+"page to learn how to list and identify your USB controllers. Carefully check "
+"whether you have a USB controller that would be appropriate to assign to a "
+"USB qube. Note that it should be free of input devices, programmable "
+"devices, and any other devices that must be directly available to dom0. If "
+"you find a free controller, note its name and proceed to the next step."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:163
+#: 62783eb50c9d4d75be28939bf59e47c8
+msgid ""
+"Create a new qube. Give it an appropriate name and color label (recommended: "
+"``sys-usb``, red)."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:165
+#: 542c32879b0b42c2b8fa2c860c357985
+msgid ""
+"In the qube’s settings, go to the “Devices” tab. Find the USB controller "
+"that you identified in step 1 in the “Available” list. Move it to the "
+"“Selected” list by highlighting it and clicking the single arrow ``>`` "
+"button. (**Warning:** By assigning a USB controller to a USB qube, it will "
+"no longer be available to dom0. This can make your system unusable if, for "
+"example, you have only one USB controller, and you are running Qubes off of "
+"a USB drive.)"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:167
+#: a582fd1da9bd47ee94eba4e617921337
+msgid "Click ``OK``. Restart the qube."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:169
+#: 0a355d3e2aeb4f9bb3b84dd8837043a5
+msgid ""
+"Recommended: Check the box on the “Basic” tab that says “Start VM "
+"automatically on boot.” (This will help to mitigate attacks in which someone "
+"forces your system to reboot, then plugs in a malicious USB device.)"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:173
+#: 0cab8cc7024d46dd9d7797487677eafe
+msgid ""
+"If the USB qube will not start, please have a look at :ref:`this FAQ entry "
+"<introduction/faq:i created a usb vm and assigned usb controllers to it. now "
+"the usb vm won't boot.>`."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:176
+#: d1129c7714c64d11a0bb8bf1fae27c3b
+msgid "How to hide USB controllers from dom0"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:179
+#: 13ad41b79692406e8b7aecc070ae9153
+msgid ""
+"USB controllers are automatically hidden from dom0 if you opt to create a "
+"USB qube during installation. This also occurs automatically if you choose "
+"to :ref:`create a USB qube <user/advanced-topics/usb-qubes:how to create a "
+"usb qube>` using the ``qubesctl`` method. However, if you create a USB qube "
+"manually and do not hide USB controllers from dom0, there will be a brief "
+"period of time during the boot process when dom0 will be exposed to your USB "
+"controllers (and any attached devices). This is a potential security risk, "
+"since even brief exposure to a malicious USB device could result in dom0 "
+"being compromised. There are two approaches to this problem:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:181
+#: 3374e03e9c1443e995ca12e47b5f7827
+msgid "Physically disconnect all USB devices whenever you reboot the host."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:183
+#: ed0718b43d53463697040e61ba2cf4a2
+msgid "Hide (i.e., blacklist) all USB controllers from dom0."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:185
+#: 2227bb793c1d4589ae2e3c820fd1f845
+msgid ""
+"**If you use a USB keyboard**, hiding your USB controllers from dom0 could "
+"lock you out of your system. See :ref:`user/advanced-topics/usb-qubes:usb "
+"keyboards` for more information."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:187
+#: 47a256a1b8a64e0b93767834c9d171d3
+msgid ""
+"**Using a USB AEM device** requires dom0 to have access to the USB "
+"controller to which your USB AEM device is attached. If dom0 cannot read "
+"your USB AEM device, AEM will hang."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:189
+#: dab5c517e438463eb119224745eb0893
+msgid "The following procedure will hide all USB controllers from dom0:"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:195
+#: add277f24aed4c4f84852c6ef535258f
+msgid "Add ``rd.qubes.hide_all_usb`` to that line."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:204
+#: ec99bad09a524eacba56e378717b26aa
+msgid "How to remove a USB qube"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:206
+#: 0d47ccdcf58d49ea888bc58be3daf5c9
+msgid ""
+"This procedure will result in your USB controller(s) being attached directly "
+"to dom0."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:208
+#: 1140df36d0f444d9ac6948ddd0e1bd2b
+msgid "Shut down the USB qube."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:210
+#: 5885b25a584b4785bbfb828d5c1d7d69
+msgid "In Qubes Manager, right-click on the USB qube and select “Remove VM.”"
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:214
+#: 7d21cac87d4d4794a400489aaa040147
+msgid "Find the line(s) that begins with ``GRUB_CMDLINE_LINUX``."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:216
+#: 15cba3e3408c4615997974360985a3a5
+msgid ""
+"If ``rd.qubes.hide_all_usb`` appears anywhere in those lines, remove it."
+msgstr ""
+
+#: ../../../user/advanced-topics/usb-qubes.rst:220
+#: a028b64602614b20a54295a141c03342
+msgid "Run the command ``grub2-mkconfig -o /boot/grub2/grub.cfg`` in dom0."
+msgstr ""
