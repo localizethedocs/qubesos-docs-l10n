@@ -1,0 +1,2466 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/services/admin-api.rst:3 7a01ca0f0bb644dbb2f032a7fe081b17
+msgid "Admin API"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:5 f1ed9c2de64d414582e07f9fcf16d370
+msgid ""
+"*For some background to the Admin API you should read the article* \\ "
+"`Introducing the Qubes Admin API <https://www.qubes-os.org/news/2017/06/27/"
+"qubes-admin-api/>`__\\ *.*"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:8 4da41e9d9ecd488fb9d010c0da74ad0a
+msgid "Goals"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:10
+#: ccfc2917194d444eac41fb435f6bdb5f
+msgid ""
+"The goal of the Admin API system is to provide a way for the user to manage "
+"qubes without direct access to dom0."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:13
+#: 2e91092d923d4b898e759beb77427ffe
+msgid "Benefits include:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:15
+#: 997c3da9e2bf4433af45b2073b0a6352
+msgid "The ability to remotely manage the Qubes OS."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:16
+#: c2b5ada4374d4832baa24cfefb263c22
+msgid ""
+"The possibility of creating multi-user system, where different users are "
+"able to use different sets of qubes, possibly overlapping. This would also "
+"require having more than one :term:`interface qube`"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:20
+#: 1ddb8def9c384b9ea89f46f349b52a1c
+msgid "The API would be used by:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:22
+#: 60f3cf884fcd491895db74bb752bbfd3
+msgid "Qubes OS Manager (or any tools that would replace it)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:23
+#: 928cfe68ef1e490d80690c5a465e4cdf
+msgid "CLI tools, when run from another qube (and possibly also from dom0)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:24
+#: e44bd6015f0c42b995f45e51c2e174bb
+msgid "remote management tools"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:25
+#: 2d14091235494fdb8c379c493eb25def
+msgid "any custom tools"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:28
+#: 8af783cd23c74bdbb06406fd4b3d4237
+msgid "Threat model"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:30
+#: 7fde10a295b749d1ab1cf72c84778240
+msgid "TBD"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:33
+#: fc0b54ddf6214582b5f0d7d7156393b9
+msgid "Components"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:35
+#: c5c16f04b0b84aa4b645696b797e3116
+msgid "Admin API Architecture"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:40
+#: 710587f6473a47d2a0238525bf836558
+msgid ""
+"A central entity in the Qubes Admin API system is a ``qubesd`` daemon, which "
+"holds information about all domains in the system and mediates all actions "
+"(like starting and stopping a qube) with ``libvirtd``. The ``qubesd`` daemon "
+"also manages the ``qubes.xml`` file, which stores all persistent state "
+"information and dispatches events to extensions. Last but not least, "
+"``qubesd`` is responsible for querying the RPC policy for qrexec daemon."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:48
+#: 6fe0d6ddfb3b4474bd513f3398cf477e
+msgid ""
+"The ``qubesd`` daemon may be accessed from other domains through a set of "
+"qrexec API calls called the “Admin API”. This API is the intended management "
+"interface supported by the Qubes OS. The API is stable. When called, the RPC "
+"handler performs basic validation and forwards the request to the ``qubesd`` "
+"via an UNIX domain socket. The socket API is private, unstable, and not yet "
+"documented."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:56
+#: ac01c4785cc844a98a5a77a2af6f5d67
+msgid "The calls"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:58
+#: 48da6e93dfe8441c9ec72baf8d469c61
+msgid ""
+"The API is implemented as a set of qrexec calls. This is to make it easy to "
+"set the policy using the current mechanism."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:67
+#: ../../../developer/services/admin-api.rst:966
+#: 5610be52457a4b4ea9501137ed598eda ddc95a84fd10483c850d564c7acda69a
+msgid "call"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:68
+#: 2d3720d828b340a0a50052ac0c4e6710
+msgid "dest"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:69
+#: ../../../developer/services/admin-api.rst:966
+#: c5ea92512b43493283bd74a5ef013a6c 8a479c4317fb4b648be4f5a35ca3640b
+msgid "argument"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:70
+#: ../../../developer/services/admin-api.rst:966
+#: c11ad95bdbb24300825d899c58533614 4496ec2a89fb46499364ed574c11ec7b
+msgid "inside"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:71
+#: ../../../developer/services/admin-api.rst:966
+#: 54951808f5814b7386fcbb0ba27303a2 2fcc79dbe376418e845df66f97226c2b
+msgid "return"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:72
+#: c850182b6ece4bdf9130b662008dbcad
+msgid "note"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:73
+#: 9455677040364cfc9040363348042844
+msgid "``admin.vmclass.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:74
+#: ../../../developer/services/admin-api.rst:86
+#: ../../../developer/services/admin-api.rst:92
+#: ../../../developer/services/admin-api.rst:112
+#: ../../../developer/services/admin-api.rst:118
+#: ../../../developer/services/admin-api.rst:124
+#: ../../../developer/services/admin-api.rst:130
+#: ../../../developer/services/admin-api.rst:136
+#: ../../../developer/services/admin-api.rst:142
+#: ../../../developer/services/admin-api.rst:148
+#: ../../../developer/services/admin-api.rst:155
+#: ../../../developer/services/admin-api.rst:161
+#: ../../../developer/services/admin-api.rst:167
+#: ../../../developer/services/admin-api.rst:173
+#: ../../../developer/services/admin-api.rst:179
+#: ../../../developer/services/admin-api.rst:185
+#: ../../../developer/services/admin-api.rst:375
+#: ../../../developer/services/admin-api.rst:402
+#: ../../../developer/services/admin-api.rst:408
+#: ../../../developer/services/admin-api.rst:414
+#: ../../../developer/services/admin-api.rst:420
+#: ../../../developer/services/admin-api.rst:426
+#: ../../../developer/services/admin-api.rst:432
+#: ../../../developer/services/admin-api.rst:438
+#: ../../../developer/services/admin-api.rst:444
+#: ../../../developer/services/admin-api.rst:450
+#: ../../../developer/services/admin-api.rst:456
+#: ../../../developer/services/admin-api.rst:462
+#: ../../../developer/services/admin-api.rst:468
+#: ../../../developer/services/admin-api.rst:474
+#: ../../../developer/services/admin-api.rst:480
+#: ../../../developer/services/admin-api.rst:486
+#: ../../../developer/services/admin-api.rst:493
+#: ../../../developer/services/admin-api.rst:608
+#: ../../../developer/services/admin-api.rst:614
+#: ../../../developer/services/admin-api.rst:620
+#: 5e3095ccfe2b4a5cbace29a588d1088d ff7324bdaabb4accb4c93e392e8d6d8a
+#: 67b46b61d6024b11a60106676dca099a b9fcf7fc02b14cfbb3132de0bf0a142a
+#: 86b5f9944a364eeeae3fd1740276b610 14b234aa977a41cfa21d4c407983657b
+#: e54a28c5e3c44a3b8b70a1b15b0b20cd d7f964dfd1f04d478e4b063b366017a1
+#: c01f9f306c3a4fe38a5e4fa891999ac7 83e2724afa864403a5ec0ef2d9e49a29
+#: 94f53793320240179c4658662458b51a 9a7adbf9ad5c4735adf1920bb1d4610e
+#: 94471d50ae154d9eb9ac62092bb38d13 a2ef7fb92fab484593d7cf523041135f
+#: 5aafba5d56974366acc53ca9fe4f9415 627c29cef6104cbc8dd900c093ceba2d
+#: 7f71447a3d6549368a9238401e788c13 3582cdb9c4c744c88a223d9427d232e1
+#: 3e477c7be54a402480daa7a0a7789d5e a6ab814a93254bba9982b95473e3ed16
+#: 553809540f8f4e2cbb8a9e8459b04987 6ceebe5bbb0748f6ab978f11e4a83539
+#: 392b3fe0a44c44bf9bf64f37b34aaaa0 417ec2d0e7134f0e812bdcc7cdb6b23c
+#: 08db818edb034aecb2fcc823e38d9e59 9dfe6432a52347c28fe7fcffdc42fda3
+#: 4fc1a4c717ef415e8428243b06d1ba71 f9f9e2b7643a4310a13df9066f373943
+#: 06a3d49da6fa4281ba0058ceafad5373 ad12699d4dc24d6d993f23bd88086c48
+#: 13eb95ed1ada4ed8ae5a50748d76827e 9a7188b96c3a487fa40b23db7b00debd
+#: 165124c5d7474e31a4c6a9b48fb4fb80 89270e8776f44639b072c2feddc19968
+#: b046b698381c414e8e20893644ef8f4a ee901ce80e3740ffa11935598f9eb10a
+msgid "``dom0``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:75
+#: ../../../developer/services/admin-api.rst:76
+#: ../../../developer/services/admin-api.rst:81
+#: ../../../developer/services/admin-api.rst:82
+#: ../../../developer/services/admin-api.rst:89
+#: ../../../developer/services/admin-api.rst:96
+#: ../../../developer/services/admin-api.rst:101
+#: ../../../developer/services/admin-api.rst:102
+#: ../../../developer/services/admin-api.rst:107
+#: ../../../developer/services/admin-api.rst:108
+#: ../../../developer/services/admin-api.rst:109
+#: ../../../developer/services/admin-api.rst:113
+#: ../../../developer/services/admin-api.rst:114
+#: ../../../developer/services/admin-api.rst:121
+#: ../../../developer/services/admin-api.rst:126
+#: ../../../developer/services/admin-api.rst:132
+#: ../../../developer/services/admin-api.rst:138
+#: ../../../developer/services/admin-api.rst:139
+#: ../../../developer/services/admin-api.rst:143
+#: ../../../developer/services/admin-api.rst:144
+#: ../../../developer/services/admin-api.rst:150
+#: ../../../developer/services/admin-api.rst:156
+#: ../../../developer/services/admin-api.rst:157
+#: ../../../developer/services/admin-api.rst:163
+#: ../../../developer/services/admin-api.rst:169
+#: ../../../developer/services/admin-api.rst:175
+#: ../../../developer/services/admin-api.rst:181
+#: ../../../developer/services/admin-api.rst:182
+#: ../../../developer/services/admin-api.rst:188
+#: ../../../developer/services/admin-api.rst:192
+#: ../../../developer/services/admin-api.rst:193
+#: ../../../developer/services/admin-api.rst:199
+#: ../../../developer/services/admin-api.rst:205
+#: ../../../developer/services/admin-api.rst:206
+#: ../../../developer/services/admin-api.rst:212
+#: ../../../developer/services/admin-api.rst:218
+#: ../../../developer/services/admin-api.rst:224
+#: ../../../developer/services/admin-api.rst:230
+#: ../../../developer/services/admin-api.rst:231
+#: ../../../developer/services/admin-api.rst:237
+#: ../../../developer/services/admin-api.rst:241
+#: ../../../developer/services/admin-api.rst:242
+#: ../../../developer/services/admin-api.rst:248
+#: ../../../developer/services/admin-api.rst:254
+#: ../../../developer/services/admin-api.rst:260
+#: ../../../developer/services/admin-api.rst:266
+#: ../../../developer/services/admin-api.rst:272
+#: ../../../developer/services/admin-api.rst:278
+#: ../../../developer/services/admin-api.rst:279
+#: ../../../developer/services/admin-api.rst:285
+#: ../../../developer/services/admin-api.rst:289
+#: ../../../developer/services/admin-api.rst:290
+#: ../../../developer/services/admin-api.rst:295
+#: ../../../developer/services/admin-api.rst:297
+#: ../../../developer/services/admin-api.rst:301
+#: ../../../developer/services/admin-api.rst:302
+#: ../../../developer/services/admin-api.rst:308
+#: ../../../developer/services/admin-api.rst:314
+#: ../../../developer/services/admin-api.rst:315
+#: ../../../developer/services/admin-api.rst:320
+#: ../../../developer/services/admin-api.rst:321
+#: ../../../developer/services/admin-api.rst:325
+#: ../../../developer/services/admin-api.rst:326
+#: ../../../developer/services/admin-api.rst:331
+#: ../../../developer/services/admin-api.rst:333
+#: ../../../developer/services/admin-api.rst:337
+#: ../../../developer/services/admin-api.rst:338
+#: ../../../developer/services/admin-api.rst:339
+#: ../../../developer/services/admin-api.rst:345
+#: ../../../developer/services/admin-api.rst:352
+#: ../../../developer/services/admin-api.rst:353
+#: ../../../developer/services/admin-api.rst:359
+#: ../../../developer/services/admin-api.rst:365
+#: ../../../developer/services/admin-api.rst:366
+#: ../../../developer/services/admin-api.rst:372
+#: ../../../developer/services/admin-api.rst:376
+#: ../../../developer/services/admin-api.rst:377
+#: ../../../developer/services/admin-api.rst:383
+#: ../../../developer/services/admin-api.rst:390
+#: ../../../developer/services/admin-api.rst:397
+#: ../../../developer/services/admin-api.rst:403
+#: ../../../developer/services/admin-api.rst:404
+#: ../../../developer/services/admin-api.rst:409
+#: ../../../developer/services/admin-api.rst:410
+#: ../../../developer/services/admin-api.rst:416
+#: ../../../developer/services/admin-api.rst:423
+#: ../../../developer/services/admin-api.rst:429
+#: ../../../developer/services/admin-api.rst:434
+#: ../../../developer/services/admin-api.rst:435
+#: ../../../developer/services/admin-api.rst:440
+#: ../../../developer/services/admin-api.rst:453
+#: ../../../developer/services/admin-api.rst:471
+#: ../../../developer/services/admin-api.rst:477
+#: ../../../developer/services/admin-api.rst:483
+#: ../../../developer/services/admin-api.rst:496
+#: ../../../developer/services/admin-api.rst:500
+#: ../../../developer/services/admin-api.rst:501
+#: ../../../developer/services/admin-api.rst:507
+#: ../../../developer/services/admin-api.rst:514
+#: ../../../developer/services/admin-api.rst:519
+#: ../../../developer/services/admin-api.rst:525
+#: ../../../developer/services/admin-api.rst:532
+#: ../../../developer/services/admin-api.rst:538
+#: ../../../developer/services/admin-api.rst:544
+#: ../../../developer/services/admin-api.rst:550
+#: ../../../developer/services/admin-api.rst:555
+#: ../../../developer/services/admin-api.rst:556
+#: ../../../developer/services/admin-api.rst:561
+#: ../../../developer/services/admin-api.rst:569
+#: ../../../developer/services/admin-api.rst:573
+#: ../../../developer/services/admin-api.rst:574
+#: ../../../developer/services/admin-api.rst:579
+#: ../../../developer/services/admin-api.rst:580
+#: ../../../developer/services/admin-api.rst:581
+#: ../../../developer/services/admin-api.rst:585
+#: ../../../developer/services/admin-api.rst:586
+#: ../../../developer/services/admin-api.rst:587
+#: ../../../developer/services/admin-api.rst:591
+#: ../../../developer/services/admin-api.rst:592
+#: ../../../developer/services/admin-api.rst:593
+#: ../../../developer/services/admin-api.rst:597
+#: ../../../developer/services/admin-api.rst:598
+#: ../../../developer/services/admin-api.rst:599
+#: ../../../developer/services/admin-api.rst:603
+#: ../../../developer/services/admin-api.rst:604
+#: ../../../developer/services/admin-api.rst:605
+#: ../../../developer/services/admin-api.rst:610
+#: ../../../developer/services/admin-api.rst:611
+#: ../../../developer/services/admin-api.rst:616
+#: ../../../developer/services/admin-api.rst:622
+#: ../../../developer/services/admin-api.rst:623
+#: ../../../developer/services/admin-api.rst:627
+#: ../../../developer/services/admin-api.rst:628
+#: ../../../developer/services/admin-api.rst:633
+#: ../../../developer/services/admin-api.rst:634
+#: ../../../developer/services/admin-api.rst:968
+#: ../../../developer/services/admin-api.rst:971
+#: ../../../developer/services/admin-api.rst:974
+#: ../../../developer/services/admin-api.rst:977
+#: 9cd34825ceb149ff8282ddab0f529c35 66c995c6b0464fd68066c5a687cfacd1
+#: bf39d46e7d5d4c11a1a66fc5205551dc 8af14467d9ea47869a099e43e2a58cd8
+#: 74e25483cd1249048f0f4333ada2422b c47572035d064b6fa8bd2fc1f782732c
+#: b8b4f7dbc5924256aed1a1da29afd47a 705358abdf6645dfaba9b5ee4389a194
+#: 7e17e0f1722b4d56b6f46a3cd1bd075e e0c2a019508742d1a57100b75cf9c174
+#: 5bb7609bc1c34d319627a54e75fbeaea 931a3bb728464d2d84a7946469bc0f9d
+#: 5f8a47ca378f4d54aa52a5ceb1dadfed ed1491f9b1514108b960b6caaaa00955
+#: 4fec818fc5c04e3cab72bcc378352d8e 1e74bd42a10945dba5c9d2ef2325b74b
+#: bb14d4b5b51146ce9e8ca1d760533153 d4601d629b1a427bbb756646bb116a60
+#: 0070467411824f2a86c82606587f5632 ddf3a39cd8d04037b3686bd60ad639e1
+#: 32dfd4cd98744cbcbc9b9fd34ee3eb34 c8f0b29e5fb44340b27df3ccedf466df
+#: 981ef3d952744c9e8d457bcf5aad37fd 998ce9c600254fce820e3acf68f1e6d6
+#: 41f4a07681af44aaa126214ba54e0664 cf85ebda29b846c787b8b5ccb8c6395e
+#: 9cab2df87dce4633aaa99ac0dff70ff1 daa263bbae244dd294bbc4e42854b5f5
+#: 5100cff4f6744ce9a52218e86f9db4c9 47ff48c51ce54bc9bddce44f56207c42
+#: 5cb89b63955144998b27232b1926071b 13309561a2974bf69a18de0fccc10c0d
+#: bcc902b24e46441faf162f34266a57b8 699778cce2c043d98f7462bc663177ce
+#: 765a6105bffc4570829296b45367d10d b542d69e10814962b1e20fdde6e70a89
+#: 43f3cd1538c54bcf8b742d81e8ee7667 5124bcaf264c4ba7b3913d2a4d2702b9
+#: 2bfae354d04449bc8cc1fece3e011d25 4f3f7df46d364966968aaeb6882adc3f
+#: 6e393890f88b4db683f5f05c9fad3bdf 5d617cd2750643b0acc413bec2749893
+#: d402da69eddf4920bc1cbc826571ead3 1bb6bdc01c9e47e29752f5ce51b26cd6
+#: ba471126808e4047a817d527198e2cd3 c4ad04fa4cd9431da275943379ef0240
+#: bfc6faf992f4484cb20ea3ba451bf6f7 077e813c11ca43d48af46417a2ceafe4
+#: 91d5b64d949940f49a4bf1dd528277c1 156164d5508b46958292d9ad4d1c722f
+#: c02fcc7595d84ac8842b56ae1f16b60f e41a73c158a8475f9e1931673084158f
+#: b7c60d6054d64026b4197f0294632760 97aa545c233944449dc9080d405fce8e
+#: e0d81f9d51a5488d85924b221484a89c cd0a5cd948a0448bb091a258db0093b9
+#: 8a59600a56464a939c4a8791fbaa6d03 ffba31826f00401c9d8e637f0c117738
+#: be70c08aa13d4534a671ba7c970db42f 47fc49551ca34c3bad6111af6a0b5a7d
+#: e78d11d564c14309af125875e0a352ae 9e21c510405541f98e871b2ac646b2d9
+#: 1aa8e900b39340c5be09c542809cdd40 ad9ed49aee284ee88ae65deea3f2b6d0
+#: dfb2f49c892047258a7011364df0a32c bf6424defc874ae896c20192cda562d4
+#: 0df5c63f4e5b45cea851ec4219be9efc 67ae8a401cc045d7aa654dcbbe25e859
+#: c955ffcbeef541d1a4e484243a62138a a6b7b447ac2e49dda1bdbef1882d060e
+#: 6853cc6d69c7464b8969d22c79d2b330 5449a87c16c04036a1f39b4cf2153136
+#: c103ebccbf504e9e91244d79178bdd69 63e7ce965ded49c2bc755652c3d186ee
+#: 5ffb82cbea404fa0893fc4ea19cd0699 57e1e065007f4b8989a8ab9a561e1f09
+#: bdccf38ce3e14f5c9ffc680ca91fcea0 5c5e421c9ad747e0a6d09c9b95c54bdd
+#: a235e20624374f2290e53dcbc1ae82d9 33c114df189549448e2efba8916edfb9
+#: 8394334ceb5e41149f5d332bf4ef80a8 39977d3b25a74c59b1a05bc9191b49c6
+#: 29aff2fd6cdb4ff7b2a344ec453076a3 696b4be053134479af7c0fcd5198683e
+#: 9285c2544a6944a7b877d4e71b9051ac e3d1137181904d4eba7722224fe70f7a
+#: ddce24b63d6f47ef8c71b0b08e54a11b 474188d72187400d8d247df16e4b6e6b
+#: c5fcef12c4b24c8c9d9035c5c5c3cedb 06a3732b27664dc4bfa9cd10d8ff144e
+#: 03a3e02f672147bf8029d22a101bb4fe a14230750a8f447f836605e097cfbb4f
+#: c9bcc8aa8eb74ae4861166e0492d40a6 44c35e37e81c41559208674f4d04c314
+#: 89a64bf7a49b4c6194ce40ada8fc78a0 c7961d43639a44849dc5f80fdc88e9e8
+#: 579840642b654a5a8d766019b4590066 dc8370b1bd4e4de3b17cdfa3387a28fe
+#: 213c48f09cae42758c0bf88e42a168cb d855e1273cbe4bb6a1ea24e03038e005
+#: 4e40b7933acd4bea8e71a445c79175ad 639682b5d137471ea603626844d7fa74
+#: 3dda6152d2ba4d84b210a469f12c620a 4544416524a34664990136fb7678c244
+#: 36a519b27c83455eaad0cdff52f7fe87 06e984d02df04dfc9211a5fade603416
+#: db5dd7fa340c4056abacab2c65d845c3 68fd52cdc13c4b0fbab41795841f2d21
+#: 122723b71a0f474986f6a8dbf16edadf b0038378b1e343dbb3f27f5fa9f96614
+#: d837535b7a564913bcd3497042dc2fdf 59161f821cd44bd9a1f5abc4c3a23b28
+#: 0fd10744d8104e2da62fa416ddedd2da 67a8f9832d104af3b0d7c12ecbd625ea
+#: 0d68d2776f5c42beb3f3b14d712f0f1d fe2369694a784d06ac0798f4091f7713
+#: d516d46c26754c42b5a4a16be3e39637 1fa80393af1e4d15bdad486d0c871163
+#: f252644ce20d4b5ca19b7ed412509a61 44b782b97c2d4832ace265b7399594f0
+#: b86cdf00aacd4c81be5a2efbf3397880 893aa29ab9af4839ac2640c3b3680cff
+#: cefee160794c4ce4b1c901cac4761cc6 ef9015e3336f4cacae202b49168c7e90
+#: a9380ecd4cd449bd9e0560f495afe063 446dc086590c4e44ab9c1ce3018835d4
+#: 872e26754adc4841ae6b4cccd25ed61d 1b8bbb51e8d541a2926e13b37afca13b
+#: 41cacd660bb14597951d94c87d674726 46cee5a5a52648bf821e5bc77ed58eb9
+#: c068a25739fc4efb8bf835cdbd10fbba 2b581bc75cf04614abe8537275cb2c02
+#: b106b44707534741b4bfb9ab0851741c 69d1322f730d41f29e62782f58ce12c5
+#: 22e00a3abf744b8f86380108157ad546 afe622d669c6409182c11bd9d63cab09
+#: 179d88307088477395676122ddfd4932 0ff3b0bf9c1b4206b65fa364b2c07e06
+#: c1cad25b54a843d38297304cc7447ad2 0d5668755ed441c3b32e10265019a583
+msgid "`-`"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:77
+#: c0cdae27009b463c9dd29b6a55892f16
+msgid "``<class>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:79
+#: 2880a80e8fdc4ba1a0e83e2c5e34df27
+msgid "``admin.vm.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:80
+#: ../../../developer/services/admin-api.rst:626
+#: ../../../developer/services/admin-api.rst:632
+#: fd08105a07c842b88d56fdbf21c3200c fad390aa0f7e4ca6a3899c652c297ab3
+#: ae1c75e2b2ef42529edcc29629c38446
+msgid "``dom0|vm``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:83
+#: 259497307e5b4feb9716363d591d7c97
+msgid "``<name> class=<class> state=<state>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:85
+#: 97194f99890e4aecb88563a63768efd2
+msgid "``admin.vm.Create.<class>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:87
+#: ../../../developer/services/admin-api.rst:93
+#: ../../../developer/services/admin-api.rst:100
+#: 53979fd6596348cbae9958f9e6e06f6e 6f7c88d773604b8cb1f77b006aaa68bb
+#: 50e1bcd87d454d16ab99cdcc75fe9720
+msgid "``template``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0
+#: ../../../developer/services/admin-api.rst:88
+#: 8593bb6f7e044e6db3155a0c91dbea0e c77765c7144f49608c71be2474a0dfe6
+msgid "``name=<name> label=<label>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:91
+#: fff104b5c205400ab42381da08092e39
+msgid "``admin.vm.CreateInPool.<class>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 6509c13a17cd42bb9f67df661eec3185
+msgid "``pool=<pool> pool:<volume>=<pool>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 6f71e42e31704238834f35dd5ef0a7ce
+msgid "either use ``pool=`` to put all volumes there,"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 9146d4a362f94362a4fa1ad7f2c07eb0
+msgid ""
+"or ``pool:<volume>=`` for individual volumes - both forms are not allowed at "
+"the same time"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:99
+#: 07a0981d016f4ded88b61138b8b0ed44
+msgid "``admin.vm.CreateDisposable``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:103
+#: ../../../developer/services/admin-api.rst:971
+#: ../../../developer/services/admin-api.rst:974
+#: ../../../developer/services/admin-api.rst:977
+#: 6d7424eb2b1b43a1a32b3538c08e7f20 4a83d655c4bd40c397519c60628af76b
+#: eb285c4148d341dd9879f2d264e8626c c7a50dfd815341f4a28867fd85237be0
+msgid "name"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:104
+#: 08143e8cb826494b947933749a313fb3
+msgid ""
+"Create new DisposableVM, ``template`` is any AppVM with ``dispvm_allowed`` "
+"set to True, or ``dom0`` to use default defined in ``default_dispvm`` "
+"property of calling qube; qube created with this call will be automatically "
+"removed after its shutdown; the main difference from "
+"``admin.vm.Create.DispVM`` is automatic (random) name generation."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:105
+#: a113f2770d0d411cbb4fe2db0e2fe1ce
+msgid "``admin.vm.Remove``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:106
+#: ../../../developer/services/admin-api.rst:191
+#: ../../../developer/services/admin-api.rst:197
+#: ../../../developer/services/admin-api.rst:204
+#: ../../../developer/services/admin-api.rst:210
+#: ../../../developer/services/admin-api.rst:216
+#: ../../../developer/services/admin-api.rst:222
+#: ../../../developer/services/admin-api.rst:228
+#: ../../../developer/services/admin-api.rst:234
+#: ../../../developer/services/admin-api.rst:240
+#: ../../../developer/services/admin-api.rst:246
+#: ../../../developer/services/admin-api.rst:252
+#: ../../../developer/services/admin-api.rst:258
+#: ../../../developer/services/admin-api.rst:264
+#: ../../../developer/services/admin-api.rst:270
+#: ../../../developer/services/admin-api.rst:276
+#: ../../../developer/services/admin-api.rst:282
+#: ../../../developer/services/admin-api.rst:288
+#: ../../../developer/services/admin-api.rst:294
+#: ../../../developer/services/admin-api.rst:300
+#: ../../../developer/services/admin-api.rst:306
+#: ../../../developer/services/admin-api.rst:312
+#: ../../../developer/services/admin-api.rst:318
+#: ../../../developer/services/admin-api.rst:324
+#: ../../../developer/services/admin-api.rst:330
+#: ../../../developer/services/admin-api.rst:336
+#: ../../../developer/services/admin-api.rst:342
+#: ../../../developer/services/admin-api.rst:350
+#: ../../../developer/services/admin-api.rst:356
+#: ../../../developer/services/admin-api.rst:363
+#: ../../../developer/services/admin-api.rst:369
+#: ../../../developer/services/admin-api.rst:381
+#: ../../../developer/services/admin-api.rst:388
+#: ../../../developer/services/admin-api.rst:395
+#: ../../../developer/services/admin-api.rst:499
+#: ../../../developer/services/admin-api.rst:505
+#: ../../../developer/services/admin-api.rst:511
+#: ../../../developer/services/admin-api.rst:517
+#: ../../../developer/services/admin-api.rst:523
+#: ../../../developer/services/admin-api.rst:529
+#: ../../../developer/services/admin-api.rst:535
+#: ../../../developer/services/admin-api.rst:541
+#: ../../../developer/services/admin-api.rst:547
+#: ../../../developer/services/admin-api.rst:553
+#: ../../../developer/services/admin-api.rst:559
+#: ../../../developer/services/admin-api.rst:566
+#: ../../../developer/services/admin-api.rst:572
+#: ../../../developer/services/admin-api.rst:578
+#: ../../../developer/services/admin-api.rst:584
+#: ../../../developer/services/admin-api.rst:590
+#: ../../../developer/services/admin-api.rst:596
+#: ../../../developer/services/admin-api.rst:602
+#: 0ebb12962e6b41019e01b2776393d8f4 348027fe5dbd40ebba9b5bb7c65f2473
+#: 62ae7135edaf49b29a64b019b1913208 15731de05cd14e018cd94c48347d2d81
+#: b8bdb98762f44e26a31e1a6e8291e967 c9dd255ceace4b80a2d38952a5fc1afa
+#: f98084605fce4c0681c769c29894fad5 2ac49f35bd62445ca5a2621dba64ba80
+#: 3b1015cbbeca405f8a433a64f639e611 69498ca9d5fe4faea4cc6bb028275bce
+#: 58769926710c4dd8b5ceabd0f18377b7 62d7ef08f7df49369877e6d09c1eec35
+#: ffb4b809d5ae4684bd5c93f897c91371 495db3169a7a47c0a44549d6fe8a19b3
+#: fe499ada90124fabae0ca6b76fcf6a53 4884eddded4b42168d3d555adf799df3
+#: cf0a64670eb4429dba3d6e13162425cc 113de88aaab8468ca991e3508d7029bb
+#: 77897aa984004be9ba049158d127eb31 58a403319958463c9e5d39ab7f81978b
+#: f672431736a84fb5b129600cc1ad3dda c4200f5bd6d045d098a022adde566c39
+#: 62ca510e6ee34a4998959a1fd6841ca2 67aba8c8882f4ffc948d12e65bd9d9d9
+#: d8c67e4e28d44241895eb57d7958fcb6 68017f092ce74494afade8070a0c4b7e
+#: 8f69de9f69a946f0acc4a1d332ae8373 27410ad30ec549c4ba2d5528e7bee1ed
+#: 612c0983ec4f4690abadabca729d68e2 a3120a68470b4301b0d0c3a2119fb03b
+#: a63122f5f3444ac99edc529e502a83ba 85b82e7643514019b7f2aebf09ee34a0
+#: dc5bb25439174cb0a690e2803ece66f9 9daac722558b4c18ab8ee40565c60ae0
+#: a180f4e3f3db4156a39e2c1ba89c96be 38bbf68ca9104da79d2797ebefd5b843
+#: ca8ab384106e48f69d8e73fa4c3f93b6 30507608a6bf40158ad204338173f41d
+#: 9f2f3c42f2e9445885aa6199b6ebfa0e 1bc5ae178f2b48ba84dc47705612f481
+#: 595479ea4c8f4464a62d5005f02ca89e adc2cf6a3cdc4c6794ecb0c365c71f64
+#: e52f7a5e6228448f84afedcc3a4604a8 95cb826b73044c038e224e8ad669bcd2
+#: 10090ad8d72a4b71864e5d30c7b8ea97 7d6e4f65dfb642bda5f71e5f84295f85
+#: 6d07d32b434a49fd9a0c7f89dab69b44 843666366e7b4d6282d892fce3b1d6be
+#: 4174b0f332e44eb09addb8443ee4232c d5ce8b72830a46c087b1a77025ec9510
+#: f4a50e948fb74615a74c21caf7b02763 f32c9a3c4d854b258b27b8bdd1ec5314
+msgid "``vm``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:111
+#: a426bfeb97314d9898f0cb4568aa8ca0
+msgid "``admin.label.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:115
+#: ../../../developer/services/admin-api.rst:145
+#: ../../../developer/services/admin-api.rst:194
+#: c3935652ca6440b8b8652e4b6855d600 52da94bf615e4fdc94c32b96023f3321
+#: af57984ab01d429f8592a7c09e534a39
+msgid "``<property>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:117
+#: 43064a763dc44838acd2874627636a13
+msgid "``admin.label.Create``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:119
+#: ../../../developer/services/admin-api.rst:125
+#: ../../../developer/services/admin-api.rst:131
+#: ../../../developer/services/admin-api.rst:137
+#: f542402dfc6340aa9b05c8c0268ebc29 f516fc58e6b54b5eb18ff15bb10c1158
+#: 9a0d1fc710b24f8ead15930c547c2a57 a8b0d80af4b9457593a3ba9f67bb8657
+msgid "``label``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:120
+#: ../../../developer/services/admin-api.rst:127
+#: c6d304d3fdbb43de902bf03f36ebf846 d470dbd6915946f08b8e0640a3d9f8b0
+msgid "``0xRRGGBB``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:123
+#: 4e6fd239c97444889d4a856a55b9d40f
+msgid "``admin.label.Get``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:129
+#: 9dcf9433080d4248a7b6cd44842758d9
+msgid "``admin.label.Index``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:133
+#: 678618c574384b4ab9b34303239df1dc
+msgid "``<label-index>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:135
+#: 26e1b333983640bdbde4028d6d2e46f0
+msgid "``admin.label.Remove``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:141
+#: 8bca6bc752ec4ce29e5260e8be1ea085
+msgid "``admin.property.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:147
+#: 68d992c315e14d8985410c39fd1ff970
+msgid "``admin.property.Get``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:149
+#: ../../../developer/services/admin-api.rst:162
+#: ../../../developer/services/admin-api.rst:168
+#: ../../../developer/services/admin-api.rst:174
+#: ../../../developer/services/admin-api.rst:180
+#: ../../../developer/services/admin-api.rst:186
+#: ../../../developer/services/admin-api.rst:198
+#: ../../../developer/services/admin-api.rst:211
+#: ../../../developer/services/admin-api.rst:217
+#: ../../../developer/services/admin-api.rst:223
+#: ../../../developer/services/admin-api.rst:229
+#: ../../../developer/services/admin-api.rst:235
+#: d4179fd1481d439491e7fd51ba8d50ea 43c485579c1c481f958bd305870c0391
+#: 87811527d6e344b3994a16191b81b08f 6ba4be700095499482c3f3ff185be0df
+#: 25ed0b0ea4b84c909aafba5767f0a955 c23a463167fc443da9c9a34a381528f9
+#: 94a81cf8c15b45a3aa52b5a301756654 544ec242ba49446fbd4359519ca75710
+#: adeca1ae55454a83a4bd4cfe9c6b9326 f584165911f646cfa82c720bb3c4bfca
+#: 3d4062cc009549fca49d4c7a8a4cf481 315632fbefca4073a310d8595fb7564c
+msgid "``property``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 d45201835d824ecaacc3cb88260d1ca6
+#: ffdf8009107c46fcaa450112aed4a6f6
+msgid "``default={True|False}``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0
+#: ../../../developer/services/admin-api.rst:164
+#: 981d3dd6b9db4945b3813b8b14358a84 9d0ee50b67384295988e5cf07e57125f
+#: fad4b3ae55244b5a884c94d524bf6efb
+msgid "``type={str|int|bool|vm|label|list} <value>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:153
+#: ../../../developer/services/admin-api.rst:165
+#: a64a1b4243204d97b787e8ea66b5c7a4 a63dba0ab2d54ac19bebd1e339c1ac6d
+msgid ""
+"Type ``list`` is added in R4.1. Values are of type ``str`` and each entry is "
+"suffixed with newline character."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:154
+#: b6006f20239549a2a90010748a04f3c0
+msgid "``admin.property.GetAll``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:158
+#: ../../../developer/services/admin-api.rst:207
+#: 52b2bc4d70ae429db9583b8db4537293 32fdffe36a5c4f328af0bcca2b0da456
+msgid "``<property-name> <full-value-as-in-property.Get>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:159
+#: ../../../developer/services/admin-api.rst:208
+#: 06ca5e75f317465892e841409d9caeb2 4b391ac74daa420cb8068424c89ba701
+msgid ""
+"Get all the properties in one call. Each property is returned on a separate "
+"line and use the same value encoding as property.Get method, with an "
+"exception that newlines are encoded as literal ``\\n`` and literal ``\\`` "
+"are encoded as ``\\\\``."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:160
+#: 114ab016d1fc434b96ae846163402625
+msgid "``admin.property.GetDefault``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:166
+#: e3d52a7fd8954a4c9d6522a5b0834187
+msgid "``admin.property.Help``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:170
+#: ../../../developer/services/admin-api.rst:219
+#: aa4b6136f1464827a5ee941e8992b3e1 934110f6b01243b29d9e6be8dd8b534a
+msgid "``help``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:172
+#: dac05b93b64a4c0294633678a426ba4b
+msgid "``admin.property.HelpRst``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:176
+#: ../../../developer/services/admin-api.rst:225
+#: 5e047a77d9604fb18323675409a6ab13 c5900e8f95fc4a729267c1b229c1a702
+msgid "``help.rst``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:178
+#: 40baf65c3c684c99987f8057520e5852
+msgid "``admin.property.Reset``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:184
+#: 36118811b536457ab487ce987292da28
+msgid "``admin.property.Set``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:187
+#: ../../../developer/services/admin-api.rst:236
+#: ../../../developer/services/admin-api.rst:249
+#: ../../../developer/services/admin-api.rst:255
+#: ../../../developer/services/admin-api.rst:261
+#: ../../../developer/services/admin-api.rst:267
+#: ../../../developer/services/admin-api.rst:273
+#: ../../../developer/services/admin-api.rst:284
+#: ../../../developer/services/admin-api.rst:513
+#: e2e8028cfd5e4bf492d074591711aea9 ab23d60027cb4e978153498b3dd37581
+#: cfabbb34b2ed420298e5c213916cfd6f 63e9bef2ba424976ac190503a1e5e843
+#: 1f4e32b3d2d54bdc80fad8b960f16a9a 542fac977f1e47c19be3c3d5674641b4
+#: a7aed3762a6749a9ae664506ed9c260b e1741f293dc9458da99d584901597ede
+#: 912a9c05ccba4ce68fe984eb0b30f87b
+msgid "value"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:190
+#: 1ce9f375b77f436280407aa6554a8cd8
+msgid "``admin.vm.property.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:196
+#: e7da51ebda774f24ad8843b3acc20b53
+msgid "``admin.vm.property.Get``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:202
+#: 1f366f0de4e94c0599a8ca6dd02354b2
+msgid ""
+"Type ``list`` is added in R4.1. Each list entry is suffixed with a newline "
+"character."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:203
+#: c6877cdd9c8a40bfa8a6449b03c6db19
+msgid "``admin.vm.property.GetAll``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:209
+#: ea4d389a212b4fd6b75c95807a136f49
+msgid "``admin.vm.property.GetDefault``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:213
+#: 506d4b123660489cab753d63f76b59c0
+msgid "``type={str|int|bool|vm|label|type} <value>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:214
+#: b77d2b3303ff4deea4b711f75902ce87
+msgid ""
+"Type ``list`` is added in R4.1. Each list entry is suffixed with a newline "
+"character"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:215
+#: 6300bd0af4414f87abb103a4388b2009
+msgid "``admin.vm.property.Help``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:221
+#: 0504fcfd4b0c4ced8ee46901c6023ee5
+msgid "``admin.vm.property.HelpRst``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:227
+#: 500ea1270ec54c499da85546b29f67f3
+msgid "``admin.vm.property.Reset``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:233
+#: ef176307b6344b598903e94f04872a1e
+msgid "``admin.vm.property.Set``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:239
+#: 9a4bdb65f39c48a399bc4e7cd9172c1e
+msgid "``admin.vm.feature.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:243
+#: ca42608f8f554cd7a7e0889f23073c98
+msgid "``<feature>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:245
+#: 36a6a32ac7514270ba5cd8298794bf20
+msgid "``admin.vm.feature.Get``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:247
+#: ../../../developer/services/admin-api.rst:253
+#: ../../../developer/services/admin-api.rst:259
+#: ../../../developer/services/admin-api.rst:265
+#: ../../../developer/services/admin-api.rst:271
+#: ../../../developer/services/admin-api.rst:277
+#: ../../../developer/services/admin-api.rst:283
+#: e3c886673b824bba9ab9634b5ae54a4a c8adc0c40795426daee1d3a4c9ba289d
+#: 4b9693c2d71a4b8da5d95de1831bda8c bf2036d6a6ec42169166309c27942a86
+#: 91ff732cd7304110960263c71dae1482 7de6366ebe5c4969b973414c9e62994d
+#: 01d2c6e154ea4555935eb5b7fc6acf7f
+msgid "``feature``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:251
+#: 8bb3ce411bff41ba83310b0f1f579164
+msgid "``admin.vm.feature.CheckWithTemplate``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:257
+#: cdceb4220c324f199363a10a81cfe779
+msgid "``admin.vm.feature.CheckWithNetvm``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:263
+#: 10a782e13bf445aa81affe473ac1e398
+msgid "``admin.vm.feature.CheckWithAdminVM``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:269
+#: b7e538a375604959a9ab53b5bfc31bc8
+msgid "``admin.vm.feature.CheckWithTemplateAndAdminVM``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:275
+#: bf23485367bc41dcbc8932ead1dd93e7
+msgid "``admin.vm.feature.Remove``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:281
+#: f50feec1c649476193540883d09b98d9
+msgid "``admin.vm.feature.Set``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:287
+#: f148c7d4a042444b83cacce738af96c2
+msgid "``admin.vm.notes.Get``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:291
+#: ../../../developer/services/admin-api.rst:296
+#: 83c1b39366224d51afcbeca966aa63db 6fdcc3a808d54eae810e74ad5088bd7b
+msgid "notes"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:293
+#: 9b17b569f6b84e959565b71d38cde125
+msgid "``admin.vm.notes.Set``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:299
+#: 66a55f1e9b3e41918ed0bcad83d8129d
+msgid "``admin.vm.tag.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:303
+#: 4fd1dc85b4dc443492d212988940c31c
+msgid "``<tag>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:305
+#: 443c49f2a5d24a9eaf4e6985b80e3593
+msgid "``admin.vm.tag.Get``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:307
+#: ../../../developer/services/admin-api.rst:313
+#: ../../../developer/services/admin-api.rst:319
+#: dc9c18366b7e442b98b061f0ab7afff8 f0857890d3ee415f9c43b86821b36820
+#: d7247298e3fa477992f4ef2feff315f2
+msgid "``tag``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:309
+#: 00eaf51940684cd68ec411fc325a9452
+msgid "``0`` or ``1``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:310
+#: a93624b32c694e4aabfad53b3180cf92
+msgid "retcode?"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:311
+#: b4ac9b00a8e44931b3262b666c2ddf54
+msgid "``admin.vm.tag.Remove``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:317
+#: a59f0d1d6659434b945045f9e1613801
+msgid "``admin.vm.tag.Set``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:323
+#: 5af6dc46e3d94d0f8196981fceaafe61
+msgid "``admin.vm.firewall.Get``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:327
+#: ../../../developer/services/admin-api.rst:332
+#: 7cd9ddd1342b43ea86b4cdbecae48b47 a121eebe28314f2fafead49203d43ab1
+msgid "``<rule>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:328
+#: ea58abaf68c54a1eb31b3a9583eb2395
+msgid ""
+"rules syntax as in :ref:`firewall interface <developer/debugging/vm-"
+"interface:firewall rules in 4.x>` with addition of ``expire=`` and "
+"``comment=`` options; ``comment=`` (if present) must be the last option"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:329
+#: 0250c018e2ef44d7927cfca16af50523
+msgid "``admin.vm.firewall.Set``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:334
+#: 8b36ead6521f4ea699a87211b79a1268
+msgid "set firewall rules, see ``admin.vm.firewall.Get`` for syntax"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:335
+#: a7398de07c8644cba9d992959959035f
+msgid "``admin.vm.firewall.Reload``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:340
+#: 26f4dae957fe4c83af24d2dd57fc3504
+msgid "force reload firewall without changing any rule"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:341
+#: 77151b1906a64d79a328985fca4b236f
+msgid "``admin.vm.device.<class>.Attach``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:343
+#: ../../../developer/services/admin-api.rst:351
+#: ../../../developer/services/admin-api.rst:357
+#: ../../../developer/services/admin-api.rst:364
+#: ../../../developer/services/admin-api.rst:370
+#: 9f8837dc5c80475089c5ca2c1f4d5b7b 4b42e069e7f146faafd4ca6cdb9d26f9
+#: c3f257e6b3b14735b23c63a36cae940c 0f664ea6902046af8858decce8dfe612
+#: 28fb9d479dee463f892ba641ffebf6cb
+msgid "``device``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:344
+#: ../../../developer/services/admin-api.rst:358
+#: 11e013901a0a4304a73901c1a36c5466 d75ebbaa84224c22a2440d8746f2daeb
+msgid "assignment-serialization"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0
+#: ../../../developer/services/admin-api.rst:354
+#: ../../../developer/services/admin-api.rst:367
+#: ../../../developer/services/admin-api.rst:373
+#: 45bba70f9f944f9aa6845970bcf32d32 4eed59a571ca41ccb51685596e59715d
+#: 00b623c4ada240bd93575f8d1f45d14f b4feebec48ee4286a369f791466e61f9
+#: 4bb6b7063e6f49928302494ecb7d4ba2
+msgid "``device`` is in form ``<backend-name>+<device-ident>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 854ec6552a02490eaf7554d62d64ac4a
+msgid "optional options given in ``key=value`` format, separated with spaces;"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 7dfc393afd8745a9b21fd086bd25b484
+msgid ""
+"options can include ``persistent=True`` to \"persistently\" attach the "
+"device (default is temporary)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:349
+#: 3a9a48b637564093b8d3b537e7073cd8
+msgid "``admin.vm.device.<class>.Detach``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:355
+#: 92ad8fe553f14a9aa3b15d39f1eb9fd4
+msgid "``admin.vm.device.<class>.Assign``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 de9c4e8a04a04f48b968aad7428faaa7
+#: f87790bdf4904e9c9c2143efb75418b4 7d91fdf1abc24f0cad27c0cd73073914
+msgid ""
+"``assignment-serialization`` is specified in the section Device "
+"Serialization."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:362
+#: d5e10a63c10a4086bd567aeba7907af6
+msgid "``admin.vm.device.<class>.Unassign``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:368
+#: 2234bd0195ff430d840012ff944d6e2e
+msgid "``admin.vm.device.<class>.Set.required``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:371
+#: 43441fb432e64285806b7ebebcc06b81
+msgid "``True|False``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:374
+#: 1654e4a2027c4000885cb2929077d388
+msgid "``admin.deviceclass.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:378
+#: 50b0da46b7cc4e2492021037c8f14450
+msgid "``<deviceclass>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:380
+#: 9e6b04d6cde44de281625130c79fcc05
+msgid "``admin.vm.device.<class>.Available``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:382
+#: ../../../developer/services/admin-api.rst:389
+#: ../../../developer/services/admin-api.rst:396
+#: cdebba16fbde4bbe9dd73d57c35f3347 dea084de34f64346b4dea2ec405bab0e
+#: 5fff2405b41e4145aa93a8ed29f45349
+msgid "``device-ident``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:384
+#: 833b91ddd7bb486b9f40f549400cdacf
+msgid "``<device-ident> <device-serialization>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 806c41b4ffe34efaa0227c6c1dca4db0
+#: 5590dcbecec44755b17a3412ab1e429d 8552c9e5a76441bd9d701c4055e8e852
+msgid ""
+"optional service argument may be used to get info about a single device,"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 4a7b63a9b97248f2822c9be9bfd5317b
+msgid ""
+"``device-serialization`` is specified in the section Device Serialization."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:387
+#: 9d7df24f08414a72b4f3278bde16d6ff
+msgid "``admin.vm.device.<class>.Assigned``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:391
+#: ../../../developer/services/admin-api.rst:398
+#: 995d59d128b149cf9810af43f7705c1f ae757ae822454d0bac3530b4b7be2c4f
+msgid "``<device-ident> <assignment-serialization>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:394
+#: a789cafab902453a82031575a5583a30
+msgid "``admin.vm.device.<class>.Attached``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:401
+#: ac18b60e596b48adb33eb4a19a36f767
+msgid "``admin.pool.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:405
+#: d7a69a1bf1fd45fdaa7bcd21abea1a6b
+msgid "``<pool>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:407
+#: 1d51ff36807b4e1287b69c85b3aab060
+msgid "``admin.pool.ListDrivers``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:411
+#: 47235e0e0dbf4bb7aac96c10db8a0b7f
+msgid "``<pool-driver> <property> ...\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:412
+#: 738d0cf1a0b343f294e1fd61e8ec4248
+msgid "Properties allowed in ``admin.pool.Add``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:413
+#: 75a706d65d984df5b313e305eb6695d1
+msgid "``admin.pool.Info``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:415
+#: ../../../developer/services/admin-api.rst:427
+#: ../../../developer/services/admin-api.rst:433
+#: ../../../developer/services/admin-api.rst:439
+#: ../../../developer/services/admin-api.rst:445
+#: ../../../developer/services/admin-api.rst:451
+#: ../../../developer/services/admin-api.rst:457
+#: ../../../developer/services/admin-api.rst:463
+#: ../../../developer/services/admin-api.rst:469
+#: ../../../developer/services/admin-api.rst:475
+#: ../../../developer/services/admin-api.rst:481
+#: ../../../developer/services/admin-api.rst:487
+#: ../../../developer/services/admin-api.rst:494
+#: ../../../developer/services/admin-api.rst:641
+#: 5d5630404e4c49fdb6913032ce988ebc 33bb99233de54ad8a1396ede531163da
+#: 067a92d908b34473a75dfc80ed56c401 43c02c4e3fe6455ea3fff70a80064205
+#: 350d6f7e99ed4cf6856d2262526de21d e39ed56321994245ab49d145a67089ba
+#: 99548757464d43c68a682512feed3bf8 07979bc5072c4751a0b4ef5df98434e6
+#: 445fdc226907429f969442204176b8e9 25f7bf5698e74a13bbd0eda6523c08a0
+#: 911f6492b7ef4c8aa6138b36b6daa7a8 305580b72afe43249dd2bebc9844f064
+#: 212fb1d63a4a4bb28aa939dfac2fff37 adc15114ca66489789fead02803b4484
+msgid "``pool``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:417
+#: ../../../developer/services/admin-api.rst:422
+#: ../../../developer/services/admin-api.rst:447
+#: ../../../developer/services/admin-api.rst:508
+#: 446a036e14954a5e9f389981f1d43e0e c2b4155303e04ea5a13657acfa57f57f
+#: c3ef59c42b5c4d45a9607afa077db035 996fe3a1973f4730810737c3ea5e73b8
+msgid "``<property>=<value>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:419
+#: 1b07c6ec278a4b4a831aba3540114bc5
+msgid "``admin.pool.Add``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:421
+#: 266b5720fb4e484786f84aa0f1d3c0a2
+msgid "``driver``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:425
+#: 5cdd97e8a6d6461692b519374d45a955
+msgid "``admin.pool.Set.revisions_to_keep``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:428
+#: bd9a960d69e946ba8b4916c42e487090
+msgid "``<value>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:431
+#: 4719d8e3751d4bec9b50627fa2f533cc
+msgid "``admin.pool.Remove``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:437
+#: 07cb55473d114a3fa75a9b83f7d23faa
+msgid "``admin.pool.volume.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:441
+#: 41829dd1210a48b7bd0710a91870ff3d
+msgid "volume id"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:443
+#: 10e98dec99af4722960b29dd14a872bb
+msgid "``admin.pool.volume.Info``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:446
+#: ../../../developer/services/admin-api.rst:458
+#: ../../../developer/services/admin-api.rst:464
+#: ../../../developer/services/admin-api.rst:488
+#: 44f20786cbb3401680ae3185dc2beba0 4f97b1965ff64da8acbf2f04a7af7b85
+#: bee4416a7e434ab786352f0c21ab832e eb837a61942246f4939858e9144ba644
+msgid "vid"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:449
+#: c86c8ee638954047acf3a47e514d307d
+msgid "``admin.pool.volume.Set.revisions_to_keep``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:452
+#: cb57ea1d18fd4c32b43887ea45da468e
+msgid "``<vid> <value>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:455
+#: 8aeafce7abf64ac59cad8470f5b9e1d2
+msgid "``admin.pool.volume.ListSnapshots``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:459
+#: 93cc61bcf6534a94be0558bb5c23a9df
+msgid "``<snapshot>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:461
+#: 9d175eed905a4e0ebc10da8be51eaff1
+msgid "``admin.pool.volume.Snapshot``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:465
+#: ../../../developer/services/admin-api.rst:520
+#: ../../../developer/services/admin-api.rst:526
+#: ../../../developer/services/admin-api.rst:531
+#: 51df8670329c49d1b204c0a338811d39 a1003ea75a774774b6ee6668b3e6e3ff
+#: 29fbe4c365eb413bb0c75ddb765506a6 8c2ed148d6584e458892b2c6173c21e4
+msgid "snapshot"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:467
+#: 5758d6e10d69466c84cb8a8513a11e65
+msgid "``admin.pool.volume.Revert``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:470
+#: d2c2d90f54de4abaa6a266f55dd45f74
+msgid "``<vid> <snapshot>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:473
+#: bd8d838736f143b7a226d693548e7ff0
+msgid "``admin.pool.volume.Resize``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:476
+#: 97eb9211ba91476ca78abf3b1aa2bcf2
+msgid "``<vid> <size_in_bytes>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:479
+#: 471580de01494304a6a18eb4f2882920
+msgid "``admin.pool.volume.Import``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:482
+#: a796b2997fb54de3bf5647cb43dddaaa
+msgid "``<vid>\\n<raw volume data>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:485
+#: 8f06f6d5974d453cbf46f0f81efe34b8
+msgid "``admin.pool.volume.CloneFrom``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:489
+#: 076f593bc9d44131b5f92b5328257c05
+msgid "token, to be used in ``admin.pool.volume.CloneTo``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 258a3d74dfdd4f2b8eb2691952d691ca
+msgid "obtain a token to copy volume ``vid`` in ``pool``;"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 f016436f8eaf4078a5b3382da10b9139
+msgid ""
+"the token is one time use only, it's invalidated by "
+"``admin.pool.volume.CloneTo``, even if the operation fails"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:492
+#: 75905c45600044a3b80c39a9a348a5fc
+msgid "``admin.pool.volume.CloneTo``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:495
+#: a00d247411b54fb28b00c49136a098ce
+msgid "``<vid> <token>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:497
+#: 346ee45cd7924b51ae21756e42583928
+msgid "copy volume pointed by a token to volume ``vid`` in ``pool``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:498
+#: d0d7379c64b64daaac18fda3646ec8f5
+msgid "``admin.vm.volume.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:502
+#: 6608e7e0c6274f189f4480aa3c3c7de0
+msgid "``<volume>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:503
+#: 9e15383537654b13a30ab4b843eedbcd
+msgid ""
+"``<volume>`` is per-VM volume name (``root``, ``private``, etc), ``<vid>`` "
+"is pool-unique volume id"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:504
+#: ca67e06dfac04f6bab5eb14f7c38f9aa
+msgid "``admin.vm.volume.Info``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:506
+#: ../../../developer/services/admin-api.rst:512
+#: ../../../developer/services/admin-api.rst:518
+#: ../../../developer/services/admin-api.rst:524
+#: ../../../developer/services/admin-api.rst:530
+#: ../../../developer/services/admin-api.rst:536
+#: ../../../developer/services/admin-api.rst:542
+#: ../../../developer/services/admin-api.rst:548
+#: ../../../developer/services/admin-api.rst:554
+#: ../../../developer/services/admin-api.rst:560
+#: ../../../developer/services/admin-api.rst:567
+#: 654c974c006244fcac3ceee07fd84e86 2e20abda64e641428a0a305f4eb49b2f
+#: 0593f057fb4c47a2ae6132fc5764ad66 8e7ac8d1e9b3462285ee10378fdb4c05
+#: 000eceaa65204c889112303be4b3d19b 5b4952248e724f9ebcf95cc274720cae
+#: 1cceefc8c8074c228e2153487e6e8815 783890e72ba64a4bb1df84d7b9d0f2c7
+#: df79e8eaf9ff4baea4506141c45e9924 25fbf02b227a4a79a4b551f0951fc386
+#: 380b77a802004803b5914373ed1e50a0
+msgid "``volume``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:510
+#: 22f9ce7a6c10476e8c7c734f17b0c7a2
+msgid "``admin.vm.volume.Set.revisions_to_keep``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:516
+#: 36222cca56a34da58cfe771ac1c7791b
+msgid "``admin.vm.volume.ListSnapshots``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:521
+#: c8f002cfbf92465f8b42b87420758615
+msgid "duplicate of ``admin.pool.volume.``, but with other call params"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:522
+#: 3628c03955ac44a2b4747f773734c007
+msgid "``admin.vm.volume.Snapshot``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:527
+#: ../../../developer/services/admin-api.rst:533
+#: ../../../developer/services/admin-api.rst:539
+#: ../../../developer/services/admin-api.rst:545
+#: 2fc625604584434c9811de89ff1abd4f ae1a66f118e847ada71a1ffa9ab1894c
+#: 2c27c00f85ba4393a89e9ce81f6551da 6928f21fdccf4f7b930a3a8c9a8da615
+msgid "id."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:528
+#: 31bc1f05624c4f5fbedc86515005320c
+msgid "``admin.vm.volume.Revert``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:534
+#: 7ba2d840ef71455295da36a249fdafe0
+msgid "``admin.vm.volume.Resize``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:537
+#: 35bf70855a2b49b58eb6b1c7acbb1880
+msgid "size_in_bytes"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:540
+#: 4e6928cc17da46769432e8be3a349abc
+msgid "``admin.vm.volume.Import``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:543
+#: 2b3290f9f90a49369f5960d2d6744aca
+msgid "raw volume data"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:546
+#: d044a4199ec14ec4955f6436e5dcc7c8
+msgid "``admin.vm.volume.ImportWithSize``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:549
+#: 4e019292e68c480cb9a912a63c53afd8
+msgid "``<size_in_bytes>\\n<raw volume data>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:551
+#: 9ccd5cccec044d42ba84aa6ebf616ce0
+msgid ""
+"new version of ``admin.vm.volume.Import``, allows new volume to be different "
+"size"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:552
+#: 028d342fe0084f32a3ccf7bc64bc1055
+msgid "``admin.vm.volume.Clear``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:557
+#: 4ef188cf29774be98d15a5044e2de3e0
+msgid "clear contents of volume"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:558
+#: 779a8e11a2ca439d8f00454e8c12fc77
+msgid "``admin.vm.volume.CloneFrom``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:562
+#: 732f454c047c4f66a7f5e476f1773ea5
+msgid "token, to be used in ``admin.vm.volume.CloneTo``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 18f5ecc5819a4469ad6a79420a93680b
+msgid "obtain a token to copy ``volume`` of ``vm``;"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:0 97c010ae690d484ab00352ebb26437ae
+msgid ""
+"the token is one time use only, it's invalidated by "
+"``admin.vm.volume.CloneTo``, even if the operation fails"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:565
+#: 0a4c7f9e75e340358c3b2c80c7de0f59
+msgid "``admin.vm.volume.CloneTo``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:568
+#: d7c6e8d10699491a80a2e029ba11e969
+msgid "token, obtained with ``admin.vm.volume.CloneFrom``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:570
+#: 0b76407cfe7d4e65b2df16a6379f52ad
+msgid "copy volume pointed by a token to ``volume`` of ``vm``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:571
+#: 4952025acb8f4051a1408bed471f860b
+msgid "``admin.vm.CurrentState``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:575
+#: 162b10ea8f764118b7f51d84a9368378
+msgid "``<state-property>=<value>\\n``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:576
+#: 8a6c835dba144ed8b7bd936aa50c2649
+msgid ""
+"state properties: ``power_state``, ``mem``, ``mem_static_max``, ``cputime``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:577
+#: bcea6398641841bd83c7f0fdb44bda7c
+msgid "``admin.vm.Start``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:583
+#: 9adf31a3f81841c598daf0af28e41f70
+msgid "``admin.vm.Shutdown``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:589
+#: c6f17224453c4acdaafdf942f522a0a0
+msgid "``admin.vm.Pause``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:595
+#: 792a0aaf9d0340f8af5c96cbded1fe2a
+msgid "``admin.vm.Unpause``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:601
+#: 0b684de7cd91486c85b30c0835690267
+msgid "``admin.vm.Kill``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:607
+#: 37654c1b4f02489e82aa5461919749fd
+msgid "``admin.backup.Execute``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:609
+#: ../../../developer/services/admin-api.rst:615
+#: ../../../developer/services/admin-api.rst:621
+#: 5b6513cbc1a64965b838180f13a83dbe 63e8e039c4ed4493847ed12c059f3cd6
+#: 9c3984a21656455b9984e946cae50dd8
+msgid "``config id``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:612
+#: f99806a5428c4b7e98ed026ab539acfb
+msgid ""
+"config in ``/etc/qubes/backup/<id>.conf``, only one backup operation of "
+"given ``config id`` can be running at once"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:613
+#: 205e9155cef3495ca919f90f801252e7
+msgid "``admin.backup.Info``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:617
+#: 0c3730d05fde4f068e8df254950a681f
+msgid "backup info"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:618
+#: 9cc42301ec084bfcb928f9eded20a930
+msgid "info what would be included in the backup"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:619
+#: 1d015b64367f4ba98cd3e76c0db094ca
+msgid "``admin.backup.Cancel``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:624
+#: 9f20a6158f8b4f3285a9b79dfa2d0c18
+msgid "cancel running backup operation"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:625
+#: 50c4552334c049d9a83597b6476f20da
+msgid "``admin.Events``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:629
+#: 2bea0ad6748a4da094ca59d0b643148c
+msgid "events"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:631
+#: 06fe94d132884a32ad8a455bf5f10df7
+msgid "``admin.vm.Stats``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:635
+#: 621f2ed1ec8e44d59da5e676a0f3f6c3
+msgid "``vm-stats`` events, see below"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:636
+#: 275ed147a19e490a85e033a5f958c095
+msgid "emit qube statistics (CPU, memory usage) in form of events"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:639
+#: ac16b660aefb4f2d9260611b568b3fbf
+msgid "Volume properties:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:642
+#: 5620188dba674d6083fd2a6673fa9dc5
+msgid "``vid``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:643
+#: 5b189d15f9604aa48cb5fa40c9568b09
+msgid "``size``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:644
+#: 9c9a56c593994af485579a144b9f6b56
+msgid "``usage``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:645
+#: be3708b591cc4ccdb07d7103588b0043
+msgid "``rw``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:646
+#: 0aa2f6dd0491403d88d7692d0d1aaf4b
+msgid "``source``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:647
+#: 97f3c3d72c8f40ae94e0fb74e9206aec
+msgid "``save_on_stop``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:648
+#: f7356e9b1d454b4ea408aaac2f6c1487
+msgid "``snap_on_start``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:649
+#: 38dd292e5a2f404da956eb46ae392ffb
+msgid "``revisions_to_keep``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:650
+#: 72872a9934f640f09a6d379104e7affa
+msgid "``is_outdated``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:652
+#: 76d79695bf404c5d8995457e2bd99306
+msgid ""
+"Method ``admin.vm.Stats`` returns ``vm-stats`` events every "
+"``stats_interval`` seconds, for every running VM. Clients must not expect "
+"parameters in any order nor that this is list set in stone. Therefore, when "
+"using Python, join the parameters in ``**kwargs`` and pop/get them to use "
+"it. Parameters of ``vm-stats`` events:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:654
+#: f68e2e60e01544c88b07c7d8372a0357
+msgid "Available keys:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:656
+#: 3d2ee39904fa4ce091275a1ea9a46963
+msgid "``memory_assigned_usable``:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:657
+#: ../../../developer/services/admin-api.rst:665
+#: ../../../developer/services/admin-api.rst:673
+#: ../../../developer/services/admin-api.rst:683
+#: 346739b5030c4ec7bc01e496929bcf79 0fee8afb55f14a609d2cd5d660130ebf
+#: 3b218984ec0041798a671213dc4934b8 5dc141598ba44c409b402d53a8e7a2fd
+msgid "Type: ``int``, unit: ``KiB``."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:658
+#: a503c2fcc7d540e0a979a3e6bf765853
+msgid ""
+"Description: Amount of memory assigned to a qube available to use. A qube "
+"cannot use more memory than this this value. On memory balanced qubes, this "
+"value is volatile and controlled by qmemman."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:661
+#: 99611bbd7a804ec4bca239342c85916e
+msgid ""
+"Usage: This value should only be considered per qube. This value should be "
+"compared with ``memory_with_swap_used``, to reflect how much memory the qube "
+"is using from what it has."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:664
+#: f081462ca20d46bf9aa0338ed4b4aa9d
+msgid "``memory_assigned_total``:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:666
+#: ea34ab8357b14506b2ef51c9c81ca09e
+msgid ""
+"Description: Amount of memory assigned to a qube in total, this includes "
+"``memory_assigned_usable``, plus overhead of videoram and whatever else the "
+"hypervisor considers, such as memory assigned to device model stub domains."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:670
+#: c422c644908840a6a49fdffcf3c36aaa
+msgid ""
+"Usage: Summing the value of this key from all domains should reflect the "
+"total amount of memory allocated to all qubes."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:672
+#: 5ff2920d7dc74c08923b56854f36de66
+msgid "``memory_with_swap_used``:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:674
+#: 0199705e7dc04ba3a669dcfa1da0355f
+msgid ""
+"Description: Amount of memory the qube alleges to use, including swap, can "
+"be a lie. On memory balanced qubes, might differ up to 30MiB of the actual "
+"usage. As this value includes swap and the qube can lie, it might be bigger "
+"than ``memory_assigned_usable``."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:678
+#: cf00373d07ec43388a73e6bd7391f66a
+msgid ""
+"Usage: This value should be compared with ``memory_assigned_usable``, to "
+"reflect how much memory the qube is using from what it can use. Deduct this "
+"value with ``swap_used`` to reflect how much memory the qube is using "
+"internally."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:682
+#: ed32ddc7820f44949d1ebbbb053a2224
+msgid "``swap_used``:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:684
+#: 94fd37c128f54a0483fc753b5525173d
+msgid ""
+"Description: Amount of swap the qube alleges to use, can be a lie. As this "
+"value can be lie, it might be bigger than ``memory_assigned_usable``. This "
+"variable is not set if the value of ``memory/swapinfo`` is not set or "
+"invalid,"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:688
+#: ed0a1c8dea994ae1a56ff9f4df4f7a5b
+msgid ""
+"Usage: This value should be compared with ``memory_with_swap_used`` to "
+"determine how much the qube is swaping over what it is using of real memory."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:691
+#: 4c1d326eec4d4c02ba52705a9e7085f0
+msgid ""
+"``online_vcpus`` - Type: ``int``. - Description: Amount of VCPUs assigned."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:694
+#: 18a9320c36674f76afdcc3ee94228c8a
+msgid "``cpu_time``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:695
+#: ../../../developer/services/admin-api.rst:710
+#: b713da6654f945af802dc98f2ee2d358 38bdfbcbea824e518d18492804112a63
+msgid "Type: ``int``, unit: ``nanosecond``, API broadcasts in ``millisecond``."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:697
+#: e06e6452a7f248b1b32caba2db7847a9
+msgid "Description: Absolute CPU usage (since its startup)."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:698
+#: 1cc65eac400f48319c0cf23f98a062f5
+msgid "``cpu_usage``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:699
+#: ../../../developer/services/admin-api.rst:715
+#: 42c8a2893469406a963b5dafbec446b4 3d8fd182be674acd8e95810691bc4615
+msgid "Type: ``int``, percentage."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:700
+#: 87af26426d7f407f9e781385da5469e0
+msgid ""
+"Description: CPU usage in normalized to the number of VCPUs. Will be "
+"deprecated as it can be calculated on the client."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:703
+#: 63b63dc803b745e0ac5506784c9a5818
+msgid "Implementation specific (normally device model stub domains):"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:705
+#: 6fab816bc3b94276a3fa3969ab11cfe7
+msgid "``online_vcpus_internal``:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:706
+#: 54803346f5f148ff928fbf01cdfe30c2
+msgid "Type: ``int``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:707
+#: 640b346f4dc14f20b91a901f74719c86
+msgid ""
+"Description: Same as description ``online_vcpus``, but only consider "
+"internal usage."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:709
+#: 932a5c9303764a7aa21156662de007ee
+msgid "``cpu_time_internal``:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:712
+#: 553b5f50af4a4d3097b9e3bcd63e184e
+msgid ""
+"Description: Same description as ``cpu_time``, but only consider internal "
+"usage."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:714
+#: ee4a889add014cee927cd9e0fa661ab9
+msgid "``cpu_usage_internal``:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:716
+#: b3721c99730b4543b6da432490aaf532
+msgid ""
+"Description: Same description as ``cpu_usage``, but only consider internal "
+"usage."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:719
+#: cf088ecc7a4d411585fc318f25e33570
+msgid "Future key(s) deprecation:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:721
+#: ad88f31974924ec79126f7b9f231b4e9
+msgid "``memory_kb``:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:722
+#: 9e69ff43a96d4f5683c111868ca611d3
+msgid "Type: ``int``, Unit: ``KiB``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:723
+#: 8a744e7e11824b3997044fffcd7aa1c1
+msgid ""
+"Description: Amount memory assigned that is usable in the qube.  Will be "
+"deprecated in a future release due to its ambiguous name.  Prefer the "
+"equivalent ``memory_assigned_usable``."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:728
+#: 47fada0df4be4e6b9777e748796ce122
+msgid "Returned messages"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:730
+#: b8a30d04dd484b8ba66302db661c50f8
+msgid ""
+"First byte of a message is a message type. This is 8 bit non-zero integer. "
+"Values start at 0x30 (48, ``'0'``, zero digit in ASCII) for readability in "
+"hexdump. Next byte must be 0x00 (a separator)."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:734
+#: 3840709107fb4c3e9466f52c5cab378a
+msgid ""
+"This alternatively can be thought of as zero-terminated string containing "
+"single ASCII digit."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:738
+#: 1a46a5e2424f417ab4354f96d1255db6
+msgid "OK (0)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:744
+#: e10d7569c83c4e49850132b7bc1615be
+msgid "Server will close the connection after delivering single message."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:747
+#: ee03f26ff48a4c7786fe6945594feeee
+msgid "EVENT (1)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:753
+#: 7713eeff8a66472c81dd47b5eb67e16d
+msgid ""
+"Events are returned as stream of messages in selected API calls. Normally "
+"server will not close the connection."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:756
+#: 8e82b53c38304225a741132cb2196443
+msgid ""
+"A method yielding events will not ever return a ``OK`` or ``EXCEPTION`` "
+"message."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:759
+#: c49ff083d72f47ec94a998db3242682a
+msgid ""
+"When calling such method, it will produce an artificial event ``connection-"
+"established`` just after connection, to help avoiding race conditions during "
+"event handler registration."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:764
+#: 66b7ade9da08485994b65a20e428d151
+msgid "EXCEPTION (2)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:770
+#: 2c3f9a8963fd47939059a61174244969
+msgid "Server will close the connection."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:772
+#: 4dac50aefe4d48da8a97549a812f0ccc
+msgid ""
+"Traceback may be empty, can be enabled server-side as part of debug mode. "
+"Delimiting zero-byte is always present."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:775
+#: 704ced08fe1b40cbba3ad2e117bc91d4
+msgid ""
+"Fields should be formatted to ``%``-style format string, possibly after "
+"client-side translation, to form final message to be displayed to the user. "
+"Server does not by itself support translation."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:780
+#: 619b3db57fff4d69b5ac6557b055514d
+msgid "Tags"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:782
+#: f3936abceeff4becacfc832c7b45aae7
+msgid ""
+"The tags provided can be used to write custom policies. They are created in "
+"a default Qubes OS installation, but are not used."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:785
+#: 7fa04dd6bdb340bd952d7dcb3f1f9662
+msgid ""
+"``created-by-<QUBE_NAME>`` — Created in an extension to `qubesd` at the "
+"moment of creation of the qube. The tag value cannot be changed via API, and "
+"is also enforced by this extension."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:788
+#: 3766f73878294632baf5ba4c70bb8dad
+msgid ""
+"``managed-by-<QUBE_NAME>`` — This tag is not created automatically, and the "
+"tag value can be set and reset."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:790
+#: 2a77e260ff1149baa41e2860168737e5
+msgid ""
+"When cloning a qube, the tag starting by ``created-by-`` will be updated."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:793
+#: 956e55c8c00141d7b044959efc28af45
+msgid "Backup profile"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:795
+#: 4c13e996d1b2483d84b07631c2ada3e0
+msgid ""
+"Backup-related calls do not (yet) allow specification of what should be "
+"included in the backup. This needs to be configured separately in dom0, with "
+"a backup profile, stored in ``/etc/qubes/backup/<profile>.conf``. The file "
+"uses yaml syntax and has the following settings:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:800
+#: 06cce77b378e42adaa8430ab58776f8f
+msgid ""
+"``include`` - list of qubes to include, can also contains tags using "
+"``$tag:some-tag`` syntax or all qubes of a given type using ``$type:AppVM``, "
+"as set in qrexec policy"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:803
+#: 2c0f1202e39042b4b59a3691e8b59cf7
+msgid ""
+"``exclude`` - list of qubes to exclude, after evaluating the ``include`` "
+"setting"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:805
+#: 792861c009c94ba59764928f665f18f0
+msgid "``destination_vm`` - qube to which the backup should be sent"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:806
+#: 06ac1decd3a542d5bc9511a93bec724f
+msgid ""
+"``destination_path`` - path to which backup should be written in "
+"``destination_vm``. This setting is given to ``qubes.Backup`` service and "
+"technically it’s up to that service how ti should be interpreted. In current "
+"implementation it is interpreted as a directory where a new file should be "
+"written (with a name based on the current timestamp), or a command where the "
+"backup should be piped to"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:812
+#: ae7dfca6d7eb4f18abe2d48ce5ed8479
+msgid ""
+"``compression`` - should the backup be compressed (default: True)? The value "
+"can be either ``False`` or ``True`` for default compression, or a "
+"compression command (needs to accept ``-d`` argument for decompression)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:816
+#: cf7ff131a6374b9e98ab05f41af37843
+msgid ""
+"``passphrase_text`` - passphrase used to encrypt and integrity protect the "
+"backup"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:818
+#: 0a4e082b9c3d416ebaf359c077b5ac06
+msgid ""
+"``passphrase_vm`` - qube which should be asked what backup passphrase should "
+"be used. The asking is performed using "
+"``qubes.BackupPassphrase+profile_name`` service, which is expected to output "
+"chosen passphrase to its stdout. Empty output cancel the backup operation. "
+"This service can be used either to ask the user interactively, or to have "
+"some automated passphrase handling (for example: generate randomly, then "
+"encrypt with a public key and send somewhere)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:828
+#: 3b3c73ccfb83403e8ef3cd74e3c7ff63
+msgid "Not all settings needs to be specified"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:830
+#: 1105bc28b631439c9e015128f5792064
+msgid "Example backup profile:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:848
+#: 693c4b7bcd834d528b69ff1595ffde34
+msgid "And slightly more advanced one:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:872
+#: fbfa9fa274e9462dbba822361257bec2
+msgid "Device Serialization"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:874
+#: a0d580367fdf459493fed75e92a58f1d
+msgid ""
+"Both device and assignment serialization is ASCII-encoded and contains space-"
+"separated key-value pairs. The format includes an ``=`` between the key and "
+"value, and the value is always enclosed in single quotes (``'``). Values may "
+"contain spaces or even single quotes, which are escaped with a backslash. If "
+"a value is not set (``None``), it is represented as ``'unknown'``. For "
+"boolean values, ``True`` is represented as ``'yes'``, and ``False`` as "
+"``'no'``. The order of key-value pairs is irrelevant. Keys starting with "
+"``_`` are considered extra properties and are saved in ``data`` or "
+"``options`` for device or assignment respectively."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:876
+#: 9bcea619fe454678958f758958256a8f
+msgid ""
+"Information about the serialization format of specific properties can be "
+"found below."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:878
+#: 07b48dbd0cdd44fc874ea025a8967f95
+msgid "Format:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:884
+#: acea9f022e7f40c48c20b318b9e99c38
+msgid "Detailed serialization format for a device:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:886
+#: ../../../developer/services/admin-api.rst:902
+#: 4995653a4a0640e4895b94c66cc9ddcb eab99f3d70e64cba956fea6e53ffd158
+msgid "``ident='<ident>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:887
+#: ../../../developer/services/admin-api.rst:903
+#: 55dac1e1161c40969e5bda44c85f9b9d 25e6a2ff331f4beebaf3f34ef3f57e99
+msgid "``backend_domain='<backend_domain.name>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:888
+#: ../../../developer/services/admin-api.rst:904
+#: cf2865d992294899b9e85884e5a65dd8 128bf9bc21c6419a8e5a0133113f87b0
+msgid "``devclass='<devclass>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:889
+#: a24138d5a93a4c5f9ae5e8b503905a25
+msgid "``vendor='<vendor>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:890
+#: e42bf1baf05f4a7d8276d075d1128618
+msgid "``product='<product>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:891
+#: d6fe415e5eb94e77856cf4fb3f90a67a
+msgid "``manufacturer='<manufacturer>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:892
+#: 36669413966646e4a622008477d1130e
+msgid "``name='<name>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:893
+#: 5fcc054d72b641f1a9d1d4f48e75aa58
+msgid "``serial='<serial>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:894
+#: 6a18b2dad5714320878fc074d99699a7
+msgid "``self_identity='<self_identity>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:895
+#: 41a769fd4e20414d9a28da016ab0855f
+msgid ""
+"``interfaces='<interface1><interface2>...'`` Each device interface is "
+"represented with a 7-character length. Each device has at least one "
+"interface. Since the length of the interface representation is known, they "
+"are serialized as a single string with each interface representation "
+"concatenated one after another. The order is irrelevant."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:896
+#: 6e755f5cd2ee4f4e977f3d7f9b3e789c
+msgid "``parent_ident='<parent.ident>' parent_devclass='<parent.devclass>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:897
+#: 18563423355a44a0a7296f92f453e764
+msgid "``attachment='<attachment.name>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:898
+#: cc8ce953f97248dc93a54c4b1937bf05
+msgid "``_<key1>='<value1>' _<key2>='<value2>' ...`` (extra parameters)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:900
+#: 00375c0b87f543cebb9ebd6382479025
+msgid "Detailed serialization format for an assignment:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:905
+#: bbc1fd234daa496da085c37fcf535996
+msgid "``frontend_domain='<frontend_domain.name>'``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:906
+#: 32d54609d0a148b1bcad764b8bc54868
+msgid "``required='<yes/no>'`` (default ‘no’)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:907
+#: 26bc50b09d6542fe95597c35c5bf9e3b
+msgid "``attach_automatically='<yes/no>'`` (default ‘no’)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:908
+#: f0bfb6bcd38a4928868affa5c650a170
+msgid "``_<key1>='<str(value1)>' _<key2>='<str(value2)>' ...`` (options)"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:910
+#: 07facdd63a614d51a3779e0b9fa803d8
+msgid "Example device serialization:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:917
+#: 08a9bfbd3ae74d2bb80a03f900da611e
+msgid "Writing qrexec policy for Admin API calls"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:919
+#: f8217113e9724ad08468702776ba61ee
+msgid ""
+"The default Admin API policy, :file:`/etc/qubes/policy/90-admin-"
+"default.policy` , advises adding ``target=dom0`` to every allow/ask entry. "
+"The reason for this is explained below."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:923
+#: a9f7051172e745f58b4b772715e07fa7
+msgid ""
+"All ``admin.*`` calls are served by ``qubesd`` in dom0, so every allow/ask "
+"rule for an ``admin.*`` call must specify ``target=dom0``, **whatever is "
+"selected in the destination column** (a qube name, ``@anyvm``, or a "
+"``@tag:`` selector).  For example::"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:930
+#: 4b72a7f056ec4ed5b30e6c226ef7a660
+msgid ""
+"Without ``target=dom0``, the rule matches the specified destination qube "
+"(validated against the destination selector) and routes the call to **that** "
+"qube. If the qube is not running, qrexec starts it as part of the routing "
+"attempt. This is an unintended side effect that occurs even for read-only "
+"calls such as ``admin.vm.firewall.Get``. The call will not succeed, because "
+"``admin.*`` calls are served by ``qubesd`` in dom0, not by the target qube."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:938
+#: ae570fca90bf4d6b9e4b3b9f3e43dc6d
+msgid ""
+"``target=dom0`` redirects routing to dom0 while preserving the destination "
+"constraint: the call is allowed only when the caller-named qube matches, and "
+"``qubesd`` in dom0 handles that call. This applies to any ``admin.vm.*`` "
+"method where the destination column in the call table includes ``vm``."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:944
+#: e53bb973c15d47749727dc9e87d7c0f2
+msgid "General notes"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:946
+#: 6cf7ff00c2b140f7b2fe2cd1c10fe441
+msgid ""
+"there is no provision for ``qvm-run``, but there does exist a "
+"``qubes.VMShell`` call"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:948
+#: 62ea1d38893f437dad08be17020098e0
+msgid ""
+"generally, actions using  ``*.List`` return a list of objects and have "
+"“object identifier” as the first word in a row. Such actions can also be "
+"called with “object identifier” in argument to get only a single entry (in "
+"the same format)."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:952
+#: 143727f775b04532a96f1b5c9f3a23b6
+msgid ""
+"closing qrexec connection normally does *not* interrupt a running operation; "
+"this is important to avoid leaving the system in inconsistent state"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:955
+#: dca73a5f76d248999f933a26c8c6ae40
+msgid ""
+"actual operation starts only after the caller sends all the parameters "
+"(including a payload), signaled by sending EOF mark; there is no support for "
+"interactive protocols, to keep the protocol reasonably simple"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:961
+#: 027c2dfeedc942e5bf24fc8c99711c46
+msgid "Policy admin API"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:963
+#: 2891c6f331fd4a2aa1a10aa5bdf424dd
+msgid ""
+"There is also an API to view and update :doc:`Qubes RPC policy files </"
+"developer/services/qrexec>` in dom0. All of the following calls have dom0 as "
+"destination:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:968
+#: 976ed87d445d481eb1821fceb0ea2c12
+msgid "``policy.List`` ``policy.include.List``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:968
+#: 49c000ad25934943a4b82d5dc17e1c4b
+msgid "``<name1> \\n<name2>\\n...``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:971
+#: a05d28bad7724b5bbdabde9201a749d4
+msgid "``policy.Get`` ``policy.include.Get``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:971
+#: 6acdae9ae4f44f96a1c0853df0b7376e
+msgid "``<token> \\n<content>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:974
+#: 8aebc2059cfe45cface47c0b8138e093
+msgid "``policy.Replace`` ``policy.include.Replace``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:974
+#: e7a2dbf1e41b4b349a07137f8d7892e5
+msgid "``<token>\\n<content>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:977
+#: b49b5c770cf0407a9d956535aee4d4a5
+msgid "``policy.Remove`` ``policy.include.Remove``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:977
+#: 518686a23ad34a07a9c32082f8fa8e70
+msgid "``<token>``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:981
+#: 25e15156a82a4feeaba314b3d605bac6
+msgid ""
+"The ``policy.*`` calls refer to main policy files (``/etc/qubes/policy.d/"
+"``), and the ``policy.include.*`` calls refer to the include directory (``/"
+"etc/qubes/policy.d/include/``). The ``.policy`` extension for files in the "
+"main directory is always omitted."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:986
+#: 0171f9df216041a081b39675323a8c2e
+msgid ""
+"The responses do not follow admin API protocol, but signal error using an "
+"exit code and a message on stdout."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:989
+#: 571f1097731a48fbbb3b31ab0ef4908e
+msgid ""
+"The changes are validated before saving, so that the policy cannot end up in "
+"an invalid state (e.g. syntax error, missing include file)."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:992
+#: cfa31844615847d38e7b1373917230f0
+msgid ""
+"In addition, there is a mechanism to prevent concurrent modifications of the "
+"policy files:"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:995
+#: a84ced35177e44c4a014fd11f898843a
+msgid ""
+"A ``*.Get`` call returns a file along with a *token* (currently implemented "
+"as a hash of the file)."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:997
+#: 547aa6a80aed44fc8d7b5a9976b5d22c
+msgid ""
+"When calling ``Replace`` or ``Remove``, you need to include the current "
+"token as first line. If the token does not match, the modification will fail."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1000
+#: 4089aff9a0c1457380059fc615ae2bf1
+msgid ""
+"When adding a new file using ``Replace``, pass ``new`` as token. This will "
+"ensure that the file does not exist before adding."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1002
+#: ffca90b6d07a4c9da55be279712e1813
+msgid "To skip the check, pass ``any`` as token."
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1005
+#: 9d26b363c3de472e921a421946911dc6
+msgid "TODO"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1007
+#: 53ad6d19fcab4033b5b01973af2b4bb1
+msgid "notifications"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1009
+#: bb4f6bd2f939434b8c2feee24893031f
+msgid "how to constrain the events?"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1010
+#: 83c1420edd1e455a944d8f5743485f32
+msgid ""
+"how to pass the parameters? maybe XML, since this is trusted anyway and "
+"parser may be complicated"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1013
+#: 12d0a79898664521a775affb78b06bc5
+msgid ""
+"how to constrain the possible values for ``admin.vm.property.Set`` etc, like "
+"“you can change ``netvm``, but you have to pick from this set”; this "
+"currently can be done by writing an extension"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1016
+#: e93bc176dccb448791d40f6bf338baae
+msgid ""
+"a call for executing ``*.desktop`` file from ``/usr/share/applications``, "
+"for use with appmenus without giving access to ``qubes.VMShell``; currently "
+"this can be done by writing custom qrexec calls"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1020
+#: a6b803a337c141fbaf140a97cf95fc72
+msgid ""
+"maybe some generator for ``.desktop`` for appmenus, which would wrap calls "
+"in ``qrexec-client-vm``"
+msgstr ""
+
+#: ../../../developer/services/admin-api.rst:1023
+#: b76f8581b7f3432385551a5beff65fe0
+msgid "<!-- vim: set ts=4 sts=4 sw=4 et : -->"
+msgstr ""

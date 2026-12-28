@@ -1,0 +1,934 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/advanced-topics/disposable-customization.rst:3
+#: 0baad863bc8c4ae3bfcfe4933c4f1d5b
+msgid "Disposable customization"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:7
+#: 33034422259146b6881321de45f495b7
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:10
+#: ca45ff5fa5854454a460b20a22ae6bbd
+msgid "Introduction"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:13
+#: 0bedc5385fbc493c9b063e2237a63828
+msgid ""
+"A :doc:`disposable </user/how-to-guides/how-to-use-disposables>` can be "
+"based on any :term:`disposable template`. You can have as many disposables "
+"or disposable templates as you'd like. This page contains information on "
+"advanced methods to use disposables, how to customize them, how to deal with "
+"multiple disposable templates and how to delete them."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:17
+#: 58a866ec06e141a9be54fbb3ea64e6f0
+msgid "Security"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:20
+#: 00cb935e2b71461ca0525befb7dfd81d
+msgid ""
+"If a disposable template becomes compromised, then any disposable based on "
+"that disposable template could be compromised. Therefore, you should not "
+"make any risky customization (e.g., installing untrusted browser plugins) in "
+"important disposable templates. In particular, the *default* disposable "
+"template is important because it is used by most app qubes. This means that "
+"a compromised disposable template could be used to derive disposables that "
+"will have access to everything that you choose to open in a disposable. For "
+"this reason, it is strongly recommended that you base the default disposable "
+"template on a trusted template and refrain from making any risky "
+"customization to it."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:23
+#: 6b5cac59adfa413393148b05ce8a3f12
+msgid "Disposables and local forensics"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:26
+#: 23406324eaf74fb09df9bdba39b4e4b4
+msgid ""
+"At this time, disposables should not be relied upon to circumvent local "
+"forensics, as they `do not run entirely in RAM <https://groups.google.com/d/"
+"topic/qubes-devel/QwL5PjqPs-4/discussion>`__. When it is essential to avoid "
+"leaving any trace, consider using `Tails <https://tails.net>`__ on bare-"
+"metal, as using Tails on a `qube cannot be relied on for amnesiac purposes "
+"<https://tails.net/doc/advanced_topics/virtualization/"
+"index.en.html#index2h1>`__."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:29
+#: 8c35d6655a1b4a14a89421402ab505e1
+msgid "Disposables settings inheritance"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:32
+#: 13d22c57f5da473e8c113e270ece8d68
+msgid ""
+"Similarly to how app qubes are based on their underlying :term:`template`, "
+"disposables are based on their underlying :term:`disposable template`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:34
+#: de6f53ca043c4988a6fd9a0a089f2f1f
+msgid ""
+"By default, a disposable will inherit the network and firewall settings of "
+"the disposable template on which it is based. Therefore, launching a "
+"disposable from an app qube will result in it using the network/firewall "
+"settings of the disposable template on which it is based. For example, if an "
+"app qube uses ``sys-net`` as its net qube, but the default system disposable "
+"uses ``sys-whonix``, any disposable launched from this app qube will have "
+"``sys-whonix`` as its net qube."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:36
+#: 8a0cac720c8c4bd0acf7d5e08d2da307
+msgid ""
+"Changing the net qube setting for the system's default disposable template "
+"*does* affect the net qube of its new disposables. Different disposable "
+"templates with individual net qube settings can be added to the app menu."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:38
+#: e7ef4968cae94dc68f72682610f2e940
+msgid ""
+"You can set an app qube that has also been configured as a disposable "
+"template to use itself, so disposables launched from within the app qube/"
+"disposable template would inherit the same settings. This is recommended to "
+"avoid sharing too much information about your system, as inhering the same "
+"configuration means it helps prevent network leaks. For example, ``anon-"
+"whonix`` has its ``default_dispvm`` a Whonix-Workstation qube such "
+"as :samp:`whonix-workstation-{12}-dvm` (where :samp:`{12}` is the template's "
+"release number), instead of the system default. This ensures that all "
+"traffic goes through the intended network chain."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:40
+#: 95476a11af3b4a1e88059b1df18ac485
+msgid ""
+"The opposite is also true. If you have changed ``anon-whonix``'s "
+"``default_dispvm`` to use the system default, and the system default "
+"disposable template uses ``sys-net``, launching a disposable from inside "
+"``anon-whonix`` will result in the disposable using ``sys-net``."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:43
+#: b9700be25b524b8aa25732981731859e
+msgid "Advanced disposable usage"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:47
+#: fe9a99103b3545669efc016cba0fb9ec
+msgid "Open a program in a disposable via command line (from app qube)"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:50
+#: fd1913cd8cd24c2486e17c5476c205c0
+msgid ""
+"Sometimes it can be useful to start an arbitrary program in a disposable. "
+"This can be done from an app qube with :program:`qvm-run-vm`:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:56
+#: 645c0028a0904e639ece868346cd075a
+msgid ""
+"The ``work`` qube default disposable template spawns a disposable to execute "
+"the program."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:58
+#: fa2e8a0704a1421ea65021175fb1ecf8
+msgid "Caution: this disposable will shut down when the program is closed."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:61
+#: 614c01f356be4f6189e318926bb54d71
+msgid ""
+"Open a link in a disposable based on a non-default disposable template via "
+"command line (from app qube)"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:64
+#: 43b312c533f94d6b98ffaff4766a4147
+msgid ""
+"Suppose that you have a qube named ``email`` and its default disposable "
+"template ``email-dvm`` has no networking (e.g., so that untrusted "
+"attachments can't phone home). However, sometimes you want to open email "
+"links in disposables. Obviously, you can't use the default disposable "
+"template, since it has no networking, so you need to be able to specify a "
+"different disposable template, such as ``net-dvm``"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:66
+#: ea9ce294e9174396a22cec60cf7b12c6
+msgid ""
+"Open the :doc:`user policy </user/how-to-guides/how-to-edit-a-policy>` and "
+"insert the following rule:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:73
+#: cf2d38594590496c9b9147b16bcee0e8
+msgid "The line above means:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:75
+#: 6c1c1e4ef3394a949d68163bfbffb510
+msgid "SERVICE: ``Open URL`` request from ``Qubes`` vendor."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:77
+#: 87ad02b6735a4f5cb7cac63a8a6aa58d
+msgid "ARGUMENT: Any argument is allowed."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:79
+#: db4da33278a44b64a5f9ed602c3c5afc
+msgid "FROM: ``email`` qube."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:81
+#: 2fb3f64ab2d34d37a4351a3a80c5aad8
+msgid "TO: A disposable based on the disposable template ``net-dvm``."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:83
+#: a6f4d3c472df491e8679e8df68caecf7
+msgid "ACTION: Allow action to proceed."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:85
+#: ebb9733a6f0840acb948c47862b43aa7
+msgid ""
+"In other words, the ``email`` qube will be allowed to create a new "
+"disposable based on ``net-dvm`` and open a URL inside of that disposable. "
+"For more information about qrexec usage, checkout :ref:`the policy "
+"directives <developer/services/qrexec:specifying vms: tags, types, targets, "
+"etc.>`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:87
+#: 8b181e717aa042c2aead70530671eba7
+msgid ""
+"To check if everything is working as expected, from the ``email`` qube "
+"with :program:`qvm-open-in-vm`:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:93
+#: 846172f233b94c8a85fbeef75b95264b
+msgid ""
+"The ``email`` qube requests to open an URL in a non default disposable "
+"template ``net-dvm``, which will derive a disposable and navigate to the "
+"link."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:96
+#: d156aa27796044a482508bb7f524b34f
+msgid "Make a particular application open everything in a disposable"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:99
+#: 6333a436a1334b33b6dd558525c6542c
+msgid ""
+"You can enable a :ref:`qube service <user/how-to-guides/how-to-enable-a-"
+"service:how to enable a qube service>` to cause an application in a qube to "
+"open files and URLs in a disposable. In order to accomplish this, enable a "
+"service named :samp:`app-dispvm.{X}` in that qube, where :samp:`{X}` is the "
+"application ID, which is the application name minus the :file:`.desktop` "
+"extension."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:101
+#: 29a44c0bbd104baba5dea71d0d78266f
+msgid ""
+"For instance, to have Mozilla Thunderbird application open all attachments "
+"in a disposable, find its application name with |qubes-logo-"
+"icon|:menuselection:`Qubes App Menu (Q icon) --> TEMPLATES --> "
+"<DISPOSABLE_TEMPLATE> --> Settings --> Applications`, hover your mouse over "
+"the application to see the ``.desktop filename``. Or use the command line "
+"equivalent:"
+msgstr ""
+
+#: ../../../<rst_epilog>:4 020e3c25814646ba9eec55e60cefaa53
+#: 744a3d7074f342c98c446918f9e522d6 3aab65a2201a420e80970e8883bd1304
+#: 511903df0380407b82ea9e9e0f877d11 cf7b5067e5684a27910b6327b58064e2
+#: c8e8bcfaea8b4c0d92f95f3adc9bd485 6f4993bf028f4a8bbca4f23579a7bd85
+#: 8c3733669ef5482f9ee4976c2a79f87b b8b7a0fcab8e4a038ae4d8da09e0d86a
+#: c1a81c29a33046558ba52f6617bed956 d6a7c082bc274446997e77236686fc66
+#: be24a2185b5d4347827221cdf6cac8e1
+msgid "Qubes logo icon"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:107
+#: f2028bcb48914274b1d47cbe6bdfd135
+msgid ""
+"In the current case, we identified the application ID to be "
+"``net.thunderbird.Thunderbird`` (in your case it may as well be "
+"``thunderbird``). Finally, enable the ``app-"
+"dispvm.net.thunderbird.Thunderbird`` service via the :ref:`qube settings "
+"<how-to-enable-a-service-in-the-settings>`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:109
+#: 2278f83abd294bc8ac8fce9e7c55691d
+msgid ""
+"This feature is currently somewhat experimental, and only works for Linux "
+"qubes. It is known to work with Thunderbird and Wire, but it may fail to "
+"work with some applications that do not honor all XDG environment variables. "
+"If the feature does not work for you, please file a bug report."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:112
+#: 6b330c26b6184574bb83ad3cdd5451b7
+msgid "Open a particular file type in a disposable"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:115
+#: db5eddd2858d4a42b786faf6301568c4
+msgid ""
+"You can set :file:`qvm-open-in-dvm.desktop` as the handler for a given MIME "
+"type (such as :mimetype:`application/pdf`). This will cause all files of "
+"that type to open in a disposable. This works in disposable templates too, "
+"but be careful: if your disposable template is set to use :file:`qvm-open-in-"
+"dvm.desktop` to open a certain kind of file, every disposable based on it "
+"will be as well."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:117
+#: 9619cfa69411488ab974f797117046ba
+msgid ""
+"If the disposable template is its own default disposable template (as is "
+"often the case), this will result in a loop: :program:`qvm-open-in-dvm` will "
+"attempt to execute :program:`qubes.OpenURL` in a new disposable, but that "
+"will in turn execute :program:`qvm-open-in-dvm`. A question dialog will "
+"appear to confirm if this is the intended behavior or not."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:119
+#: da9ba4ce74d84baf8aff650f761020ef
+msgid ""
+"This will *not* override the internal handling of PDF documents in Web "
+"browsers. This is typically okay, though, in-browser PDF viewers have a "
+"fairly good security record, especially when compared to non-browser PDF "
+"viewers. In particular, the attack surface of PDF viewing in Firefox is "
+"usually less than that of viewing an ordinary Web page."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:122
+#: 6450a51c67de4037b4663ff46e875af2
+msgid "Set the default disposable template"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:126
+#: 9bee60c238b54e528e90ad4db2bca3cf
+msgid "Set the system's default disposable template"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:129
+#: 0f0a61d34e834dd4b58723f58058ab9f
+msgid ""
+"The system's default disposable template can be configured in |qubes-logo-"
+"icon|:menuselection:`Qubes App Menu (Q icon) --> Settings (icon) --> Qubes "
+"Tools --> Qubes Global Config --> General --> Default disposable template`, "
+"choose to your liking and click :guilabel:`Apply Changes and Close`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:131
+#: a62faa4e0f6847868471a273dd31ed07
+msgid ""
+"Global config window with system's default disposable template item "
+"emphasized."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:135
+#: 6ffc2246a5f1456e86e2031e94c656d3
+msgid ""
+"This can also be changed from the command line with with :program:`qubes-"
+"prefs`:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:141
+#: 03d05a6b3f3d4407921026b93083df44
+msgid ""
+"The above setting is used whenever a qube has the property "
+"``default_dispvm`` set to default, request starting a new disposable and do "
+"not specify which one, for example, via file manager context "
+"menu :guilabel:`Edit/View in disposable qube` or :program:`qvm-open-in-dvm` "
+"tool), also with :guilabel:`Convert in disposable qube` (:program:`qvm-"
+"convert-img`, :program:`qvm-convert-pdf`)."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:144
+#: 1454261666e24fc1bdab7bf39ab4e379
+msgid "Set the qube's default disposable template"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:147
+#: d8c0a9836ef74daebeccf80c15b6dc3f
+msgid ""
+"The per qube default disposable template can be configured in the app menu, "
+"for example, to change the setting for the ``work`` qube, in |qubes-logo-"
+"icon|:menuselection:`Qubes App Menu (Q icon) --> APPS --> work --> Settings "
+"--> Advanced --> Default disposable template`, select your preference and "
+"click :guilabel:`&OK` to apply the changes and close the window."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:149
+#: daab3a643b0340319fd1ed3766af22b8
+msgid ""
+"Qube settings of ``work`` with qube's default disposable template item "
+"emphasized."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:152
+#: 87b374bb6ae148bfbd97800daaf37d18
+msgid ""
+"This can also be changed from the command line with :program:`qvm-prefs`:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:158
+#: 3d6a326cd72548cd9acc4b9ff2593744
+msgid ""
+"A qube can be allowed to use :ref:`multiple disposable templates <user/"
+"advanced-topics/disposable-customization:open a link in a disposable based "
+"on a non-default disposable template via command line (from app qube)>` if "
+"you choose so and have configured the :ref:`policy to allow <developer/"
+"services/qrexec:specifying vms: tags, types, targets, etc.>`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:161
+#: 7983d709b46d417abe6a67e015c80a71
+msgid "Customize a disposable"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:164
+#: 0a3f8531c95b4fb58b53c44a534d7fa2
+msgid ""
+"If you are trying to customize Tor Browser in a Whonix disposable, please "
+"consult the `Whonix documentation <https://www.whonix.org/wiki/Tor_Browser/"
+"Advanced_Users#disposable_Template_Customization>`__ instead."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:167
+#: 292bb9c9f03e4e4e9b7624f9c4b4954d
+msgid "Change qube settings"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:170
+#: d7079bcf7426498186b92e8144b52534
+msgid ""
+"It is possible to change the disposable settings just like any other qube. "
+"You might, for example, want to disable all networking for the specific "
+"disposable template by default, which can be done by setting the net qube to "
+"``none``. Then, whenever you start a new disposable, you can choose your "
+"desired net qube manually by changing the newly-started disposable's "
+"settings."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:173
+#: dd533056081e40dba93cfeebf7555bbc
+msgid "Add programs to the app menu"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:176
+#: 7eca238af4124dfda46351329243a30d
+msgid ""
+"For added convenience, arbitrary programs can be added to the app menu of "
+"the disposable template :ref:`just like for any other qube <user/"
+"troubleshooting/app-menu-shortcut-troubleshooting:How-to add a shortcut>`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:178
+#: d579c22f9b0148c6be144bc197793e93
+msgid ""
+"In order to do that, go to |qubes-logo-icon|:menuselection:`Qubes App Menu "
+"(Q icon) --> TEMPLATES --> <DISPOSABLE_TEMPLATE> --> Settings --> "
+"Applications` and select desired applications as for any other qube."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:180
+#: d2cce8ab47224d99acb9b9838ccadae1
+msgid ""
+"Only applications whose :ref:`main process keeps running until you close the "
+"application <user/how-to-guides/how-to-use-disposables:call to the "
+"application succeeds but disposable exits too soon>` will work."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:183
+#: 3dab390cc5a841789c0477e19a98d1c8
+msgid "Change application settings manually"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:186
+#: 921bdc13e2bf41d392786b67c95455f5
+msgid ""
+"It is also possible to change application settings of a disposable by "
+"customizing the disposable template:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:188
+#: ef93e9192c6444a1a9733da6754c0649
+msgid ""
+"Start a terminal (or your chosen application) in "
+"the :samp:`{<DISPOSABLE_TEMPLATE>}` qube with |qubes-logo-"
+"icon|:menuselection:`Qubes App Menu (Q icon) --> TEMPLATES --> "
+"<DISPOSABLE_TEMPLATE> --> Run Terminal` or by running the following command "
+"in a :term:`GUI domain`:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:194
+#: 26847004331b45e794f9c891a3c23a43
+msgid ""
+"Change the applications settings, as desired. Some examples of changes you "
+"may want to make include:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:196
+#: 728c92d46e6b4a30bf9650ff44450a9c
+msgid "Firefox's default startup settings and homepage."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:198
+#: daf4ff16470f4fddaffb8b0f4828d479
+msgid ""
+"Default editor, image viewer. In Debian derivatives, this can be done with "
+"the :program:`mimeopen` command."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:200
+#: 0c87da24f68540f9819bfff37b35e910
+msgid ""
+"Shutdown the qube, either with :guilabel:`Qubes Domains widget`, |qubes-logo-"
+"icon|:menuselection:`Qubes App Menu (Q icon) --> TEMPLATES --> "
+"<DISPOSABLE_TEMPLATE> --> Shutdown`, :program:`qvm-shutdown` from "
+"the :term:`GUI domain` terminal or with :program:`poweroff` from qube's "
+"terminal."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:203
+#: 29c147462d7b436e9d339ae9b6fea6df
+msgid "Change application settings dynamically"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:206
+#: 03bea2575b7c4ae58c3937a0761f4357
+msgid ""
+"It is possible to specify data from the :term:`GUI domain` to be read inside "
+"the qube using :doc:`vm-config.* features <core-admin-client:manpages/qvm-"
+"features>`. This is useful to pass secrets to a single qube instead of "
+"writing to the disposable template, which would be shared with all "
+"descendants of it."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:208
+#: 13782302cd184c739b6e4612739f1dbe
+msgid ""
+"Let's take for example ``sys-net``, which could be a disposable if you "
+"enabled that option during installation. In that case, it's template is "
+"``default-dvm``, but that is also the template for disposables that launch "
+"applications which you don't trust. It would be improper to write the Wi-Fi "
+"password to ``default-dvm``, as it would expose it to numerous qubes. "
+"Instead, write the data as a qube feature using the :samp:`vm-config.{X}` "
+"syntax, where :samp:`{X}` is any valid identification string you'd like."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:210
+#: b35bf69cd4fe40d086d364e282bc32b8
+msgid ""
+"It is up to each qube to handle these entries. In this "
+"case, :program:`nmcli` command should be called from somewhere during qube "
+"startup to configure the network, it is up to the user to manage it."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:212
+#: 3557455f5f54421aac1c952152568109
+msgid "From the :term:`GUI domain`:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:219
+#: 738c089d99cb4a5daf689b0f865d285c
+msgid "From the configured qube, ``sys-net``:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:227
+#: d8b46a676802402590a2edfa2582483c
+msgid "Create a new disposable template"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:230
+#: 1b40b921ec914dffa0e04e0b0966ad97
+msgid ""
+"You can create as many disposable templates as you want. First, you need "
+"to :ref:`create an app qube <introduction/getting-started:adding, removing, "
+"and listing qubes>`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:232
+#: debcc2cc419c468e8c5785ec25b1bd9c
+msgid ""
+"Next, go to |qubes-logo-icon|:menuselection:`Qubes App Menu (Q icon) --> "
+"APPS --> <DISPOSABLE_TEMPLATE> --> Settings --> Advanced --> Disposable "
+"template` and enable it, at last, click on :guilabel:`&OK` to accept the "
+"changes and close the window. To modify settings of the disposable template "
+"itself or how programs are run on it, use the :guilabel:`TEMPLATES` tab."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:234
+#: 0d21f36f3d9a49ad9cbef7b2667fd861
+msgid "You can also use the command line equivalent:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:242
+#: fc5097e4475e41e58fcdcd3f2a3a0af1
+msgid ""
+"The ``appmenus-dispvm`` feature is only necessary if you intend to launch "
+"disposables derived from this disposable template via graphical "
+"applications. When enabled, new entries will be available for each "
+"application in |qubes-logo-icon|:menuselection:`Qubes App Menu (Q icon) --> "
+"APPS --> <DISPOSABLE_TEMPLATE> --> <APPLICATION> --> New disposable qube "
+"from <DISPOSABLE_TEMPLATE>` while disposable qube desktop entries will have "
+"``(dvm)`` string inserted. Clicking on this entry will launch the "
+"application in a new disposable based on the disposable template (not in the "
+"disposable template itself)."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:244
+#: c15fcf4324294be6b0411a6cdc36b8b5
+msgid ""
+"Application shortcuts that existed before setting this feature will not be "
+"updated automatically. Please go to |qubes-logo-icon|:menuselection:`Qubes "
+"App Menu (Q icon) --> APPS --> <DISPOSABLE_TEMPLATE> --> Settings`, in "
+"the :guilabel:`Applications` tab, unselect all existing shortcuts by "
+"clicking :guilabel:`<<`, then click :guilabel:`&OK` and close the dialog. "
+"Give it a few seconds and then reopen and re-select all the shortcuts you "
+"want to see in the menu. See :doc:`app menu shortcut troubleshooting </user/"
+"troubleshooting/app-menu-shortcut-troubleshooting>` for background "
+"information."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:247
+#: a57ab72be32e40069acf46c65239adcc
+msgid "Creating named disposables for service qubes"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:250
+#: ab6d6ce63353452f8c1da9a04ba94960
+msgid ""
+"You can use a :term:`named disposable` for a :term:`service qube` (such as "
+"those with the ``sys-*`` naming scheme) as long as they are stateless. For "
+"example, a ``sys-net`` using DHCP or ``sys-usb`` will work. In most cases "
+"``sys-firewall`` will also work, even if you have configured app qube "
+"firewall rules. The only exception is if you require something like qube to "
+"qube communication and have manually edited :program:`nftables` or other "
+"items directly inside the firewall app qube."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:255
+#: d6da27d1c31b4414a2b0d75d2153947b
+msgid "Named disposable for service qubes without PCI devices via GUI"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:258
+#: e4d2b4f5096c4ca3adb1b707964e6856
+msgid ""
+"To create one that has no PCI devices attached, such as for ``sys-"
+"firewall``, create a :ref:`named disposable <user/how-to-guides/how-to-use-"
+"disposables:how to create named disposables>`. Write a name, choose a label "
+"and select :guilabel:`Launch Qube Settings after creation`. "
+"Click :guilabel:`Create new qube` to complete creation. When "
+"the :guilabel:`Qube Settings` opens:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:260
+#: ../../../user/advanced-topics/disposable-customization.rst:314
+#: 671caac9c3704a1ba5e1603b74b74b11 7a78c9ab48fe49cba37a3f95c0ca0a3a
+msgid "In :guilabel:`Basic` tab:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:262
+#: ../../../user/advanced-topics/disposable-customization.rst:316
+#: 04aac9dd4a8e4b1ebc0cfa59e5cc6e53 6ba3509b33e04a9aa092bd1a4c9b1540
+msgid "Check :guilabel:`Start qube automatically on boot`"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:263
+#: c1a3581ca5b648cd9e14d0c6ae2ba05a
+msgid "Set :guilabel:`Net qube` to :guilabel:`sys-net`"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:265
+#: ../../../user/advanced-topics/disposable-customization.rst:319
+#: ../../../user/advanced-topics/disposable-customization.rst:330
+#: e666ae4ee15143d5aa1d8a61b8d23387 c4332dc9fe294e9e9ac40016db213b4c
+#: 0f814880d3df468fa422aad789afcfef
+msgid "In :guilabel:`Advanced` tab:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:267
+#: ../../../user/advanced-topics/disposable-customization.rst:332
+#: 75fc18f1314f42a3bb781e7a4b17c551 58b5c58ec25340c29f53e86e334501fb
+msgid "Check :guilabel:`Provides network`"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:269
+#: ../../../user/advanced-topics/disposable-customization.rst:334
+#: faa4879655b14be7aca1431a9a0ac9cc 89013cf6048f4b2884c91dfaf736385c
+msgid "Click :guilabel:`&OK` to save changes and close the window."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:271
+#: ../../../user/advanced-topics/disposable-customization.rst:336
+#: fc5c04d84d0d4c67a0cd918197478885 1910324084734a2a91245702bac6e9f2
+msgid "On the :term:`GUI domain` terminal, disable disposable's appmenus:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:277
+#: d883029385cc4de0a48ec6d523ac4757
+msgid ""
+"Next, set the old service qube's autostart to false, and update any "
+"references to the old one to instead point to the new in the Qube Settings "
+"of each qube as well as Global Config. For example, ``qvm-prefs work netvm "
+"<SERVICE_QUBE>`` and ``qubes-prefs default_netvm <SERVICE_QUBE``."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:280
+#: 0da5d5f42154451db1b1e2b56e837236
+msgid "Named disposable for service qubes without PCI devices via command line"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:283
+#: 6e0e7030db3a43d2ad7f2ff3e37848f0
+msgid ""
+"To create one that has no PCI devices attached, such as for ``sys-firewall``:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:293
+#: 36c9c04fb71245298134a2e8fa189a33
+msgid ""
+"Next, set the old service qube's ``autostart`` to false, and update any "
+"references to the old one to instead point to the new in the Qube Settings "
+"of each qube as well as Global Config. Also make sure to update "
+"any :doc:`RPC policies </user/advanced-topics/rpc-policy>`, if needed."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:295
+#: 22e8aab3b760478687225a302688a233
+msgid "Here is an example of a complete ``sys-firewall`` replacement:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:309
+#: a18db8af1e454dc9a81c514ff5876460
+msgid "Named disposable for service qubes with PCI devices via GUI"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:312
+#: d6cfb9c81b8b4914bc4fc18b4fddd14a
+msgid ""
+"To create one with a PCI device attached, such as for ``sys-net`` or ``sys-"
+"usb``, create a :ref:`named disposable <user/how-to-guides/how-to-use-"
+"disposables:how to create named disposables>`. Write a name, choose a label "
+"and select :guilabel:`Launch Qube Settings after creation`. "
+"Click :guilabel:`Create new qube` to complete creation. When "
+"the :guilabel:`Qube Settings` opens:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:317
+#: 5bba379b8d8d4dbfa323d48634c9f560
+msgid "Set :guilabel:`Net qube` to :guilabel:`(none)`"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:321
+#: 237636acd86d4555a352b130a54d7d95
+msgid ""
+"In :guilabel:`Virtualization` section, set :guilabel:`Mode` "
+"to :guilabel:`HVM`"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:322
+#: 67ce9c495e914f73b5db2a1040f907c6
+msgid ""
+"In :guilabel:`Memory/CPU` section, uncheck :guilabel:`Include in memory "
+"balancing`"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:324
+#: 19f00f43297349988a62f0d9677456e6
+msgid "In :guilabel:`Devices` tab:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:326
+#: 63735af9a4a249139c030c86c8fead0b
+msgid ""
+"Select devices in the :guilabel:`Available devices` section and attach them "
+"to the qube by clicking on :guilabel:`>`"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:328
+#: ../../../user/advanced-topics/disposable-customization.rst:368
+#: 22981a182fa4453a861bec6ce2bb989c 6dfd510fff3046f7a9b473d12b75520d
+msgid ""
+"Optionally, if this disposable will also provide network access to other "
+"qubes:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:342
+#: ../../../user/advanced-topics/disposable-customization.rst:374
+#: 3b40961d202542f6b53f377e8e2beb39 1667f2be4bd84929b939eb9675c0f306
+msgid ""
+"Next, set the old service qube's autostart to false, and update any "
+"references to the old one, e.g.:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:348
+#: ../../../user/advanced-topics/disposable-customization.rst:380
+#: 404ca7b5b98643a6a18533c3aa85090a 979e36542b4749f3a2cda3485b387408
+msgid ""
+"Also make sure to update any :doc:`RPC policies </user/advanced-topics/rpc-"
+"policy>`, if needed."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:352
+#: 439b1d48e16046f0a030c07526c1b400
+msgid "Named disposable for service qubes with PCI devices via command line"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:354
+#: d0f0fbd040b04731aa1ca5c172e4ab4d
+msgid ""
+"To create one with a PCI device attached, such as for ``sys-net`` or ``sys-"
+"usb``:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:356
+#: 92be587a93bc48d690b1bdc98c97436e
+msgid ""
+"You can use ``qvm-pci`` to :ref:`determine <user/how-to-guides/how-to-use-"
+"pci-devices:\\`\\`qvm-pci\\`\\` usage>` the ``<BDF>``. Also, you will often "
+"need to include the ``-o no-strict-reset=True`` :ref:`option <user/how-to-"
+"guides/how-to-use-pci-devices:no-strict-reset>` with USB controllers."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:382
+#: 4e0241f44a1a489d9c35fa66bed2eb92
+msgid "Here is an example of a complete ``sys-net`` replacement:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:399
+#: ffdbe1fce4e647a99107831c9ef3b6ff
+msgid "Deleting disposable templates"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:402
+#: 596b3c320f904a9daf68d33f0ec8948a
+msgid ""
+"It is only possible to delete a disposable template if certain state is met:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:404
+#: f078e68aa33047fb80adea3cf99b46ce
+msgid "No disposables based on it (preloaded disposables can be ignored)."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:405
+#: bbf154f12ac6414a85d7aa98422a6f3e
+msgid ""
+"No system or qube property links to it (such as ``template`` or "
+"``default_dispvm``)."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:407
+#: a93550d886674482b06590e38248ba14
+msgid ""
+"Let's delete a disposable template with |qubes-logo-"
+"icon|:menuselection:`Qubes App Menu (Q icon) --> TEMPLATES --> "
+"<DISPOSABLE_TEMPLATE> --> Settings --> Basic --> Delete qube`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:409
+#: 5f58ed874e4f4f63a1fc46ebda8c300f
+msgid "Or with the command line equivalent:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:418
+#: b4c42db9d75b4eca934e3bf309ae28bd
+msgid ""
+"The deletion may fail if the qube is still referenced, in that case, proceed "
+"to the next sections."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:421
+#: eb18d23e5e6445219cd74e534b357319
+msgid "Retire the qube from being the system's default disposable template"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:424
+#: 8a91a6a9167949698b67a0033bc49dee
+msgid ""
+"The system's default disposable template may reference "
+"the :samp:`{<DISPOSABLE_TEMPLATE>}`. Let's check if it is being used with |"
+"qubes-logo-icon|:menuselection:`Qubes App Menu (Q icon) --> Settings (icon) "
+"--> Qubes Tools --> Qubes Global Config --> General --> Default disposable "
+"template`. Or the command line equivalent."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:431
+#: ../../../user/advanced-topics/disposable-customization.rst:444
+#: 97f9a032319348a78efca34b4e7f9c98 20ebba5938994c9ebcb023741643ce5d
+msgid ""
+"If the :samp:`{<DISPOSABLE_TEMPLATE>}` is referenced, set an alternative, "
+"and if no alternative is available, set it to an empty value."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:434
+#: a36037e7732142c8a689ce83300c3045
+msgid "Retire the qube from being a qube's default disposable template"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:437
+#: 492fdc03f145457082aee07097c828b5
+msgid ""
+"Now let's check the per qube ``default_dispvm`` property for any qube, in "
+"this case, the ``work`` qube, in |qubes-logo-icon|:menuselection:`Qubes App "
+"Menu (Q icon) --> APPS --> work --> Settings --> Advanced --> Default "
+"disposable template`. Or use the command line equivalent:"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:446
+#: 8aafeced73504feabd664afea6925220
+msgid ""
+"This process must be repeated for every qube that references "
+"the :samp:`{<DISPOSABLE_TEMPLATE>}`."
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:449
+#: 987a7382bdd147988c0644ef5a3a3930
+msgid "Disposable template deletion troubleshooting"
+msgstr ""
+
+#: ../../../user/advanced-topics/disposable-customization.rst:452
+#: 41a583c64a52441d80dce6a01a2f7456
+msgid ""
+"If you still encounter a problem, you may have forgotten to clean an entry. "
+"Looking at the system logs will help you:"
+msgstr ""

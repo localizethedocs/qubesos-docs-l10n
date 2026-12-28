@@ -1,0 +1,304 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:3
+#: 458378710e694554af8703adba90c018
+msgid "How to upgrade a Fedora template in-place"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:6
+#: 1766f2b93bf94aaf91bf481ac61c9ceb
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:8
+#: 1bc33988311f4746b812172c5ebaacd8
+msgid ""
+"Most users will find it easier to doc:`install a fresh template <user/"
+"templates/fedora/fedora:installing>` instead of upgrading in-place. If you "
+"have made customizations or installed additional packages in the current "
+"template that you want to preserve, then upgrading in-place may be the best "
+"way to go."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:11
+#: 611bed5c3d944a36ade1656775009323
+msgid ""
+"This page provides instructions for performing an in-place upgrade of an "
+"installed :doc:`Fedora Template </user/templates/fedora/fedora>`."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:14
+#: d8587b8664e243f8969671c6d50d442e
+msgid ""
+"In what follows the prompt on each line indicates where each command should "
+"be entered: ``dom0``, ``fedora-<old>``, or ``fedora-<new>``, where ``<old>`` "
+"is the fedora version number *from* which you are upgrading, and ``<new>`` "
+"is the fedora version number *to* which you are upgrading. Remember to use "
+"the right template *version*: eg clone ``fedora-<old>-minimal`` to ``fedora-"
+"<new>-minimal``."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:17
+#: 8b3fe5e375fc473fad938f82caf12b58
+msgid "Summary instructions for standard Fedora templates"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:38
+#: 3a17dcb869b34021837f0b0659b30b98
+msgid "Detailed instructions for standard Fedora templates"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:41
+#: b51096128c5747d9b03a8534c338ab26
+msgid ""
+"These instructions will show you how to upgrade the standard Fedora "
+"template. The same general procedure may be used to upgrade any template "
+"based on the standard Fedora template."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:44
+#: 88026b57fb764833bdb6c5361248ad98
+msgid "Ensure the existing template is not running."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:51
+#: ca90709984654553a233b5c0147c5886
+msgid "Clone the existing template and start a terminal in the new template."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:59
+#: 0d4c3f35681a4d3db7f1c04b27da3eea
+msgid "Attempt the upgrade process in the new template."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:68
+#: f82f76e2c506423ca91f3ee0eb586e5b
+msgid ""
+"**Note:** ``dnf`` might ask you to approve importing a new package signing "
+"key. For example, you might see a prompt like this one:"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:80
+#: c40ad6a956c347819f377df28a8ff3fe
+msgid ""
+"This key was already checked when it was installed (notice that the “From” "
+"line refers to a location on your local disk), so you can safely say yes to "
+"this prompt."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:82
+#: f6cb81d6ce5c4422aa039d35f575269b
+msgid ""
+"**Note:** If you encounter no errors, proceed to step 4. If you do encounter "
+"errors, see the next two points first."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:84
+#: 8dc0914e17034acb8351e448f3a4f901
+msgid ""
+"If ``dnf`` reports that you do not have enough free disk space to proceed "
+"with the upgrade process, create an empty file in dom0 to use as a cache and "
+"attach it to the template as a virtual disk."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:92
+#: 840739e4f4e243a7b3a6ed8622e82533
+msgid ""
+"Then reattempt the upgrade process, but this time use the virtual disk as a "
+"cache."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:102
+#: 09fff52d88984d7db9f072991b8ff581
+msgid "If this attempt is successful, proceed to step 4."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:104
+#: 397fefd83ba24927bab81d9609370069
+msgid ""
+"``dnf`` may error with the text: ``At least X MB more space needed on the / "
+"filesystem.`` In this case, one option is to :doc:`resize the template’s "
+"disk image </user/advanced-topics/resize-disk-image>` before reattempting "
+"the upgrade process. (See :ref:`user/templates/fedora/fedora-"
+"upgrade:additional information` below for other options.)"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:109
+#: e7fc9d53264d40ee83633a4fcffc2c00
+msgid ""
+"Check that you are on the correct (new) Fedora release. Do this check only "
+"after completing the upgrade process. This is *not* a troubleshooting "
+"procedure for fixing download issues from the repository. This check simply "
+"verifies that your clone has successfully been upgraded."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:117
+#: 33785dde272a4b2f8acf2d4bde230dbc
+msgid ""
+"(Optional) Trim the new template. (This should :ref:`no longer be necessary "
+"<user/templates/templates:important notes>`, but it does not hurt. Some "
+"users have `reported <https://github.com/QubesOS/qubes-issues/issues/"
+"5055>`__ that it makes a difference.)"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:127
+#: c07d2552eb5d4241aca15bb53a878dc7
+msgid "Shut down the new template."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:134
+#: d85b74e3cfe440f6b36d187e8beeae87
+msgid "Remove the cache file, if you created one."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:142
+#: b3d8ac224fab4f31b11360d69adb158e
+msgid "Set the template-name, which is used by the Qubes updater."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:149
+#: 4022547ecc1e494b9c42abe5c9cad914
+msgid ""
+"(Recommended) :ref:`Switch everything that was set to the old template to "
+"the new template. <user/templates/templates:switching>`"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:151
+#: 105282d367e947bebb5f45e4363c4455
+msgid "(Optional) Make the new template the global default."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:158
+#: 9088c399d14f47bebc9263a93622feed
+msgid ""
+"(Optional) :ref:`Uninstall the old template. <user/templates/"
+"templates:uninstalling>` Make sure that the template you’re uninstalling is "
+"the old one, not the new one!"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:163
+#: 3011baafdd53412d9b11bd79d684bb48
+msgid "Summary instructions for Fedora Minimal templates"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:166
+#: 3423498dcb2b4518873a01bcc386f2f9
+msgid ""
+"**Note:** The prompt on each line indicates where each command should be "
+"entered: ``dom0``, ``fedora-<old>``, or ``fedora-<new>``, where ``<old>`` is "
+"the Fedora version number *from* which you are upgrading, and ``<new>`` is "
+"the Fedora version number *to* which you are upgrading."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:178
+#: c21752aa5e02404795e310d9d812b077
+msgid "(Shut down template by any normal means.)"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:180
+#: 010eaece1850491689e4d7f1626531fe
+msgid ""
+"(If you encounter insufficient space issues, you may need to use the methods "
+"described for the standard template above.)"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:183
+#: e483d9d38aa54954b993d0686f27969e
+msgid "Standalones"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:186
+#: 4b3aec828dbd4683941ba5279b7fa918
+msgid ""
+"The procedure for upgrading a Fedora :doc:`standalone </user/advanced-topics/"
+"standalones-and-hvms>` is the same as for a template."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:189
+#: bebd57a8297d4259902b32fef40db5e4
+msgid "Release-specific notes"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:192
+#: 027e916790314002a566944204eb8254
+msgid ""
+"See the `news <https://www.qubes-os.org/news/>`__ announcement for each "
+"specific template release for any important notices about that particular "
+"release."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:195
+#: aceeac28752240fb9a8f6fe938790ed9
+msgid "End-of-life (EOL) releases"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:198
+#: 3d864bf77b16418ebfcf4eb923ebd663
+msgid ""
+"We strongly recommend against using any Fedora release that has reached `end-"
+"of-life (EOL) <https://fedoraproject.org/wiki/End_of_life>`__. Also "
+"see :doc:`supported releases </user/downloading-installing-upgrading/"
+"supported-releases>`."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:201
+#: a15648fa6a564dd082172241c2ce9a7d
+msgid "Additional information"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:204
+#: 0d41d73caccf41b1b787d1ce1e67b362
+msgid "As mentioned above, you may encounter the following ``dnf`` error:"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:212
+#: ead77c914a0a4e4a969cf12ee40804d9
+msgid "In this case, you have several options:"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:214
+#: f3f4e4cb80634de6b94def57d38c141d
+msgid ""
+":doc:`Increase the template’s disk image size </user/advanced-topics/resize-"
+"disk-image>`. This is the solution mentioned in the main instructions above."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:216
+#: 81b02ca7011a48c1a343a7815a4156cf
+msgid ""
+"Delete files in order to free up space. One way to do this is by "
+"uninstalling packages. You may then reinstall them again after you finish "
+"the upgrade process, if desired). However, you may end up having to increase "
+"the disk image size anyway (see previous option)."
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:218
+#: fddb4fcdf0bf4ab8bfd1f5a15b83f7ca
+msgid ""
+"Do the upgrade in parts, e.g., by using package groups. (First upgrade "
+"``@core`` packages, then the rest.)"
+msgstr ""
+
+#: ../../../user/templates/fedora/fedora-upgrade.rst:220
+#: 71f634ea100149908e22a6f66df662a5
+msgid ""
+"Do not perform an in-place upgrade, see :ref:`Upgrading Fedora templates "
+"<user/templates/fedora/fedora:upgrading>`."
+msgstr ""

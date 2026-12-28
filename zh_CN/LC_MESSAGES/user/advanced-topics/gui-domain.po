@@ -1,0 +1,387 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/advanced-topics/gui-domain.rst:3
+#: 3601558dffe6416e951d53e8019324d6
+msgid "GUI domain"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:7
+#: 3897408f7e5e44d1aa051c0fb45e544a
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:9
+#: cd0b88990412411093ef38449cfe169b
+msgid ""
+"On this page, we describe how to set up a `GUI domain <https://www.qubes-"
+"os.org/news/2020/03/18/gui-domain/>`__. In all the cases, the base "
+"underlying TemplateVM used is ``Fedora`` with ``XFCE`` flavor to match "
+"current desktop choice in ``dom0``. That can be adapted very easily for "
+"other desktops and templates. By default, the configured GUI domain is a "
+"management qube with global admin permissions ``rwx`` but can be adjusted to "
+"``ro`` (see `Introducing the Qubes Admin API <https://www.qubes-os.org/news/"
+"2017/06/27/qubes-admin-api/>`__) in pillar data of the corresponding GUI "
+"domain to setup. For example, pillar data for ``sys-gui`` located at ``/srv/"
+"pillar/base/qvm/sys-gui.sls``. Please note that each GUI domain has no "
+"``NetVM``."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:11
+#: 651f8b74c587462285452f740c5767ac
+msgid ""
+"**Note:** The setup is done using ``SaltStack`` formulas with the "
+"``qubesctl`` tool. When executing it, apply step can take time because it "
+"needs to download latest Fedora XFCE TemplateVM and install desktop "
+"dependencies."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:14
+#: 2a7a5e6a66244ef19b64957cd385509e
+msgid "Hybrid GUI domain (``sys-gui``)"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:17
+#: 0caaa2d23f2548819d007ad9edc32f1f
+msgid ""
+"Here, we describe how to setup ``sys-gui`` that we call *hybrid mode* or "
+"referenced as a *compromise solution* in `GUI domain <https://www.qubes-"
+"os.org/news/2020/03/18/gui-domain/>`__."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:19
+#: f26b2a96b8574ab3ac923da704ff7aab
+msgid "|sys-gui|"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:207
+#: e7dd026a6f5346ee95578fe67da20202
+msgid "sys-gui"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:21
+#: 1a094504040f4eddaa82fc2001e83e28
+msgid "In ``dom0``, enable the formula for ``sys-gui`` with pillar data:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:29
+#: ../../../user/advanced-topics/gui-domain.rst:74
+#: ../../../user/advanced-topics/gui-domain.rst:121
+#: de53870793d0497da23c3e1fdacdf6d0 c3baeffd56944181a1214629eb9de408
+#: 044662af3ed84a098d161b3103900b05
+msgid "then, execute it:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:36
+#: d340473c7c1a4811a13b64ef4c259069
+msgid "You can now disable the ``sys-gui`` formula:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:43
+#: 8ca8af75b6e141db8cd40f3ce933816c
+msgid ""
+"Note that the ``default_guivm`` qubes global property has not been changed. "
+"You can confirm this with:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:49
+#: 7b07586881d04a1499849d517b690048
+msgid ""
+"If you want to change the global property, use the same command specifying "
+"``sys-gui``."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:52
+#: f887c078fc6c47b5b0526a08337f6b6c
+msgid ""
+"To use sys-gui, shutdown all your running qubes , and log out. Before you "
+"log back in change the session type to **GUI domain (sys-gui)** in the top "
+"right corner of the login screen. Once logged in, you are running ``sys-"
+"gui`` as a fullscreen window and you can work as if you were in the ``dom0`` "
+"desktop."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:54
+#: 73e24906536f4f2ca489e8ec87f6f884
+msgid ""
+"**Note:** In order to go back to ``dom0`` desktop, you need to logout and "
+"then change the  ``lightdm`` session to **Session Xfce**."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:57
+#: d971fd873f32470fac3be05f9a58e777
+msgid "GPU GUI domain (``sys-gui-gpu``)"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:60
+#: 65cafa115022452ea26c8c2a241d0203
+msgid ""
+"Here, we describe how to setup ``sys-gui-gpu`` which is a GUI domain with "
+"*GPU passthrough* in `GUI domain <https://www.qubes-os.org/news/2020/03/18/"
+"gui-domain/>`__."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:62
+#: b91afe5204dd4adeb84f5b4fedf34a99
+msgid ""
+"**Note:** the purpose of ``sys-gui-gpu`` is to improve Qubes OS security by "
+"detaching the GPU from dom0, this is not intended to improve GPU related "
+"performance within qubes, and this will not improve performance."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:64
+#: 76e107544b3f49609c9bf8ee9840d286
+msgid "|sys-gui-gpu|"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:210
+#: 94e996cd90414827800a00d0166cfa52
+msgid "sys-gui-gpu"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:66
+#: 1d994e66101c45b78ae1720e154c0c48
+msgid "In ``dom0``, enable the formula for ``sys-gui-gpu`` with pillar data:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:81
+#: 8e7362335839445ea3a14062aa2cfaf4
+msgid "You can now disable the ``sys-gui-gpu`` formula:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:88
+#: 244cc0f1576a4d54b1df2c5a23792b59
+msgid ""
+"One more step is needed: attaching the actual GPU to ``sys-gui-gpu``. This "
+"can be done either manually via ``qvm-pci`` (remember to enable permissive "
+"option), or via:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:95
+#: e1f1fe5119e64ed29bf531bc06ee2292
+msgid ""
+"The latter option assumes Intel graphics card (it has hardcoded PCI "
+"address). If you don’t have Intel graphics card, please use the former "
+"method with ``qvm-pci`` (see :doc:`How to use PCI devices </user/how-to-"
+"guides/how-to-use-pci-devices>`)."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:97
+#: c024382c65e5452bbd67c35b62b115f2
+msgid ""
+"**Note:** Some platforms can have multiple GPU. For example on laptops, it "
+"is usual to have HDMI or DISPLAY port linked to the secondary GPU (generally "
+"called *discrete GPU*). In such case, you have to also attach the secondary "
+"GPU to ``sys-gui-gpu`` with permissive option."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:99
+#: a528379a5fa94731ad003828d2d86d5c
+msgid ""
+"At this point, you need to reboot your Qubes OS machine in order to boot "
+"into ``sys-gui-gpu``."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:101
+#: 42f67afdedd04923868b0fb4be4d9bbb
+msgid ""
+"**Note:** For some platforms, it can be sufficient to shutdown all the "
+"running qubes and starting ``sys-gui-gpu``. Unfortunately, it has been "
+"observed that detaching and attaching some GPU cards from ``dom0`` to ``sys-"
+"gui-gpu`` can freeze computer. We encourage reboot to prevent any data loss."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:103
+#: 0da89d81191649528bf6c9049855cf7f
+msgid ""
+"Once, ``lightdm`` is started, you can log as ``user`` where ``user`` refers "
+"to the first ``dom0`` user in ``qubes`` group and with corresponding "
+"``dom0`` password. A better approach for handling password is currently "
+"discussed in `QubesOS/qubes-issues#6740 <https://github.com/QubesOS/qubes-"
+"issues/issues/6740>`__."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:106
+#: 198e6f2cdf51422ebbc45dba8560ebbc
+msgid "VNC GUI domain (``sys-gui-vnc``)"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:109
+#: 9dda705a67d240e29fabbd7da0fef7fb
+msgid ""
+"Here, we describe how to setup ``sys-gui-vnc`` that we call a *remote* GUI "
+"domain or referenced as *with a virtual server* in `GUI domain <https://"
+"www.qubes-os.org/news/2020/03/18/gui-domain/>`__."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:111
+#: 9fe92db685cd46a4826e761cf142be69
+msgid "|sys-gui-vnc|"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:213
+#: 35c29881fc534c83ad6fc21fd174a10c
+msgid "sys-gui-vnc"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:113
+#: 09ae42af4ddd46fda2c8f9489d70e699
+msgid "In ``dom0``, enable the formula for ``sys-gui-vnc`` with pillar data:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:128
+#: 0fe0c561590b43a8a3407d89a36150b0
+msgid "You can now disable the ``sys-gui-vnc`` formula:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:135
+#: b84cb17fc1514dee940eeacf48d2d5f1
+msgid ""
+"At this point, you need to shutdown all your running qubes as the "
+"``default_guivm`` qubes global property has been set to ``sys-gui-vnc``. "
+"Then, you can start ``sys-gui-vnc``:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:142
+#: cfaad4b6903f44e5ae94278a167e460c
+msgid ""
+"A VNC server session is running on ``localhost:5900`` in ``sys-gui-vnc``. In "
+"order to reach the ``VNC`` server, we encourage to not connect ``sys-gui-"
+"vnc`` to a ``NetVM`` but rather to use another qube for remote access, say "
+"``sys-remote``. First, you need to bind port 5900 of ``sys-gui-vnc`` into a "
+"``sys-remote`` local port (you may want to use another port than 5900 to "
+"reach ``sys-remote`` from the outside). For that, use ``qubes.ConnectTCP`` "
+"RPC service (see :doc:`Firewall </user/security-in-qubes/firewall>`. Then, "
+"you can use any ``VNC`` client to connect to you ``sys-remote`` on the "
+"chosen local port (5900 if you kept the default one). For the first "
+"connection, you will reach ``lightdm`` for which you can log as ``user`` "
+"where ``user`` refers to the first ``dom0`` user in ``qubes`` group and with "
+"corresponding ``dom0`` password."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:144
+#: 81f23ff0bc1c4752b68cd0c898e85afe
+msgid ""
+"**Note:** ``lightdm`` session remains logged even if you disconnect your "
+"``VNC`` client. Ensure to lock or log out before disconnecting your ``VNC`` "
+"client session."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:146
+#: c7670bf80f3040eaa120e5f70db23b77
+msgid ""
+"**WARNING**: This setup raises multiple security issues: 1) Anyone who can "
+"reach the ``VNC`` server, can take over the control of the Qubes OS machine, "
+"2) A second client can connect even if a connection is already active and "
+"potentially get disconnected, 3) You can get disconnected by some unrelated "
+"network issues. Generally, if this ``VNC`` server is exposed to open "
+"network, it must be protected with some other (cryptographic) layer like "
+"``VPN``. The setup as is, is useful only for purely testing machine."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:149
+#: 4442a2c1196247c88a16048b4e96e106
+msgid "Major Known issues"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:153
+#: 33ed2e6b7d0a495fa21d2bc74a71c2dc
+msgid "Application menu lacks qubes entries in a fresh GUI domain"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:156
+#: 7ee6c8dbd8c6430892014a2c3148768d
+msgid ""
+"See `QubesOS/qubes-issues#5804 <https://github.com/QubesOS/qubes-issues/"
+"issues/5804>`__"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:159
+#: f5b3d10cae054a41a9ec8d8a65807279
+msgid "Cannot update dom0 from sys-gui"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:162
+#: 5dd0865e9ea044ed8ee226cdba586322
+msgid ""
+"See `QubesOS/qubes-issues#8934 <https://github.com/QubesOS/qubes-issues/"
+"issues/8934>`__"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:166
+#: 91881c49b5984a5384c0a0d16923b436
+msgid "Power saving/screensaver issues"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:169
+#: cf6d563c176049d6b522ba4857bbacca
+msgid ""
+"See `QubesOS/qubes-issues#9033 <https://github.com/QubesOS/qubes-issues/"
+"issues/9033>`__, `QubesOS/qubes-issues#9384 <https://github.com/QubesOS/"
+"qubes-issues/issues/9384>`__"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:173
+#: fe47d981fb01490b821070564cce2f1c
+msgid "Other GUI domain issues"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:175
+#: 65067634de2a4c7fa581d515f49ae54b
+msgid ""
+"There are a number of other issues affecting use of the GUI domain, and some "
+"proposed enhancements. Please review these at ``QubesOS/qubes-issues`` using "
+"the label `C: gui-domain <https://github.com/QubesOS/qubes-issues/issues?"
+"q=is%3Aopen%20is%3Aissue%20label%3A%22C%3A%20gui-domain%22>`__ ."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:179
+#: 277d1c3539c4402597e75d095efbc18b
+msgid "Reverting sys-gui"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:182
+#: 2a44addae34f497bb4ad0dd3f5da6033
+msgid "The following commands have to be run in ``dom0``."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:184
+#: da7567e4dba84546847c6c147c242937
+msgid ""
+"**Note:** For the case of ``sys-gui-gpu``, you need to prevent Qubes OS "
+"autostart of any qube to reach ``dom0``. For that, you need to boot Qubes OS "
+"with ``qubes.skip_autostart`` GRUB parameter."
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:186
+#: dbc6dbf487864a3d84b520aea9a8a3ff
+msgid "Set ``default_guivm`` as ``dom0``:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:193
+#: d90196f5b5e343a28f6a64bfb3ca7697
+msgid ""
+"and for every selected qubes not using default value for GUI domain "
+"property, for example with a qube ``personal``:"
+msgstr ""
+
+#: ../../../user/advanced-topics/gui-domain.rst:200
+#: 2dda31f9b8ef4d4fbde29ef291e6e727
+msgid "You are now able to delete the GUI domain, for example ``sys-gui-gpu``:"
+msgstr ""

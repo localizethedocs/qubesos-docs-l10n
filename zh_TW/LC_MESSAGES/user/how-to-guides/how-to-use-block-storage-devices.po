@@ -1,0 +1,488 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:3
+#: 31a98c3df7df47c3927a3a32ec0a3c33
+msgid "How to use block storage devices"
+msgstr "如何使用區塊儲存裝置"
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:5
+#: 554ce383b7cf46f0a989f4e15ae832f0
+msgid ""
+"*This page is part of* :doc:`device handling in qubes </user/how-to-guides/"
+"how-to-use-devices>` *.*"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:7
+#: 240f48bc81474208b47c35890c7377bd
+msgid ""
+"If you don’t know what a “block device” is, just think of it as a fancy way "
+"to say “something that stores data”."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:10
+#: d53797da47eb4920b7a878ee1aa8b07b
+msgid "Using the Qubes Devices Widget to Attach a Drive"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:12
+#: 3a1e6a3fa0a64135aecd88f81df4fab5
+msgid ""
+"(**Note:** In the present context, the term “USB drive” denotes any `USB "
+"mass storage device <https://en.wikipedia.org/wiki/"
+"USB_mass_storage_device_class>`__. In addition to smaller flash memory "
+"sticks, this includes things like USB external hard drives.)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:14
+#: b002030dceb34a6780437bca0ec5e501
+msgid ""
+"Qubes OS supports the ability to attach a USB drive (or just its partitions) "
+"to any qube easily, no matter which qube handles the USB controller."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:21
+#: a6466900fe9946ce854a330d42a18f3d
+msgid "Qubes Devices widget tray icon"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:23
+#: b9df159a38814a17951a2bdeefe8ae96
+msgid ""
+"Attaching USB drives is integrated into the :guilabel:`Qubes Devices "
+"widget`. Simply insert your USB drive and click on the widget. You will see "
+"multiple entries for your USB drive; typically, ``sys-usb:sda``, ``sys-"
+"usb:sda1``, and ``sys-usb:2-1`` for example. Entries starting with a number "
+"(e.g. here ``2-1``) are the :doc:`whole usb-device </user/how-to-guides/how-"
+"to-use-usb-devices>`. Entries without a number (e.g. here ``sda``) are the "
+"whole block-device. Other entries are partitions of that block-device (e.r. "
+"here ``sda1``)."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:25
+#: 67c4264ee60844de8ed74e7543375aa6
+msgid ""
+"The simplest option is to attach the entire block drive. In our example, "
+"this is ``sys-usb:sda``, so hover over it. This will pop up a submenu "
+"showing running VMs to which the USB drive can be connected. Click on one "
+"and your USB drive will be attached!"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:27
+#: cfd11814dcb84afb965eb89efbf55836
+msgid ""
+"**Note:** attaching individual partitions (e.g. ``sys-usb:sda1``) can be "
+"slightly more secure because it doesn’t force the target app qube to parse "
+"the partition table. However, it often means the app qube won’t detect the "
+"new partition and you will need to manually mount it inside the app qube. "
+"See below for more detailed steps."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:30
+#: f4566deba52f45c78d065f56669084e4
+msgid "Block Devices in VMs"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:32
+#: 1bfa923bf34f4a3da9cf292d46db5d52
+msgid ""
+"If not specified otherwise, block devices will show up as ``/dev/xvdi*`` in "
+"a linux VM, where ``*`` may be the partition-number. If a block device isn’t "
+"automatically mounted after attaching, open a terminal in the VM and execute:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:40
+#: 494215bcf1d34d358727c895d49f20c7
+msgid ""
+"where ``xvdi2`` needs to be replaced with the partition you want to mount. "
+"This will make your drive content accessible under ``~/mnt``."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:42
+#: 9481dd00d5cc499e85b2d29e3967f303
+msgid ""
+"Beware that when you attach a whole block device, partitions can be "
+"identified by their trailing integer (i.e. ``/dev/xvdi2`` for the second "
+"partition, ``/dev/xvdi`` for the whole device), whereas if you attach a "
+"single partition, the partition has *no trailing integer*."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:44
+#: 3f3d0c30ec5c4ef3a69edc445a836cd9
+msgid ""
+"If several different block-devices are attached to a single VM, the last "
+"letter of the device node name is advanced through the alphabet, so after "
+"``xvdi`` the next device will be named ``xvdj``, the next ``xvdk``, and so "
+"on."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:46
+#: 9460dd23d2404df98229aabfeb4acb0e
+msgid ""
+"To specify this device node name, you need to use the command line tool and "
+"its :ref:`frontend-dev-option <user/how-to-guides/how-to-use-block-storage-"
+"devices:frontend-dev>`."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:49
+#: 667a97c27a154ad7b19dea53e9b1f754
+msgid "Command Line Tool Guide"
+msgstr "命令行工具指南"
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:51
+#: 73afcfb2ffcb42b998a3c35ee35ad9d9
+msgid ""
+"The command-line tool you may use to mount whole USB drives or their "
+"partitions is ``qvm-block``, a shortcut for ``qvm-device block``."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:53
+#: c0410d0b8a884c1a9a8ee9fd97db25a4
+msgid ""
+"``qvm-block`` won’t recognise your device by any given name, but rather the "
+"device-node the sourceVM assigns. So make sure you have the drive available "
+"in the sourceVM, then list the available block devices (step 1.) to find the "
+"corresponding device-node."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:55
+#: c7e31737129a46f284dc54307d56da03
+msgid ""
+"In case of a USB-drive, make sure it’s attached to your computer. If you "
+"don’t see anything that looks like your drive, run ``sudo udevadm trigger --"
+"action=change`` in your USB-qube (typically ``sys-usb``)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:57
+#: 3e5f280641fd47c4abd952e63d7328bd
+msgid ""
+"In a dom0 console (running as a normal user), list all available block "
+"devices:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:63
+#: 9cb3254dfc2842bea40d276d15ed548d
+msgid ""
+"This will list all available block devices in your system across all VMs. "
+"The name of the qube hosting the block device is displayed before the colon "
+"in the device ID. The string after the colon is the ID of the device used "
+"within the qube, like so:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:70
+#: 74aaf29d7fbd48b5bbc4a463afcf30bb
+msgid ""
+"Assuming your block device is attached to ``sys-usb`` and its device node is "
+"``sdb``, we attach the device to a qube with the name ``work`` like so:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:76
+#: ddc2b9869b5143a18ca7b9994a299941
+msgid ""
+"This will attach the device to the qube as ``/dev/xvdi`` if that name is not "
+"already taken by another attached device, or ``/dev/xvdj``, etc."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:78
+#: 6546ae5d765841e883d5a9ced1db4410
+msgid ""
+"You may also mount one partition at a time by using the same command with "
+"the partition number, e.g. ``sdb1``."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:80
+#: d8b53d80e4144597927de70538e2ef4e
+msgid ""
+"The block device is now attached to the qube. If using a default qube, you "
+"may open the Nautilus file manager in the qube, and your drive should be "
+"visible in the **Devices** panel on the left. If you’ve attached a single "
+"partition (e.g. ``sdb2`` instead of ``sdb`` in our example), you may need to "
+"manually mount before it becomes visible:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:88
+#: 4238ebaefd8c4309b0af3ced380751c9
+msgid ""
+"When you finish using the block device, click the eject button or right-"
+"click and select **Unmount**."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:90
+#: 7e5fce96bb1548d38c86be1e21656cce
+msgid "If you’ve manually mounted a single partition in the above step, use:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:96
+#: 080a746193d44620a0f4cbd12ebf89fd
+msgid "In a dom0 console, detach the device"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:102
+#: c589dd27eb5c44ad9e62a2d6fa150acd
+msgid "You may now remove the device or attach it to another qube."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:105
+#: 18e2bc76d3b1424491d6b18d33797250
+msgid "Recovering From Premature Device Destruction"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:107
+#: 318b610e12ec4647b0265bfe8ea0c8f2
+msgid ""
+"If you fail to detach the device before it’s destroyed in the sourceVM "
+"(e.g. by physically detaching the thumbdrive), `there will be problems "
+"<https://github.com/QubesOS/qubes-issues/issues/1082>`__."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:109
+#: 5430dac7fee24845bb04af7ba55b1df2
+msgid "To recover from this error state, in dom0 run"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:115
+#: 41ee1a695f6046e29d714fab6c0d8919
+msgid ""
+"(where ``targetVM`` is to be replaced with the VM name you attached the "
+"device to and ``xvdi`` is to be replaced with the used `frontend device node "
+"<#frontend-dev>`__.)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:117
+#: 59d72200eddf4d08af05739236d11967
+msgid ""
+"However, if the block device originated in dom0, you will have to refer to "
+"the next section."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:120
+#: 8822dfd9094b451cbd0a6f91dbfb8bee
+msgid "What if I removed the device before detaching it from the VM?"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:122
+#: 89c0e22c7ef545f3ac2aeae2939deef2
+msgid ""
+"Currently (until issue `1082 <https://github.com/QubesOS/qubes-issues/issues/"
+"1082>`__ gets implemented), if you remove the device before detaching it "
+"from the qube, Qubes OS (more precisely, ``libvirtd``) will think that the "
+"device is still attached to the qube and will not allow attaching further "
+"devices under the same name. The easiest way to recover from such a "
+"situation is to reboot the qube to which the device was attached. If this "
+"isn’t an option, you can manually recover from the situation by following "
+"these steps:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:124
+#: 233784eca4834664a026b822282a7b08
+msgid ""
+"Physically connect the device back. You can use any device as long as it "
+"will be detected under the same name (for example, ``sdb``)."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:126
+#: 63b371b7e6cb4a499e5fc2ece6ea3bee
+msgid ""
+"Attach the device manually to the same VM using the ``xl block-attach`` "
+"command. It is important to use the same “frontend” device name (by default, "
+"``xvdi``). You can get it from the ``qvm-block`` listing:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:134
+#: 2dbbfba4471e4ac3b7c73169291b3147
+msgid ""
+"In above example, all ``xl block-attach`` parameters can be deduced from the "
+"output of ``qvm-block``. In order:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:136
+#: 069e43b0cfe24a728baa3ca55bee1e1b
+msgid ""
+"``testvm`` - name of target qube to which device was attached - listed in "
+"brackets by ``qvm-block`` command"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:138
+#: bfdeca1f77284e8fb1e93d63d7937fb2
+msgid ""
+"``phy:/dev/sda`` - physical path at which device appears in source qube "
+"(just after source qube name in ``qvm-block`` output)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:140
+#: a3a263a0331b4b9185f5a3d9bfcc69b6
+msgid ""
+"``backend=sys-usb`` - name of source qube, can be omitted in the case of dom0"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:142
+#: e8a2b51a60c64b549f6dadc4da25f79d
+msgid ""
+"``xvdi`` - “frontend” device name (listed at the end of line in ``qvm-"
+"block`` output)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:144
+#: 9a9e7af50c1b4d859a1fbe805e150c02
+msgid ""
+"Now properly detach the device, either using Qubes VM Manager or the ``qvm-"
+"block -d`` command."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:147
+#: 7c6f600bf7b9493e8e1fc2e230d257ce
+msgid "Attaching a File"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:149
+#: f9ed7ba68f7649df902265ae88c41eb8
+msgid ""
+"To attach a file as block device to another qube, first turn it into a "
+"loopback device inside the sourceVM."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:151
+#: 921beb9e2d624fcba0c4b7e90925cee6
+msgid "In the linux sourceVM run"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:157
+#: cd41754c923d4dc3ba23fcb38d46e15d
+msgid ""
+"`This command <https://linux.die.net/man/8/losetup>`__ will create the "
+"device node ``/dev/loop0`` or, if that is already in use, increase the "
+"trailing integer until that name is still available. Afterwards it prints "
+"the device-node-name it found."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:159
+#: 842e80ee183b4f71ada320fe729d27f1
+msgid ""
+"If you want to use the GUI, you’re done. Click the :guilabel:`Qubes Devices "
+"widget` and select the ``loop0``-device to attach it to another qube."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:161
+#: d5181bae3aac4f0e8f11b826b2fbeb3a
+msgid "If you rather use the command line, continue:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:163
+#: 17a35fdc98874eb0b6394b29c26f8b7d
+msgid ""
+"In dom0, run ``qvm-block`` to display known block devices. The newly created "
+"loop device should show up:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:171
+#: d7465b4d9bc242538a22c04a63b0b2e3
+msgid "Attach the ``loop0``-device using qvm-block as usual:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:177
+#: d575541f8ea240bfb744b3820abf99da
+msgid ""
+"After detaching, destroy the loop-device inside the sourceVM as follows:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:184
+#: 21220bd1061c44f68b60057189799d0b
+msgid "Additional Attach Options"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:186
+#: d7835f8eb7fd48bb8e0ce9f7f36d47fe
+msgid ""
+"Attaching a block device through the command line offers additional "
+"customisation options, specifiable via the ``--option``/``-o`` option. (Yes, "
+"confusing wording, there’s an `issue for that <https://github.com/QubesOS/"
+"qubes-issues/issues/4530>`__.)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:189
+#: 3c2cf372c1514a2ebd2febbed844119b
+msgid "frontend-dev"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:191
+#: b97d6fb1f244459a9696f60676d5c357
+msgid ""
+"This option allows you to specify the name of the device node made available "
+"in the targetVM. This defaults to ``xvdi`` or, if already occupied, the "
+"first available device node name in alphabetical order. (The next one tried "
+"will be ``xvdj``, then ``xvdk``, and so on …)"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:193
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:208
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:227
+#: 9e1a7084e9c04a6fae3a2f4a809d5704 d8eb18a41d7345dea37a510304626d1b
+#: 116218214c764daf88ff86ecb2bac90a
+msgid "usage example:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:199
+#: 6970ab58129d43cd9ec7c2fc78e3c59d
+msgid ""
+"This command will attach the partition ``sda1`` to ``work`` as ``/dev/xvdz``."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:202
+#: 550c6e1062c24de8bc769793ad2a5992
+msgid "read-only"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:204
+#: df16fe2c53bc4beda309a96640b50e27
+msgid ""
+"Attach device in read-only mode. Protects the block device in case you don’t "
+"trust the targetVM."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:206
+#: 8127db0562944f4badc89c880aa1ff15
+msgid "If the device is a read-only device, this option is forced true."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:214
+#: e7e7cfc26cb248ca9495d518abe0c1bb
+msgid "There exists a shortcut to set read-only ``true``, ``--ro``:"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:220
+#: d4a3170ab5a1481cbd9fcbf0da819fd2
+msgid "The two commands are equivalent."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:223
+#: 731cb13ddf4a4a1badcd8a45f13d908c
+msgid "devtype"
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:225
+#: 34d39cbfb4fd400ba16d5cf52ad6bae3
+msgid ""
+"Usually, a block device is attached as disk. In case you need to attach a "
+"block device as cdrom, this option allows that."
+msgstr ""
+
+#: ../../../user/how-to-guides/how-to-use-block-storage-devices.rst:233
+#: 521dd68be8f14274bef11b23189bbe62
+msgid "This option accepts ``cdrom`` and ``disk``, default is ``disk``."
+msgstr ""

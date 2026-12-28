@@ -1,0 +1,476 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/building/development-workflow.rst:3
+#: 583ee1408de24e40983224f87dffdc1b
+msgid "Development workflow"
+msgstr "開發工作流程"
+
+#: ../../../developer/building/development-workflow.rst:6
+#: e298e27466b44a0a9c6e6191abf8c41e
+msgid "A workflow for developing Qubes OS+"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:8
+#: 470a7d26aa5f47f2ba5100239df4aeca
+msgid ""
+"To begin, setup :doc:`QubesBuilder </developer/building/qubes-builder-v2>`. "
+"This guide assumes you’re using qubes-builder v2 to build Qubes."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:11
+#: b05dd3d5a5c04d068638f57651cb08bf
+msgid "Repositories and committing Code"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:14
+#: 73871fc678904091976fb7aa2c3ab552
+msgid ""
+"Qubes source code is split into many git repos. These are all contained in "
+"the ``artifacts/sources`` directory under qubes-builder. Subdirectories "
+"there are separate components, stored in separate git repositories."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:16
+#: ed6040e5cb424920b5aaf7d77221c2f6
+msgid ""
+"The best way to write and contribute code is to create a git repo somewhere "
+"(e.g., GitHub) for the repo you are interested in editing (e.g., ``qubes-"
+"manager``, ``core-agent-linux``, etc). To integrate your repo with the rest "
+"of Qubes, cd to the repo directory and add your repository as a remote in git"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:18
+#: cc29d3f5d9e34472915188d713684a9e
+msgid "**Example:**"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:27
+#: abd24b811cc049fa9754cb6bd793234b
+msgid ""
+"You can then proceed to easily develop in your own branches, pull in new "
+"commits from the dev branches, merge them, and eventually push to your own "
+"repo."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:29
+#: d16adc7faea94e0e8d3e4cf8ab969f88
+msgid ""
+"When you are ready to submit your changes to Qubes to be merged, push your "
+"changes, then create a signed git tag (using ``git tag -s``). Finally, send "
+"a letter to the Qubes listserv describing the changes, and including a link "
+"to your repository. If you are using GitHub you can instead create a pull "
+"request. Don’t forget to include the public PGP key you use to sign your "
+"tags."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:32
+#: 14f4d9effda54f329f09b597c3a7113d
+msgid "Kernel-specific notes"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:36
+#: bc14b0f03c744b39b8e7232aa3ad94df
+msgid ""
+"Prepare fresh version of kernel sources, with Qubes-specific patches applied"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:39
+#: ../../../developer/building/development-workflow.rst:61
+#: 3670a0b044de4025b3eec471612bbef7 2f923eb617504dfaa01a3fe9f10594b5
+msgid "In ``qubes-builder/artifacts/sources/linux-kernel``:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:47
+#: f735cbcf589e4a569298cd7dc43c978b
+msgid "The resulting tree will be in kernel-<VERSION>/linux-<VERSION>:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:58
+#: 440b191277a44d1eaf25580e0ff7e487
+msgid "Go to the kernel tree and update the version"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:70
+#: 7a30673cd21146719b5fba5ef80cc897
+msgid "Changing the config"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:73
+#: 9eeecb4950874c8d9358c075d68bafd8
+msgid "In ``kernel-3.4.18/linux-3.4.18``:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:82
+#: 1a442cb6a30a45138d7f7090a80c4701
+msgid ""
+"Now change the configuration. For example, in ``kernel-3.4.18/linux-3.4.18``:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:90
+#: 82d9754376ea4463bdc9ea75c34b490f
+msgid "Copy the modified config back into the kernel tree:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:99
+#: a6877f01194748c984b2c44b15f8bf68
+msgid "Patching the code"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:102
+#: fbd35beb314a4cad88241ec037d6ec5d
+msgid ""
+"TODO: describe the workflow for patching the code, below are some random "
+"notes, not working well"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:125
+#: 32d5cb4f4386424ebbf2531e919226aa
+msgid "Building RPMs"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:128
+#: 37383dea545c455f8963cb373cb9cc3c
+msgid ""
+"Now is a good moment to make sure you have changed the kernel release name "
+"in rel file. For example, if you change it to ‘1debug201211116c’ the "
+"resulting RPMs will be named "
+"‘kernel-3.4.18-1debug20121116c.pvops.qubes.x86_64.rpm’. This will help "
+"distinguish between different versions of the same package."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:130
+#: c9ff6b01446e4b4ca98d60c7335cb7a4
+msgid ""
+"You might want to take a moment here to review (git diff, git status), "
+"commit your changes locally."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:132
+#: 43529113320d4c0ab9d71d1a8432b9e6
+msgid "To actually build RPMs, in qubes-builder:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:140
+#: 298df040e2d2497caa3f0e998d325367
+msgid ""
+"RPMs will appear in ``artifacts/repository/destination_name/package_name`` "
+"(for example ``artifacts/repository/host-fc37/linux-kernel-6.6.31-1.1/``"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:143
+#: 3760b6bb77424052a87f33edc5ade64a
+msgid ""
+"Useful :doc:`QubesBuilder </developer/building/qubes-builder-v2>` commands"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:146
+#: daebd48c88f34985a922cb3eff4b596a
+msgid "``./qb package diff`` - show uncommitted changes"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:148
+#: a5342ae0a26f4ddcbedae3de2f64b06c
+msgid ""
+"``./qb repository check-release-status-for-component`` and ``./qb repository "
+"check-release-status-for-template`` - show version of each component/"
+"template (based on git tags)"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:150
+#: 162072014d4f4a9c94851d45388f574e
+msgid "``./qb package sign`` - sign built packages"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:152
+#: 707132ae4bf74d139932bcdc64ef559c
+msgid ""
+"``./qb package publish`` and ``./qb package upload`` - publish signed "
+"packages and upload published repository"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:157
+#: fb7f09ed242442038b7942e822767273
+msgid "Copying Code to dom0"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:160
+#: de36408636f74f52b4014ee28cb05c58
+msgid ""
+"When developing it is convenient to be able to rapidly test changes. "
+"Assuming you’re developing Qubes on Qubes, you should be working in a "
+"special VM for Qubes and occasionally you will want to transfer code or RPMs "
+"back to dom0 for testing."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:162
+#: ef5a3556705049ec8bcf7c5b083d1f89
+msgid "Here are some handy scripts Marek has shared to facilitate this."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:164
+#: 5e46d438f30c40eaba61061dec9d195e
+msgid ""
+"You may also like to run your :doc:`test environment on separate machine </"
+"developer/debugging/test-bench>`."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:167
+#: 1cfa44b59f6a46a5adf8a78c7b10f0cb
+msgid "Syncing dom0 files"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:170
+#: f1edae50aa8942b086b489b114962b8d
+msgid "TODO: edit this script to be more generic"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:200
+#: 8ad7d430cf5c478e8d11d83d863f01f7
+msgid "Apply qvm-tools"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:203
+#: c2005a3fcc3b476894c587b58c3ce335
+msgid "TODO: make it more generic"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:217
+#: 2844ef3d9c9d4a36862f8b269ef8e653
+msgid "Copy from dom0 to an appvm"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:236
+#: 2beeefcb0b8648eba24fbb8a3b28e7c3
+msgid "Git connection between VMs"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:239
+#: e1163ab0bdfd44f3b105d45259d476e6
+msgid ""
+"Sometimes it’s useful to transfer git commits between VMs. You can use ``git "
+"format-patch`` for that and simply copy the files. But you can also setup "
+"custom qrexec service for it."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:241
+#: 95d018bb3aae42aeacc8cb3c0e869e41
+msgid ""
+"Below example assumes that you use ``builder-RX`` directory in target VM to "
+"store sources in qubes-builder layout (where ``X`` is some number). Make "
+"sure that all the scripts are executable."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:243
+#: 6a6e30945e47495c9a34805fd0d961eb
+msgid ""
+"Service file (save in ``/usr/local/etc/qubes-rpc/local.Git`` in target VM):"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:272
+#: d1b8b10cc4754cb39ce136b43a0f4315
+msgid "Client script (save in ``~/bin/git-qrexec`` in source VM):"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:284
+#: 315f3d14f417463798579153120fbf27
+msgid ""
+"You will also need to setup qrexec policy in dom0 (``/etc/qubes-rpc/policy/"
+"local.Git``)."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:286
+#: ece765c913f2455c91f856e1c152b67f
+msgid "Usage:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:295
+#: 4ade55a6023042c7899c6f02d49404fb
+msgid "You can create ``~/bin/add-remote`` script to ease adding remotes:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:312
+#: 050e86013ae744d59d644f8d400ad8d4
+msgid ""
+"It should be executed from component top level directory. This script takes "
+"one argument - remote name. If it is ``tb``, then it creates qrexec-based "
+"git remote to ``testbuilder`` VM. Otherwise it creates remote pointing at "
+"GitHub account of the same name. In any case it points at repository "
+"matching current directory name."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:315
+#: b0550b504482459b9dbd4c7e0149decc
+msgid "Sending packages to different VM"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:318
+#: 1e2cb2177d034364a86944fb9b327d4a
+msgid ""
+"Other useful script(s) can be used to setup local package repository hosted "
+"in some VM. This way you can keep your development VM behind firewall, while "
+"having an option to expose some yum/apt repository to the local network (to "
+"have them installed on test machine)."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:320
+#: b94ff2b3958848dc937838d1a2d2a8a0
+msgid ""
+"To achieve this goal, a dummy repository can be created, which instead of "
+"populating metadata locally, will upload the packages to some other VM and "
+"trigger repository update there (using qrexec). You can use ``unstable`` "
+"repository flavor, because there is no release managing rules bundled "
+"(unlike current and current-testing)."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:323
+#: 96a6bca8884d442ead94c66d03e650a1
+msgid "RPM packages - yum repo"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:326
+#: 84eb2cbd1bf44d54b4c30170aea3e86d
+msgid ""
+"In source VM, grab `linux-yum <https://github.com/QubesOS/qubes-linux-"
+"yum>`__ repository (below is assumed you’ve made it in ``~/repo-yum-upload`` "
+"directory) and replace ``update_repo.sh`` script with:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:343
+#: d6086f2caa6048dda2be50465b3c8787
+msgid ""
+"In target VM, setup actual yum repository (also based on `linux-yum <https://"
+"github.com/QubesOS/qubes-linux-yum>`__, this time without modifications). "
+"You will also need to setup some gpg key for signing packages (it is "
+"possible to force yum to install unsigned packages, but it isn’t possible "
+"for ``qubes-dom0-update`` tool). Fill ``~/.rpmmacros`` with key description:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:351
+#: 760a804330834e96a977503a7a64092a
+msgid ""
+"Then setup ``local.UpdateYum`` qrexec service (``/usr/local/etc/qubes-rpc/"
+"local.UpdateYum``):"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:385
+#: c78caee74772409591c169c6e59cc9fa
+msgid ""
+"Of course you will also need to setup qrexec policy in dom0 ``/etc/qubes-rpc/"
+"policy/local.UpdateYum``."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:387
+#: 61d24627952d4925ac6610c11178e72c
+msgid ""
+"If you want to access the repository from network, you need to setup HTTP "
+"server serving it, and configure the system to let other machines actually "
+"reach this HTTP server. You can use for example using :ref:`port forwarding "
+"<user/security-in-qubes/firewall:port forwarding to a qube from the outside "
+"world>` or setting up Tor hidden service. Configuration details of those "
+"services are outside of the scope of this page."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:389
+#: cdb9712ece9a4a688d9c88c5d7015dac
+msgid ""
+"Usage: setup ``builder.conf`` in source VM to use your dummy-uploader "
+"repository:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:397
+#: b31054e769f14b1d839f729a10b36a38
+msgid ""
+"Then use ``make update-repo-unstable`` to upload the packages. You can also "
+"specify selected components on command line, then build them and upload to "
+"the repository:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:405
+#: 3ff7d16da9284b4eb13f9f71476eede3
+msgid ""
+"On the test machine, add yum repository (``/etc/yum.repos.d``) pointing at "
+"just configured HTTP server. For example:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:415
+#: 2963dcb5a7074c78be53b3e162eb8262
+msgid "Remember to also import gpg public key using ``rpm --import``."
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:418
+#: 246376ed180e432e84c35e7ca84f3763
+msgid "Deb packages - Apt repo"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:421
+#: 8bb59fd57d214013963cb58204e6eff8
+msgid ""
+"Steps are mostly the same as in the case of yum repo. The only details that "
+"differ:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:423
+#: a9aa8fe0e6d242edb44be44eeaae8fae
+msgid ""
+"use `linux-deb <https://github.com/QubesOS/qubes-linux-deb>`__ instead of "
+"`linux-yum <https://github.com/QubesOS/qubes-linux-yum>`__ as a base - both "
+"in source and target VM"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:425
+#: 3913a059ac094014891c2078ff7dff12
+msgid "use different ``update_repo.sh`` script in source VM (below)"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:427
+#: 0e420bc5f91a44959c508d728f191b8d
+msgid "use ``local.UpdateApt`` qrexec service in target VM (code below)"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:429
+#: 1dbe9b7cc1af437ab934d10eff2b57a3
+msgid ""
+"in target VM additionally place ``update-local-repo.sh`` script in "
+"repository dir (code below)"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:433
+#: af20006c29244d418b25e0176662710c
+msgid "``update_repo.sh`` script:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:451
+#: 027da27b51e2432086929f8ac0d12246
+msgid ""
+"``local.UpdateApt`` service code (``/usr/local/etc/qubes-rpc/"
+"local.UpdateApt`` in repo-serving VM):"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:488
+#: 58d7c1f2c17047488d8db1a06e264892
+msgid "``update-local-repo.sh``:"
+msgstr ""
+
+#: ../../../developer/building/development-workflow.rst:548
+#: 0a55aa22fcdd4c5092595fca8a4bd869
+msgid ""
+"Usage: add this line to ``/etc/apt/sources.list`` on test machine (adjust "
+"host and path):"
+msgstr ""

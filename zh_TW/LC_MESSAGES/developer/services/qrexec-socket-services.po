@@ -1,0 +1,318 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/services/qrexec-socket-services.rst:3
+#: 68acfa0105634118bd62dcfb57fa45f3
+msgid "Qrexec: socket-based services"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:6
+#: 6b8d603264c7451a946c6a4fcda104dc
+msgid ""
+"*This page describes how to implement and use new socket-backed services for "
+"qrexec. See* :doc:`qrexec </developer/services/qrexec>` *for general "
+"overview of the qrexec framework.*"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:8
+#: 0a675cbc0d15441a93b7954f66ccb2d9
+msgid ""
+"As of Qubes 4.1, qrexec allows implementing services not only as executable "
+"files, but also as Unix sockets. This allows Qubes RPC requests to be "
+"handled by a server running in a VM and listening for connections."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:11
+#: 5e4e1e4d79304c3fa2bc68c2e8dbe6c7
+msgid "How it works"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:14
+#: b22335a8d7e74091951d3e6ae514a62c
+msgid ""
+"When a Qubes RPC service is invoked, qrexec searches for a file that handles "
+"it in the qubes-rpc directories (``/etc/qubes-rpc`` or ``/usr/local/etc/"
+"qubes-rpc``). If the file is a Unix socket, qrexec will try to connect to it."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:16
+#: 248c8c3f46f5400dbdcd1dd824b5d80e
+msgid ""
+"Before passing user input, the socket service will receive a null-terminated "
+"service descriptor, i.e. the part after ``QUBESRPC``. When running in a VM, "
+"this is:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:24
+#: 3679d770509a4405b862ddd955b8c2a5
+msgid "When running in dom0, it is:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:32
+#: 2c3ff1d03e074771a280a5d5c039f292
+msgid ""
+"(The target type can be ``name``, in which case target is a domain name, or "
+"``keyword``, in which the target is a keyword like ``@dispvm``)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:34
+#: 54b646380be54762b6d592141caca9b6
+msgid ""
+"Afterwards, data provided by the service’s user (as stdin) is sent into the "
+"socket, and data received from the socket is sent back to the user (as "
+"stdout). When the service closes the socket, an exit code of 0 is sent back "
+"to the user."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:37
+#: e7e84d0b13304ad89b3212f8a20d49ac
+msgid "Differences from executable-based services"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:40
+#: 708c5837f6954141a6961b8004885091
+msgid ""
+"From the user point of view, the socket-based service behaves almost like an "
+"executable-based one. Here are the differences:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:42
+#: 0ccdd9df454b4223b72ff250372de5b5
+msgid ""
+"There is no stderr (the socket provides only one output stream). Currently, "
+"that means stderr will also never be closed on user’s end."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:44
+#: e66f3d73b0f64fe2b777c84ffc74f744
+msgid ""
+"There is no exit code. When the socket connection is closed, exit code 0 is "
+"sent to the user."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:49
+#: 21271f12650f43b8a194a69d770e8a2c
+msgid "Recommended use"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:52
+#: 521e8dc89f3246c6ba6cdc508a8e164a
+msgid ""
+"Create a program that binds to path *outside* ``/etc/qubes-rpc``, such as ``/"
+"var/run/my-daemon.sock``. Put a symlink in ``/etc/qubes-rpc``, e.g. ``ln -s /"
+"var/run/my-daemon.sock /etc/qubes-rpc/qubes.Service``."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:54
+#: 425943a2cdb74fe79430e252ad27931a
+msgid ""
+"If your program handles multiple services, create multiple symlinks. You can "
+"dispatch based on the service descriptor."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:56
+#: 80f806bfad6743d39c1e83c766b7009b
+msgid "Do not run the program as root."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:58
+#: abc351ca7f35412791366a11b79a2ecb
+msgid ""
+"You can use systemd and socket activation so that the program is started "
+"only when the service is invoked. See the below example."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:61
+#: 1395f05c8e664ec78edd0d531dd4bb41
+msgid "Example: ``qrexec-policy-agent``"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:64
+#: 703b8e706b6d43eb8e4599970cba9828
+msgid ""
+"``qrexec-policy-agent`` is the program that handles “ask” prompts for Qubes "
+"RPC calls. It is a good example of an application that:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:66
+#: fac84dce8cdc47a9bfbe1f03693b701d
+msgid "Uses Python and asyncio."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:68
+#: 8ac8c72083f3445ab94848c7e561e7ae
+msgid "Runs as a daemon, to save some overhead on starting process."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:70
+#: be0bfee3efa34281bc1ee622b496ca8e
+msgid ""
+"Runs as a normal user. This is achieved using user’s instance of systemd."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:72
+#: eb6ae920ae244ecaa39a08c1a9c1c305
+msgid ""
+"Uses systemd socket activation. This way it can be installed in all VMs, but "
+"started only if it’s ever needed."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:76
+#: 034753bb85384a7090c88c1cdb483a6a
+msgid ""
+"See the `qubes-core-qrexec <https://github.com/QubesOS/qubes-core-qrexec/"
+">`__ repository for details."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:79
+#: 024569c15a394e2ead6cd29e8ad048f7
+msgid "Systemd unit files"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:82
+#: ed65e06c8db5410bb6f505b85ededcf0
+msgid ""
+"**/lib/systemd/user/qubes-qrexec-policy-agent.service**: This is the service "
+"configuration."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:101
+#: c0d98ef84baa489a84c23a938e41a4ed
+msgid ""
+"**/lib/systemd/user/qubes-qrexec-policy-agent.socket**: This is the socket "
+"file that will activate the service."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:119
+#: 12c39663be6b487b804688062918a21d
+msgid ""
+"Note the ``ConditionUser`` and ``ConditionGroup`` that ensure that the "
+"socket and service is started only as the right user"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:121
+#: 1f6b192762494b299f8e700d8e9401a5
+msgid ""
+"Start the socket using ``systemctl --user start``. Enable it using "
+"``systemctl --user enable``, so that it starts automatically."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:130
+#: 40de5661b833461b9ad10a94e67f2783
+msgid "Alternatively, you can enable the service by creating a symlink:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:139
+#: deccc33535a845d88c800c45bae061f2
+msgid "Link in qubes-rpc"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:142
+#: 00f8134b41d9452d8969fb1f54211e13
+msgid ""
+"``qrexec-policy-agent`` will handle a Qubes RPC service called "
+"``policy.Ask``, so we add a link:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:151
+#: 82f6bfc8a6354594a9961a5f216a107c
+msgid "Python server with socket activation"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:154
+#: 0dc1894f3b994f9aa693aec0daf81975
+msgid ""
+"Socket activation in systemd works by starting our program with the socket "
+"file already bound at a specific file descriptor. It’s a simple mechanism "
+"based on a few environment variables, but the canonical way is to use the "
+"``sd_listen_fds()`` function from systemd library (or, in our case, its "
+"Python version)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:156
+#: fb6697861ff44644a891b738d30c296b
+msgid "Install the Python systemd library:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:164
+#: 71e883438a0f4caeadf7545001559f1f
+msgid "Here is the server code:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:231
+#: 2f531d0eddc4419a9216ea7637660c11
+msgid ""
+"You can also use ``qrexec/server.py`` from `qubes-core-qrexec <https://"
+"github.com/QubesOS/qubes-core-qrexec/>`__ repository, which is a variant of "
+"the above code - but note that currently it’s somewhat more specific (JSON "
+"requests and ASCII responses; no target handling in service descriptors)."
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:234
+#: e551b5b7217c4d0eb51ebd8ce2e402ee
+msgid "Using the service"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:237
+#: cf4ff262f03f4079873022bdbb99a225
+msgid "The service is invoked in the same way as a standard Qubes RPC service:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:245
+#: 11eeda77a05a4456841923d7fad4b421
+msgid ""
+"You can also connect to it locally, but remember to include the service "
+"descriptor:"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:254
+#: 3d7c427cbfd246348a65810b90e73e9c
+msgid "Further reading"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:257
+#: cac15e910a9c4114a2e69b6d8f30ca90
+msgid ":doc:`Qrexec overview </developer/services/qrexec>`"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:259
+#: fa9b546671204297a3f035ff5c843645
+msgid ":doc:`Qrexec internals </developer/services/qrexec-internals>`"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:261
+#: 11ea2ead985c43a5bde622a6da2945fb
+msgid ""
+"`qubes-core-qrexec <https://github.com/QubesOS/qubes-core-qrexec/>`__ "
+"repository - contains the above example"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:263
+#: dce96c0b703646c4b1e6594db22f33d2
+msgid ""
+"`systemd.socket <https://www.freedesktop.org/software/systemd/man/"
+"systemd.socket.html>`__ - socket unit configuration"
+msgstr ""
+
+#: ../../../developer/services/qrexec-socket-services.rst:265
+#: 428b1488b95645dfadf630654898a3a0
+msgid ""
+"`Streams in Python asyncio <https://docs.python.org/3/library/asyncio-"
+"stream.html>`__"
+msgstr ""

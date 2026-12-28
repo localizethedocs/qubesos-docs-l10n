@@ -1,0 +1,251 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:3
+#: dbf849d34699467088ee2ab591084919
+msgid "How to mount a Qubes partition from another OS"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:7
+#: cd9614b3fba949e9967810fb0d99087b
+msgid "This page is intended for advanced users."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:9
+#: 88d0fac1f4f44d7a8e3f8891e71c659e
+msgid ""
+"When a Qubes OS install is unbootable or booting it is otherwise "
+"undesirable, this process allows for the recovery of files stored within the "
+"system."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:11
+#: e5a1e133f7964013984fe6e18b4acfee
+msgid ""
+"These functions are manual and do not require any Qubes specific tools. All "
+"steps assume the default Qubes install with the following components:"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:13
+#: 73a8f077357247668c4f7e393935c9fd
+msgid "LUKS encrypted disk"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:15
+#: 3459cd31291948cdaae9c8a900baf163
+msgid "LVM based VM storage"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:19
+#: c4c63214880b41669ccb456ad1e9dc39
+msgid ""
+"Before beginning, if attempting to access one Qubes system from another, it "
+"is recommended to pass the entire encrypted Qubes disk to an isolated app "
+"qube. This can be done with the command ``qvm-block attach <isolated vm> "
+"dom0:<disk>`` in dom0."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:22
+#: 4c4d524e51c1431e8fe0fb8062b7a60b
+msgid "Decrypting the Disk"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:25
+#: b24c325f6fcd474785134dd77b6c5a41
+msgid "Find the disk to be accessed:"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:27
+#: 21ff55e633784398a99c552f8f2e6a9c
+msgid ""
+"Open a Linux terminal in either dom0 or the app qube the disk was passed "
+"through to and enter ``lsblk``, which will result in an output similar to "
+"the following. In this example, the currently booted Qubes system is "
+"installed on ``sda`` and the qubes system to be accessed is on ``nvme0n1p2``."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:59
+#: c092cb940d004b2eab141ab6591ec4db
+msgid "Decrypt the disk using the command ``cryptsetup luksOpen /dev/<disk>``."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:64
+#: 71c242c06a7f4eb8aabd8de27d693685
+msgid "Accessing LVM Logical Volumes"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:67
+#: 2d4105b45b0244c1a84db696508a225b
+msgid ""
+"If using an app qube or standard Linux, LVM should automatically discover "
+"the Qubes LVM configuration. In this case, continue to step 4."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:69
+#: 7880a35747a44e8986181cb5d90da128
+msgid ""
+"Qubes uses the default name ``qubes_dom0`` for it’s LVM VG. This will "
+"conflict with the name of the VG of the currently installed system. To read "
+"both, you will have to rename the VG. *Note:* If this is not reversed, the "
+"Qubes install being accessed will not be bootable."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:71
+#: 54df2b0a73d34ec8a70c5edba1041931
+msgid ""
+"Find the UUID of the vg to be accessed using the command ``vgdisplay``. This "
+"will be the VG named ``qubes_dom0`` which is not marked active."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:73
+#: e86be9bd34e44a1fb789489706cbb801
+msgid "The command ``vgrename <UUID> other_install`` will rename the VG."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:77
+#: cd423a2e11de41e5a89e0829e3d49b5d
+msgid "Run the command ``vgscan`` to add any new VGs to the device list."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:84
+#: 4c3e00db74884bbf80fed18424317c30
+msgid "Mounting the disk"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:87
+#: 6c2567a0501047b2b5f59a17fb872704
+msgid ""
+"Find the disk to be accessed. The ``lsblk`` command above may be of use. The "
+"following rules apply by default:"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:98
+#: 7fd4f70e54dd4d2889a71efe3970067a
+msgid "Disk name"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:99
+#: 2a88662612334029a20b49f508def5ec
+msgid "Data type"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:100
+#: b29d2cf60edb4d94a1bf5b871fb9536c
+msgid "Explanation"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:101
+#: 8458682f5d2c4ef4989ff27037baded6
+msgid "other_install/root"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:102
+#: b405b35dd7424fe588b6383a3ec232b9
+msgid "dom0 root"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:103
+#: 4970b82089f44bda9f9c1f3b147737b2
+msgid "The root partition of dom0."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:104
+#: 5bdf15267b9f45789ab32db19b50ea80
+msgid "other_install/-private"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:105
+#: 724686ccbc094593818ce5dd415f8da7
+msgid "VM"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:106
+#: 1a6aed1688724b35b9c0886c6eeace5e
+msgid "The /rw partition of the named VM."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:107
+#: edff255ce05d4bc490d663c099109797
+msgid "other_install/-root"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:108
+#: a7c80a4416df4567bd6be5add9d35745
+msgid "template root"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:109
+#: 44ddb6aa5ddb43c18eca338bcb3c0b08
+msgid "The root partition of the named template."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:110
+#: c87a08e14c884b28a10bcc3b17f47ec8
+msgid "other_install/pool00_tmeta"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:111
+#: 3fc33ac3a81a471a9557db6c3fc601ed
+msgid "LVM Metadata"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:112
+#: 5a2234d3d87c4f9a8245a7d03b2deb77
+msgid "The metadata LV of this disk."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:116
+#: e97dd1244a384e278edd0a1a27ff30a4
+msgid ""
+"Mount the disk using the command ``mount /dev/other_install/<lv name> "
+"<mountpoint>``. *Note:* Any compromised data which exists in the volume to "
+"be mounted will be accessible here. Do not mount untrusted partitions in "
+"dom0."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:122
+#: 9fb28e45196d4d35ae212bb381fc5ef9
+msgid "At this point, all files are available in the chosen mountpoint."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:125
+#: 2186a73e1375433589dcbf7b5365021c
+msgid "Reverting Changes"
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:128
+#: 3443040aa3f348078ff3bc26434df338
+msgid ""
+"Any changes which were made to the system in the above steps will need to be "
+"reverted before the disk will properly boot. However, LVM will not allow a "
+"VG to be renamed to a name already in use. Thes steps must occur either in "
+"an app qube or using recovery media."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:130
+#: 25245d822dea47e890ec9672eb217d54
+msgid "Unmount any disks that were accessed."
+msgstr ""
+
+#: ../../../user/advanced-topics/mount-from-other-os.rst:132
+#: f7de3991247d4ccc96908991c194009c
+msgid ""
+"Rename the VG back to qubes_dom0 using the command ``vgrename other_install "
+"qubes_dom0``."
+msgstr ""

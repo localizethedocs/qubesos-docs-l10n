@@ -1,0 +1,228 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/building/qubes-builder-details.rst:3
+#: 1a87782a61e64644a7ef39b7cdc291a2
+msgid "Qubes builder details"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:8
+#: 2f488e9bc92e4ca1a6271fc0da235a1e
+msgid ""
+"**Note:** This information concerns the old Qubes builder (v1). It supports "
+"only building Qubes 4.1 or earlier.The build process has been completely "
+"rewritten in `qubes-builder v2 <https://github.com/QubesOS/qubes-builderv2/"
+">`__      . This can be used for building Qubes R4.1 and later, and all "
+"related components."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:11
+#: 8928a27a8069415ba229905ffa39d9ea
+msgid "Components Makefile.builder file"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:14
+#: 85b4ed86a5e24308967eb7e1dc002710
+msgid ""
+":doc:`QubesBuilder </developer/building/qubes-builder>` expects that each "
+"component have *Makefile.builder* file in its root directory. This file "
+"specifies what should be done to build the package. As name suggests, this "
+"is normal makefile, which is included by builder as its configuration. Its "
+"main purpose is to set some variables. Generally all available variables/"
+"settings are described as comments at the beginning of Makefile.* "
+"in :doc:`QubesBuilder </developer/building/qubes-builder>`."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:16
+#: cea6b831e42d42379dd30ac81558ebba
+msgid "Variables for Linux build:"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:18
+#: 039454b47b4141a0ac05d9cc191a7970
+msgid ""
+"``RPM_SPEC_FILES`` List (space separated) of spec files for RPM package "
+"build. Path should be relative to component root "
+"directory. :doc:`QubesBuilder </developer/building/qubes-builder>` will "
+"install all BuildRequires (in chroot environment) before the build. In most "
+"Qubes components all spec files are kept in *rpm_spec* directory. This is "
+"mainly used for Fedora packages build."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:20
+#: 69c070ac4cdb4c8b8a49b775cdaa4f32
+msgid ""
+"``ARCH_BUILD_DIRS`` List (space separated) of directories with PKGBUILD "
+"files for Archlinux package build. Similar to RPM build, :doc:`QubesBuilder "
+"</developer/building/qubes-builder>` will install all makedepends, then "
+"build the package."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:24
+#: a82541913c8b4dd68e527e4285c40ace
+msgid ""
+"Most components uses *archlinux* directory for this purpose, so its good to "
+"keep this style."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:26
+#: c54de8ac8bc3468db48d015129eba472
+msgid "Variables for Windows build:"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:28
+#: 3fc827be73ce40409a243bf7f9b61692
+msgid ""
+"``WIN_COMPILER`` Choose which compiler should be used for this component, "
+"thus which build scripts. Currently two options available:"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:30
+#: 55d9be9256bd48a2a9d11fa66edf13d6
+msgid ""
+"``WDK`` - Windows Driver Kit (default). Command used to build: *build -cZg*."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:32
+#: 39ff1d76b7944927825d56ac7aa1d519
+msgid "``mingw`` - MinGW (Windows gcc port). Command used to build: *make all*"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:36
+#: 9b6d0aa10510407f8796fc3facd86586
+msgid ""
+"``WIN_SOURCE_SUBDIRS`` List of directories in which above command should be "
+"run. In most cases it will be only one entry: current directory (*.*)."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:38
+#: a2d86812561c4b06bfd9ae290a03963f
+msgid ""
+"``WIN_PREBUILD_CMD`` Command to run before build, mostly useful for WDK "
+"build (in mingw case, you can use makefile for this purpose). Can be used to "
+"set some variables, preprocess some files etc."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:40
+#: 7ea0c4b1b0834e1bac741ec23c3730ea
+msgid ""
+"``WIN_SIGN_CMD`` Command used to sign resulting binaries. Note that default "
+"value is *sign.bat*. If you don’t want to sign binaries, specify some "
+"placeholder here (eg. *true*). Check existing components (eg. vmm-xen-"
+"windows-pvdrivers) for example scripts. This command will be run with "
+"certain environment variables:"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:42
+#: fc7d7346661f42b597c197be11db4ca9
+msgid "``CERT_FILENAME`` Path to key file (pfx format)"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:44
+#: 41e8c56e68b544b6b10281bb2e5d37d5
+msgid "``CERT_PASSWORD`` Key password"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:46
+#: d446f73b71b642c8bc1b96c11c34a976
+msgid ""
+"``CERT_PUBLIC_FILENAME`` Certificate path in the case of self-signed cert"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:48
+#: f4a692746be344f5bbd935510ff4cd3c
+msgid ""
+"``CERT_CROSS_CERT_FILENAME`` Certificate path in the case of correct "
+"autheticode cert"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:50
+#: 850a8f31d2f54cd885a04aa2d7b793bb
+msgid "``SIGNTOOL`` Path to signtool"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:54
+#: 9fdadfbd94ef461f9079dea8857f3b4c
+msgid ""
+"``WIN_PACKAGE_CMD`` Command used to produce installation package (msi or "
+"msm). Default value is *wix.bat*, similar to above - use *true* if you don’t "
+"want this command."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:56
+#: 4d8ce00cfea748178ae46cd4304d5fa0
+msgid ""
+"``WIN_OUTPUT_HEADERS`` Directory (relative to ``WIN_SOURCE_SUBDIRS`` "
+"element) with public headers of the package - for use in other components."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:58
+#: eaf5629d881244908cb27eb53a573cd9
+msgid ""
+"``WIN_OUTPUT_LIBS`` Directory (relative to ``WIN_SOURCE_SUBDIRS`` element) "
+"with libraries (both DLL and implib) of the package - for use in other "
+"components. Note that :doc:`QubesBuilder </developer/building/qubes-"
+"builder>` will copy files specified as *$(WIN_OUTPUT_LIBS)/\\*/\\** to match "
+"WDK directory layout (*<specified directory>/<arch directory>/<actual "
+"libraries>*), so you in mingw build you need to place libraries in some "
+"additional subdirectory."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:60
+#: fa3f9a98d25540218747a598a5b5d1d7
+msgid ""
+"``WIN_BUILD_DEPS`` List of components required to build this "
+"one. :doc:`QubesBuilder </developer/building/qubes-builder>` will copy files "
+"specified with ``WIN_OUTPUT_HEADERS`` and ``WIN_OUTPUT_LIBS`` of those "
+"components to some directory and provide its path with ``QUBES_INCLUDES`` "
+"and ``QUBES_LIBS`` variables. Use those variables in your build scripts "
+"(*sources* or *Makefile* - depending on selected compiler). You can assume "
+"that the variables are always set and directories always exists, even if "
+"empty."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:65
+#: 04bfda9b1dc54d27b928ca676d53cd20
+msgid "builder.conf settings"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:68
+#: 182f42de4ec94a28b067bf4fab8209b6
+msgid ""
+"Most settings are documented in *builder.conf.default* file, which can be "
+"used as template the actual configuration."
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:70
+#: 9e59319069564da39a7f9baeff42e6c5
+msgid "**TODO**"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:73
+#: 09cd0302c48f4b3b9571d9e247c24057
+msgid "Notes"
+msgstr ""
+
+#: ../../../developer/building/qubes-builder-details.rst:76
+#: 832409270ee04bbab393a149cf71ef79
+msgid ""
+"For a list of custom TemplateVMs available in QubesBuilder look "
+"at :doc:`Supported Versions page </user/downloading-installing-upgrading/"
+"supported-releases>`."
+msgstr ""

@@ -1,0 +1,359 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Qubes OS Project and others
+# This file is distributed under the same license as the Qubes OS package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Qubes OS main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../developer/system/template-implementation.rst:3
+#: 8b46749491584c9cbebc78c9ff204492
+msgid "Template implementation"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:7
+#: 3c2b3ba4cfad432fbfb3278443abe26d
+msgid "Block devices of a VM"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:10
+#: b79a4a29cda94adab42263d48428fcdd
+msgid "Every VM has 4 block devices connected:"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:12
+#: 083d61a4eba44040bba928096d8cb5c2
+msgid "**xvda** – base root device (/) – details described below"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:14
+#: 661d14d6734e41b4be8ed823c7c9ae47
+msgid "**xvdb** – private.img – place where VM always can write."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:16
+#: 5f59ce89ca35404c9bd8aa5f43b6d985
+msgid ""
+"**xvdc** – volatile.img, discarded at each VM restart – here is placed swap "
+"and temporal “/” modifications (see below)"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:18
+#: 3060acbc41db4fbd8165e580dd48a447
+msgid "**xvdd** – modules.img – kernel modules and firmware"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:23
+#: 1209adf16a48453eb5786cbb01c1d983
+msgid "private.img (xvdb)"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:26
+#: 3d5972eab67846f9a9d2089ce713c481
+msgid ""
+"This is mounted as /rw and here is placed all VM private data. This includes:"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:28
+#: 656442de5a0e4d8fa304494a9803104b
+msgid "*/home* – which is bind mounted to /rw/home"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:30
+#: 5df727452ff64139930ab6fbc123998b
+msgid "*/usr/local* – which is symlink to /rw/usrlocal"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:32
+#: 42f92d221c1f4007a3b0c5933184a4f9
+msgid ""
+"some config files (/rw/config) called by qubes core scripts (ex /rw/config/"
+"rc.local)"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:36
+#: d0c59ffd992344d5ac6836b58c098814
+msgid ""
+"**Note:** Whenever a TemplateBasedVM is created, the contents of the ``/"
+"home`` directory of its parent TemplateVM are *not* copied to "
+"the :ref:`child TemplateBasedVM’s <user/templates/templates:inheritance and "
+"persistence>` ``/home``. The child TemplateBasedVM’s ``/home`` is "
+"independent from its parent TemplateVM’s ``/home``, which means that any "
+"changes to the parent TemplateVM’s ``/home`` will not affect the child "
+"TemplateBasedVM’s ``/home``. Once a TemplateBasedVM has been created, any "
+"changes in its ``/home``, ``/usr/local``, or ``/rw/config`` directories will "
+"be persistent across reboots, which means that any files stored there will "
+"still be available after restarting the TemplateBasedVM. No changes in any "
+"other directories in TemplateBasedVMs persist in this manner. If you would "
+"like to make changes in other directories which *do* persist in this manner, "
+"you must make those changes in the parent TemplateVM."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:39
+#: 1428a1d14c304c4a9005b9957f7b4baa
+msgid "modules.img (xvdd)"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:42
+#: 0e904f40c2ad4034a02ff0c320834107
+msgid ""
+"As the kernel is chosen in dom0, there must be some way to provide matching "
+"kernel modules to VM. Qubes kernel directory consists of 3 files:"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:44
+#: 16ca478bf3f94d7cb8435861e2dced68
+msgid "*vmlinuz* – actual kernel"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:46
+#: 23f27d5bd56d4c1894c29d55e0369100
+msgid ""
+"*initramfs* – initial ramdisk containing script to setup snapshot devices "
+"(see below) and mount /lib/modules"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:48
+#: 426254e11d8b418091750932e5cc1887
+msgid ""
+"*modules.img* – filesystem image of /lib/modules with matching kernel "
+"modules and firmware (/lib/firmware/updates is symlinked to /lib/modules/"
+"firmware)"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:52
+#: b87370642f08465dab6d7c1454d7fd7f
+msgid ""
+"Normally kernel “package” is common for many VMs (can be set using qvm-"
+"prefs). One of them can be set as default (qvm-set-default-kernel) to "
+"simplify kernel updates (by default all VMs use the default kernel). All "
+"installed kernels are placed in /var/lib/qubes/vm-kernels as separate "
+"subdirs. In this case, modules.img is attached to the VM as R/O device."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:54
+#: d217a7616300408f85b7be87322b0315
+msgid ""
+"There is a special case when the VM can have a custom kernel – when it is "
+"updateable (StandaloneVM or TemplateVM) and the kernel is set to “none” (by "
+"qvm-prefs). In this case the VM uses the kernel from the “kernels” VM subdir "
+"and modules.img is attached as R/W device."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:57
+#: 54c3e9516ae64561815534e38425bba2
+msgid "Qubes TemplateVM implementation"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:60
+#: 700f1e39834e46b6a7aed79733eb4929
+msgid ""
+"TemplateVM has a shared root.img across all AppVMs that are based on it. "
+"This mechanism has some advantages over a simple common device connected to "
+"multiple VMs:"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:62
+#: 1c96b312844040468777eadf0dc34339
+msgid ""
+"root.img can be modified while there are AppVMs running – without corrupting "
+"the filesystem"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:64
+#: ec21937675db412897bcc2759504b9db
+msgid ""
+"multiple AppVMs that are using different versions of root.img (from various "
+"points in time) can be running concurrently"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:68
+#: 7655533ec0ca4ed6be44d1f188aa3a1a
+msgid ""
+"There are two layers of the device-mapper snapshot device; the first one "
+"enables modifying root.img without stopping the AppVMs and the second one, "
+"which is contained in the AppVM, enables temporal modifications to its "
+"filesystem. These modifications will be discarded after a restart of the "
+"AppVM."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:70
+#: ba91f37bb7ab4dce8da02e97ff089682
+msgid "TemplateSharing2.png"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:76
+#: 51b0deed798e4c359e7556cda93338c1
+msgid "Snapshot device in Dom0"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:79
+#: d76e338a976145148a55eaddd55437b1
+msgid "This device consists of:"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:81
+#: e3fca1d015584b6e88d974f81d5e60ae
+msgid "root.img – real template filesystem"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:83
+#: 6a8ae597cebb404f9afd3ace5d38a631
+msgid ""
+"root-cow.img – differences between the device as seen by AppVM and the "
+"current root.img"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:87
+#: 37596c2f3ade4451863717344b2adc08
+msgid ""
+"The above is achieved through creating device-mapper snapshots for each "
+"version of root.img. When an AppVM is started, a xen hotplug script (/etc/"
+"xen/scripts/block-snapshot) reads the inode numbers of root.img and root-"
+"cow.img; these numbers are used as the snapshot device’s name. When a device "
+"with the same name exists the new AppVM will use it – therefore, AppVMs "
+"based on the same version of root.img will use the same device. Of course, "
+"the device-mapper cannot use the files directly – it must be connected "
+"through /dev/loop*. The same mechanism detects if there is a loop device "
+"associated with a file determined by the device and inode numbers – or if "
+"creating a new loop device is necessary."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:89
+#: aa4b6f8c6b8f4a4090ca3ea689f21a03
+msgid ""
+"When an AppVM is stopped the xen hotplug script checks whether the device is "
+"still in use – if it is not, the script removes the snapshot and frees the "
+"loop device."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:92
+#: 9e4887f6b1f3410e953ec76d71aeadab
+msgid "Changes to template filesystem"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:95
+#: 4374e712bdf641e795740fc53e2a6aff
+msgid ""
+"In order for the full potential of the snapshot device to be realized, every "
+"change in root.img must save the original version of the modified block in "
+"root-cow.img. This is achieved by a snapshot-origin device."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:97
+#: d4ab3767a4d240f9b893934d83057833
+msgid ""
+"When TemplateVM is started, it receives the snapshot-origin device connected "
+"as a root device (in read-write mode). Therefore, every change to this "
+"device is immediately saved in root.img – but remains invisible to the "
+"AppVM, which uses the snapshot."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:99
+#: 8561a45512c245dd8b184c461fee3f0e
+msgid ""
+"When TemplateVM is stopped, the xen script moves root-cow.img to root-"
+"cow.img.old and creates a new one (using the ``qvm-template-commit`` tool). "
+"The snapshot device will remain untouched due to the loop device, which uses "
+"an actual file on the disk (by inode, not by name). Linux kernel frees the "
+"old root-cow.img files as soon as they are unused by all snapshot devices "
+"(to be exact, loop devices). The new root-cow.img file will get a new inode "
+"number, and so new AppVMs will get new snapshot devices (with different "
+"names)."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:102
+#: 260dc8462ee145cfa2fec47963c9a20c
+msgid "Rollback template changes"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:105
+#: ad6d16d700bd45f3af179756191636a5
+msgid ""
+"There is possibility to rollback last template changes. Using the automatic "
+"snapshot that is normally saved every time the template is shutdown."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:107
+#: d53fc066304742a9974c352c35beb87c
+msgid ""
+"Refer to volume backup and revert :doc:`documentation </user/advanced-topics/"
+"volume-backup-revert>` for more information."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:110
+#: 28a315638c9c4c8c8f366240526220b7
+msgid "Snapshot device in AppVM"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:113
+#: 3684cc98c27d4245b5675202a9ab7285
+msgid ""
+"Root device is exposed to AppVM in read-only mode. AppVM can write only in:"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:115
+#: f886dd325fd547268172994d3710b181
+msgid ""
+"private.img – persistent storage (mounted in /rw) used for /home, /usr/local "
+"– in future versions, its use may be extended"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:117
+#: 165973bb82e448859821c3b101eb328b
+msgid ""
+"volatile.img – temporary storage, which is discarded after an AppVM restart"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:121
+#: b498432b35b14326a896cfbb10651cb1
+msgid "volatile.img is divided into two partitions:"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:123
+#: 61e787d013e646ceb18f7bb9eb4fcadd
+msgid "changes to root device"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:125
+#: 33d3590deaf0425fb64c61176fab52ba
+msgid "swap partition"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:129
+#: 40748e4aa5e64265b6591a4d1bad01ce
+msgid ""
+"Inside of an AppVM, the root device is wrapped by the snapshot in the first "
+"partition of volatile.img. Therefore, the AppVM can write anything to its "
+"filesystem – however, such changes will be discarded after a restart."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:132
+#: 9a933d9fd4fc42388f01df2c60c1baa3
+msgid "StandaloneVM"
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:135
+#: 86716b89bb1949449f559155c708fa2b
+msgid ""
+"Standalone VM enables user to modify root filesystem persistently. It can be "
+"created using *–standalone* switch to *qvm-create*."
+msgstr ""
+
+#: ../../../developer/system/template-implementation.rst:137
+#: 08119d16012c4decb21442ef6904a595
+msgid ""
+"It is implemented just like TemplateVM (has own root.img connected as R/W "
+"device), but no other VMs can be based on it."
+msgstr ""
