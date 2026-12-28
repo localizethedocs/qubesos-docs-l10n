@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-28 18:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,12 +18,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../../../developer/system/template-manager.rst:3
-#: 6322723f92b54080b99e3490fdb1bdd9
+#: a71322aca13348f7931309e68d9f5596
 msgid "Template manager"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:6
-#: 6abff03963a44e0ab0a86fc03a1cd8e0
+#: 1049003e5daa469fb7e647b8fa049b3e
 msgid ""
 "This document discusses the designs and technical details of ``qvm-"
 "template``, a template manager application. The goal of the project is to "
@@ -32,19 +32,19 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:9
-#: 14b29fba7cd5454b9e6a812c7451568e
+#: 165f45d50b4b4d609d1477c83ce26567
 msgid "Motivation"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:12
-#: ebab4aebfc724b77bb3b3a3f6a35b1b9
+#: 8c05594f3258421a922bf6f49ad48e89
 msgid ""
 "This project was originally proposed in the 2020 Google Summer of Code "
 "program."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:14
-#: 202da306c87b4a5bace0c4d2212a963e
+#: 67baf969a0f34a49b91bd9fe1703a988
 msgid ""
 "Previously, templates were distributed by RPM packages and managed by "
 "``yum``/``dnf``. However, tracking inherently dynamic VM images with a "
@@ -69,14 +69,14 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:16
-#: 06a8065e9fa146f88674a3a45969509f
+#: 5c5b7e4fb4ba4b5491a6e04c96ecc40d
 msgid ""
 "Also, the usage of RPM packages meant that installing a template results in "
 "arbitrary code execution, which is not ideal."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:18
-#: 529b76c053d24e8b905b6cf49adc1ac2
+#: 275fa72f651f4fc6bb11cc31d066aaa0
 msgid ""
 "Besides distribution, users may also wish to have an integrated template "
 "management application (`#2062 <https://github.com/QubesOS/qubes-issues/"
@@ -89,7 +89,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:20
-#: beb83f6ddb9d48a8a05ab62b4da0b1e3
+#: fd18c63670ce4274bcd499428c7464db
 msgid ""
 "To tackle these issues, ``qvm-template`` was created. It strives to provide "
 "not only a better mechanism for handling template installation but also a "
@@ -97,88 +97,88 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:23
-#: 00d398805def41269346f69c1890d392
+#: 78a8b6e31ddb4503b836bffdadd74761
 msgid "Features"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:26
-#: b166aff0797240ada2e7806fdbd79d6a
+#: f77b1423b4314bb1ba2ff266d6e43182
 msgid ""
 "Install/reinstall/downgrade/upgrade templates, either from local packages or "
 "remote repositories"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:28
-#: 51fdbb316a9642679fc745b105f8d515
+#: ada30bd79b4a41c4b0978c29793a9601
 msgid "Ability to install templates in alternative pools"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:30
-#: 6a6fe36e406c47f984e094241783d0e1
+#: 7decea5553df49edac4f35362244e742
 msgid ""
 "Possibility for the template package to specify options such as the kernel "
 "or ``virt_mode`` used by the resulting template"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:34
-#: dd8d2ed6dbbc4f4dadf613b505a8abe6
+#: 9043e29fd2274bf99c69dfa860989fff
 msgid "List and show information about local and available templates"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:36
-#: d69ecf30882742c5966a8c52056067c9
+#: c0ea856675a34c2a99feaa39305aeac4
 msgid "Machine-readable output for easy extension"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:40
-#: 1532a3764fb94b76bedac4a6e1326054
+#: 8185ea3d64ec4bc685a8bf33e3e90c3c
 msgid "Search for templates"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:42
-#: 42e88bf5c9a143969a0f961a96544820
+#: 7a44493338f14f188c9f70234fdadea7
 msgid "Remove templates"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:44
-#: 98567e786ec544fb8d10454b480c1d70
+#: d784ffa41c3b4acb8f70c39bcbd78570
 msgid ""
 "Optionally, VMs based on the template to be removed can be either removed or "
 "“disassociated” – namely, have their templates changed to a “dummy” one."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:48
-#: 76891d870b294a088f4a30f381a20e27
+#: ac618a5e01c74d659889886eae9bdc5c
 msgid "Show available repositories"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:50
-#: 60b9704f49d44d29844ea99c7ae01ce9
+#: 00168247502a407fb44907a2cb21cf7b
 msgid "Works in both dom0 and management VMs by utilizing the Admin API"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:52
-#: e6a7654c0fa946b683ea9f77c08b7088
+#: b9cafa128ebc47b28484b1647c2f5898
 msgid "Works well with existing tools"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:54
-#: 5125de9da33b44e396de9ad2ae68dae9
+#: e1e316d3f7be4a64bbf9a919f4ccd5db
 msgid "Command-line interface with DNF-like usage"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:56
-#: 068c500d5f8d4ebcb6bacce6cb7e7fb6
+#: a5153e7e06334ca9a0f78962c965a861
 msgid "A graphical interface also available"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:61
-#: 8aa7f4aa6f9f41d5ad8aeeee07194b13
+#: fb97e8c916b24af28f9913b2cdfa714e
 msgid "Package format"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:64
-#: 06e57e7101f545ef82dd5c15d0271543
+#: 11acfba3741641cc85fdc68203927b4d
 msgid ""
 "The RPM package format is still used. However, the contents are manually "
 "extracted instead of installing the whole package. This allows us to take "
@@ -188,13 +188,13 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:66
-#: a242bfe24f0548aa8fc19c69ced9f4aa
+#: 964931a0af5549f5a607d743c65876f0
 msgid ""
 "The package name should be in the form ``qubes-template-<TEMPLATE_NAME>``."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:68
-#: 1e04a8032cde4f13b25b1d398fc839b7
+#: 541cdcde353846848791b7e7f5705e92
 msgid ""
 "The package metadata (summary, description, etc.) should not contain the ``|"
 "`` character to avoid possibly cryptic errors. This is because of its use as "
@@ -203,25 +203,25 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:70
-#: 53976f265a934721ac90a38e0182c15f
+#: 518abaf9ce88462d9c516b612876342f
 msgid ""
 "The file structure should be quite similar to previous template RPMs. "
 "Namely, there should be the following files in the package:"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:72
-#: 5ea5fa9990e14291a6ca702da424a125
+#: ff1d3cdc6e3141deacf373109c998adf
 msgid ""
 "``var/lib/qubes/vm-templates/<TEMPLATE_NAME>/root.img.part.[00,01,...]``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:74
-#: dc71cedabcb841688929fe4204ba7118
+#: db1502dc580c4abdbae9550361cc948c
 msgid "Split tarball of template ``root.img``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:76
-#: 5d55db272c6d45c29d8e4981d53df937
+#: c244c893feab4a979890e903da690ada
 msgid ""
 "Note that the file is still split due to tools such as ``rpm2cpio`` not "
 "supporting large files. (Notably, the cpio format does not support files "
@@ -229,23 +229,23 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:80
-#: 7b092cfbb12b4e42850f32c1cd672472
+#: 79e457303fdb4f2aaeb01a0a3ec72262
 msgid "``var/lib/qubes/vm-templates/<TEMPLATE_NAME>/template.conf``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:82
-#: f5753efd72594f1c838ed481ec4a3fcb
+#: 027e4b913da9424d97b9e6dd42b0a0bb
 msgid ""
 "Stores custom package metadata (as RPM does not support custom attributes)."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:84
-#: 0d51056faec94c32a874f5151553ea8a
+#: 6fae6f7c624f42e88e78ba8092b69d21
 msgid "Uses ``KEY=VALUE`` format."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:86
-#: 8bcabaee6fba42858feeedcde934d86d
+#: fe71425010004ac2994c9693749b791f
 msgid ""
 "Fields (corresponding to :doc:`qvm-prefs <core-admin-client:manpages/qvm-"
 "prefs>` and :doc:`qvm-features <core-admin-client:manpages/qvm-features>` "
@@ -253,143 +253,143 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:88
-#: 07aa518f0d2b42a599f688c7bc94946c
+#: 449b1441e6654430a67c4649778ebf30
 msgid "``virt_mode``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:90
-#: 975b32fb48f74b6ab51855aba87aed32
+#: 3a37c31bd4994f2f887f3ab1d3da74c6
 msgid "Setting this to ``pv`` requires user confirmation."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:92
-#: d48304759805429496f573f974537749
+#: 50ed881d88114e569831a0778ba37a65
 msgid "Permitted values: ``pv``, ``pvh``, ``hvm``."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:96
-#: 8c888c0f9d5a49d490b81bc1e2847671
+#: b1ff659345d74fcfbaabf3608f42b2c0
 msgid "``kernel``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:98
-#: 7a15bc48691c445091171cf76cb4c7e5
+#: 2beed4565d6b4ef29d6e426e1e6ae3b6
 msgid ""
 "Only allowed to be set to “” (without quotes), i.e., “none”, for PVGrub."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:102
-#: 02b8d15b54844e9f8645d8ddd55baeb7
+#: edc42cb253b04fc3bc038e72186d4731
 msgid ""
 "Network-related flags: (Must be set to IPv4 addresses in the form of "
 "``x.x.x.x``.)"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:104
-#: 9c93d99362904efcac60486fa7fe0a31
+#: 5b961024bc2a466cab83996008243145
 msgid "``net.fake-ip``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:106
-#: c18ecc3c1c8d4880b4fdef8e426ab3f0
+#: b20f9a4ecbd84e7387e3ab30d1d21335
 msgid "``net.fake-gateway``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:108
-#: d0ff57dcd3dc431d8c1c216735247ef5
+#: a7a6b238e6284740b609099c6f3aec87
 msgid "``net.fake-netmask``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:112
-#: a7e5d6ca1cb545b4b6cf192312511cab
+#: 3b15f3cd7c2d43c7b842b37e89502839
 msgid ""
 "Boolean flags: (Permitted values are “1” and “0”, denoting “true” and "
 "“false” respectively.)"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:114
-#: eb07fa0945cc445fb879337e0dfbc120
+#: ef5f5cf97ab0463fbf7abbb43a949651
 msgid "``no-monitor-layout``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:116
-#: 29b126a3bc604175a04c0f42fccd22ac
+#: b0db6a60e775437f81de71f8d420158d
 msgid "``pci-e820-host``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:118
-#: c4abd91f35dc498293bdcd5766a91388
+#: ad6bb5ba20cf4cfba049813e82f6827d
 msgid "``linux-stubdom``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:120
-#: 8e515d2f66f34ed7ad09d4eaa909c604
+#: b1c8dd86ece54ef189add7821b0e438e
 msgid "``gui``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:122
-#: 0e77de0bba034539a652044994a03d20
+#: 21aaa7257c6f4ae3b9b16fccfc3d878a
 msgid "``gui-emulated``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:124
-#: 5db04ae298e641109f857edd0e55adc1
+#: 58c008a1d14441089496916170f2a302
 msgid "``qrexec``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:132
-#: 710ab0448b1144478416a669015fbebc
+#: c3f477d910cf417a83dd72c5c54130c5
 msgid ""
 "``var/lib/qubes/vm-templates/<TEMPLATE_NAME>/whitelisted-appmenus.list``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:134
-#: 887d03b622cf4890a23249a5ce1f0efc
+#: 666b93c9e2d7433bafa7624995a48f03
 msgid "Contains default app menu entries of the template itself."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:138
-#: aae5ec8b32f04f55af40a5d332e1a344
+#: 62f6887c47ea41cb924ea929e4aeade1
 msgid ""
 "``var/lib/qubes/vm-templates/<TEMPLATE_NAME>/vm-whitelisted-appmenus.list``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:140
-#: 52796b24350140f1b5193f8677b0b3a6
+#: 3dc1ffcf98d6478380e302a32a7d09f8
 msgid "Contains default app menu entries of VMs based on the template."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:144
-#: 80a451e34ece4683ba6a487780667421
+#: 681cf210854744b9a2f8ed8cbac8c39d
 msgid ""
 "``var/lib/qubes/vm-templates/<TEMPLATE_NAME>/netvm-whitelisted-"
 "appmenus.list``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:146
-#: 41353cfe11864fcf8b71fd5ecc1d2a73
+#: d3c585705a374b6eb2528f2a445b263a
 msgid "Contains default app menu entries of NetVMs based on the template."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:148
-#: 271d5581129a4b0386905044708ff2a6
+#: beb66a6ce3a14e27859d29cf1422ba47
 msgid "These three files are the same as the current format."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:150
-#: 1487e606083f44a684dd653d229dbf21
+#: e4940f74186f4392a2014445effa82ed
 msgid ""
 "Note that the contents of these files are stored in ``qvm-features`` upon "
 "installation. See the section below for details."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:157
-#: 0f9bea28115a4adaaace7c97627ad59e
+#: a0f7cf3f53df4b48a00887560672c1af
 msgid "Metadata storage"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:160
-#: d6c0e1a68ce247fa9a1506ce906f2cf0
+#: dd861aaba1db485f9100732de87b9832
 msgid ""
 "The template manager needs to keep metadata of installed templates such as "
 "versions and origin. This data can be stored via ``qvm-features`` to keep "
@@ -398,113 +398,113 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:162
-#: 68bd8357bd14431c99ec088b014a8fc1
+#: 268b539075c2498d957767c3b18560f0
 msgid ""
 "Also, the fields can serve as an indicator of whether a template is "
 "installed by ``qvm-template``."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:165
-#: 7d193d65ae7e44f6a5e35b52929685a2
+#: 7d1d7e5be83241739066f75aceca9ca6
 msgid "Fields"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:168
-#: 6d5b6e8b211348ccbbd6dc13e812fcd9
+#: 7a973be295404eecbe0255dd815d43f2
 msgid "Most of the fields should be fairly self-explanatory."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:170
-#: 41d1636f15ce4616969e7d0d382963bf
+#: 641dfdd1f56844caa4e092db06a932c8
 msgid "``template-name``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:172
-#: 32e92c3645a9484fa0c041d8a092d36a
+#: 35d07ad7705a445a9d335c2a35394909
 msgid ""
 "Note that this field needs to be consistent with the template name to be "
 "considered valid."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:176
-#: ee1f45a7c0d64acf9f9f201b4f85a2a5
+#: dc2db36f91854b1e9f48b4fd9e3eb33b
 msgid "``template-epoch``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:178
-#: 2653adbebb184179b03c55a0a93d5e81
+#: 423ebf7abc7a41ce8f59c366bfe1d24f
 msgid "``template-version``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:180
-#: 74586bf547ac43b9acd175026caf9b9a
+#: 9cf55d6b220245e99da99c73c0a7615e
 msgid "``template-release``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:182
-#: d2931cde84d241fd80733987a45628ba
+#: 9919f22c6afa4de894e2e1596f5dae42
 msgid "``template-reponame``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:184
-#: 3eab02d4b5264c45ae65988b03193d34
+#: 9b77bfcdff20432cbfd88db72e5a3ebe
 msgid "``template-buildtime``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:186
-#: e17844d5ac4c4ad2a43da602d19edfb8
+#: aeab1298e2674859aa562a0b103b41e4
 msgid "``template-installtime``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:188
-#: c9fe2883f96b41a691266c23d88ac338
+#: de4b85b3aa63436682ef21809b3da45b
 msgid "The times are in UTC, and are of the format ``YYYY-MM-DD HH:MM:SS``."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:192
-#: 4a303eb942d243e890cd814cc28b3bef
+#: 109ae56dd7f24280ad20896690fa604f
 msgid "``template-license``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:194
-#: f3a72fd9be624c48a2be9d9d1c74b14c
+#: b3ddbd98d06241cb97d4d4d9dc59e8f4
 msgid "``template-url``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:196
-#: a8a02820807244b19fe74fd1a52ae0b0
+#: d50286e986a248a09ed4a1fdc2bed1ea
 msgid "``template-summary``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:198
-#: 0db6f836774a44daa6b0b85cfa84a3ec
+#: 722c96cdf18640bc9fb0797be4e2dd74
 msgid "``template-description``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:200
-#: 8a0b3a8901464dcfb35d69c4b5bad557
+#: 7351d066a307440589ad120da6824ca1
 msgid ""
 "Note that the newlines in this field are converted to ``|`` to work better "
 "with existing tools like ``qvm-features``."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:204
-#: eb7e4978044745e7b65b50049a800604
+#: f84cca4e5f034b21b418e638ca30d774
 msgid "``menu-items``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:206
-#: e09965e0cc394cf99a452787af8aa8ba
+#: bbc6cd3df3544a22be9145ae168bdd86
 msgid "``default-menu-items``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:208
-#: c4e5f684b222472c92f062d45c5aad1b
+#: 47151decfbb04b7b9a68014d488c730b
 msgid "``netvm-menu-items``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:210
-#: 1bcf3943dd88429997e84e088f5e0b94
+#: bbac87f532a94372b3431cf62ac1c108
 msgid ""
 "The ``*menu-items`` entries store the contents of ``var/lib/qubes/vm-"
 "templates/<TEMPLATE_NAME>/whitelisted-appmenus.list``, ``var/lib/qubes/vm-"
@@ -513,7 +513,7 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:212
-#: 00005e25e73d4548b5be28acaf8d7038
+#: 7f45fd1cf567497aa9e0f62d2d69ad20
 msgid ""
 "Note that newlines are converted to spaces, again for it to work better with "
 "existing tools. This should not cause ambiguity as `the FreeDesktop "
@@ -522,12 +522,12 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:219
-#: fef41d2181da4287a9a25663f38927d5
+#: 4e812f4dc87044bebcb7f3d9dabd36be
 msgid "Repository management"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:222
-#: 9f0925e76c754cf9a192c91e911abe62
+#: 58fff44b73fc4174b0bd2d57b903166e
 msgid ""
 "For UpdateVMs to access the repository configuration, the package `qubes-"
 "repo-templates <https://github.com/WillyPillow/qubes-repo-templates>`__ is "
@@ -535,29 +535,29 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:224
-#: bd342e2e18a7458ab41fcdc527df946b
+#: 8d2327475a514fedac6fd085a88f73b0
 msgid "``/etc/qubes/repo-templates/*.repo``: repository configuration"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:226
-#: 9a3adb5c85d74952bc5d3e1ed14523b5
+#: 40ca8f83cf53499aa528bd2a53b57c7d
 msgid "``/etc/qubes/repo-templates/keys``: PGP keys"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:230
-#: f0f7394f7edf484080243bc7073cd6d0
+#: b82dba5adde04dec8626cd4e19d2ce5a
 msgid ""
 "As template keys may be less trusted, they are *not* added to the system RPM "
 "keychain but instead managed separately."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:233
-#: e7938cf1966042adbb4c638af3c66232
+#: 3ce1ad480ccb40398839b9352a67144c
 msgid "Qrexec protocol"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:236
-#: b8bd526657b44203b9a572043d8040f5
+#: 404fb568f30e4bed81350e86c5b2851a
 msgid ""
 "Dom0 and management VMs without network access also need to interact with "
 "template repositories. The following qrexec calls that list and download "
@@ -565,27 +565,27 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:238
-#: 55e2cd8c53cd4e8198c336f37f75c3f3
+#: 74250440aab644e2a3406333006df8c8
 msgid "``qubes.TemplateSearch``: wraps ``dnf repoquery``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:240
-#: cb2de9b4fa9f44c59369d08af73180b4
+#: 5895cfe2c7c74b6ca5e376f3f81b6966
 msgid "``qubes.TemplateDownload``: wraps ``dnf download``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:245
-#: e2fb376182364430808f8809b45aae95
+#: b24ff7594cc34654b78e07b97f419f82
 msgid "Input"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:248
-#: 714a842419a547f7841080d7bfe12ecc
+#: c126cd3086214ea680757ab9185cbfee
 msgid "Both calls accept the following format from standard input:"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:262
-#: 872e7e346e5148ca879b7c4844af7df1
+#: b1c5248e800244b0beb801f6cc7d475a
 msgid ""
 "In other words, the input consists of two parts separated by the line ``---"
 "``. The first part contains some arguments and ``package-file-spec`` that "
@@ -594,56 +594,56 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:264
-#: 83f4f005cba44961a3d4fcb925198944
+#: 8ee8395cab6c4901b63f2a5cdf790cf4
 msgid "``--enablerepo=<repoid>``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:266
-#: 5ec5b3112f51466f9e61dad883d9039f
+#: 8eff11932cf841d08eebc462f5314a7c
 msgid "``--disablerepo=<repoid>``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:268
-#: 8c8aed38c9ec420f9f4236741e015858
+#: 15c05bc1241442ac8cce762a7dbd8822
 msgid "``--repoid=<repoid>``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:270
-#: ea4fbe1ef0fe48e29ad2b52062d0b216
+#: 9f279bbb15b9488497752c6f4f641827
 msgid "``--releasever=<release>``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:272
-#: a73eabf5916b48faa6d924a95f3a15fd
+#: 972bc69846194946a9e246e79af6c142
 msgid "``--refresh``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:276
-#: 8995044605cb415ea93171b1ab9568e8
+#: 32d8044cb00845a6a9575d2b7d0917d4
 msgid "where the usage is identical to that of DNF."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:278
-#: 6d314bfb6a7341aca47d9746658de29f
+#: 381efe2621184ba8b1554d51f59632fc
 msgid ""
 "For the exact definition of ``package-file-spec``, refer to the DNF "
 "documentation."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:280
-#: 217f2a335c62493884440c1ab91fd3ff
+#: a829a688a7334b768ad4fee4cef6b555
 msgid ""
 "The second part contains the repository configurations in ``yum.repos.d`` "
 "format."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:283
-#: df377466ac2f41b59130fe398cf6fa9e
+#: 50739bc170bc4af784c8958b47e75889
 msgid "Output"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:286
-#: d721b06d218c450db73aaa6df8d9e2af
+#: 891c9a41a9204d969490ff34aa7ee832
 msgid ""
 "``qubes.TemplateSearch`` prints each package in ``%{name}|%{epoch}|%"
 "{version}|%{release}|%{reponame}|%{downloadsize}|%{buildtime}|%{license}|%"
@@ -655,19 +655,19 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:288
-#: 10aea7f899bb4a588208fd98f517d799
+#: edadeae1911b49b3a6ea8132d46d300e
 msgid ""
 "``qubes.TemplateDownload``, on the other hand, directly outputs the "
 "downloaded content to standard output."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:291
-#: 7e9a576a32f44bb4b468822264673a30
+#: 8c3417fc567e40dda430f19db692f25d
 msgid "Machine-readable output"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:294
-#: 1def221f22e14de3a7c27896a5f6b164
+#: f0ff15ff0484419a9069dd14c5516b26
 msgid ""
 "The commands ``qvm-template list`` and ``qvm-template info`` provide machine-"
 "readable output in both pipe(``|``)-separated and JSON format. See the ``qvm-"
@@ -675,17 +675,17 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:297
-#: 423435225b924242b3f473b7a316820e
+#: fc24e0c9020940a8abbd4a35d86e2612
 msgid "Interactions with existing tools"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:301
-#: 80c79422cfec4f1585b0601a0925716d
+#: e5437b45c1d241948c199abd23701957
 msgid "``qvm-remove``"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:304
-#: 95474f2d80904256a419808d9f1fc468
+#: a8757d68febf41229651e246ef192280
 msgid ""
 "The existing ``qvm-remove`` tool should behave identically to ``qvm-template "
 "remove`` – albeit without fancy features like disassociation. This is unlike "
@@ -694,19 +694,19 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:306
-#: ae225584ccaa408495327f0791f15fcb
+#: 60bcdce576ab44848cff52bd6df204cc
 msgid ""
 "Notably, the metadata needs no special handling as it is stored in VM "
 "features and thus automatically consistent."
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:309
-#: fbf3f86370af4deeb0b430ac840ad06e
+#: 8d9e521a302f4a7299df0b2bcf1c8ffa
 msgid "Renaming and cloning"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:312
-#: c3dceecf0d234bbda5cb3a5f723aa7e4
+#: 14380f52fc7b4995880f2e09dd287caf
 msgid ""
 "A template is treated as non-manager-installed once renamed or cloned. "
 "However, relevant metadata in the VM features is still retained for future "
@@ -714,56 +714,56 @@ msgid ""
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:315
-#: 08dfd22de6d1494a91d097da908ebb27
+#: 6769cea16c0b4fb6a12023bd7fd8016e
 msgid "Further reading"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:318
-#: 8c251f0b4ff4486094d0fb9e9ddaab49
+#: cf839b11165c4819862b4e56766404ab
 msgid "Initial Google Summer of Code (2020) project proposal:"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:320
-#: 9c82b170d6484e2d9e205319c019a7d4
+#: 43a75eb07e61461289f5628dd16b46a8
 msgid "https://hackmd.io/aYauztkGR0iOIoh8fJLecw"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:324
-#: 8c5d512d3a8c44f58d5d68fd6bee15fa
+#: cc0dd28fd476434894da54e55088ba3f
 msgid "Previous design document:"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:326
-#: 752bdefe44ad441891101317e645e13f
+#: 4b1052ad0a54461abb00fac555eb01ab
 msgid "https://gist.github.com/WillyPillow/b8a643ddbd9235a97bc187e6e44b16e4"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:330
-#: f32aa8d7510446b3985aed7875bf5359
+#: f42ebf95f53a44e593392367bde00476
 msgid "Discussion threads:"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:332
-#: 70988c37b02d4477a440b07465808292
+#: 62e0e7d76e31466ca145dbd7bc9c0101
 msgid "https://groups.google.com/forum/#!topic/qubes-devel/6Zb_WLy3GY4"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:334
-#: db987a0fea174d68b94d55c04250ac23
+#: 40245f0b771f4dba94a8727d18658377
 msgid "https://groups.google.com/forum/#!topic/qubes-devel/PyJogqT1TUg"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:336
-#: 5877c14feb9f4c3fbe572e003699001b
+#: 0b03af9ce49c44118a522e979f48691b
 msgid "https://groups.google.com/forum/#!topic/qubes-devel/2XaMP4Us3kg"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:338
-#: 3aa0091c430d441f85a345aeb5fd533c
+#: 316d81482f854372bc240d058bbc9375
 msgid "https://groups.google.com/forum/#!topic/qubes-devel/wF_84b1BR0A"
 msgstr ""
 
 #: ../../../developer/system/template-manager.rst:340
-#: 831ce528b65d4f0496d350146fd515b7
+#: 4b8ea96667e445aaa470f972b3cf34ee
 msgid "https://groups.google.com/forum/#!topic/qubes-devel/pYHnihVCBM0"
 msgstr ""
