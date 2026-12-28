@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Qubes OS main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:59+0000\n"
+"POT-Creation-Date: 2026-12-28 18:44+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,15 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../user/advanced-topics/salt.rst:3 43ed8c19c9a74779a3ef5a40f97d4a99
+#: ../../../user/advanced-topics/salt.rst:3 ad2e127ea3e14f77b95af8a57b80bfa6
 msgid "Salt (management software)"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:7 b84eaab316a3451f81358ecdd4bf3992
+#: ../../../user/advanced-topics/salt.rst:7 eba84bd581274841a9921c3d62f6ebb7
 msgid "This page is intended for advanced users."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:9 1c40705727654015b2dee927a2f5fef8
+#: ../../../user/advanced-topics/salt.rst:9 a75ddb084021431e805906c94b0dfe5a
 msgid ""
 "Since the Qubes R3.1 release we have included the Salt (also called "
 "SaltStack) management engine in dom0 as default (with some states already "
@@ -34,17 +34,17 @@ msgid ""
 "your own purpose."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:11 6c7186db17b343a6be07f705fcdb7222
+#: ../../../user/advanced-topics/salt.rst:11 f903fbb82c4c48ca9c7f06052b504c5d
 msgid ""
 "In the current form the **API is provisional** and subject to change between "
 "*minor* releases."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:14 e1fc88d72bd44cd9bcdb2472a3198d51
+#: ../../../user/advanced-topics/salt.rst:14 e8d412e1ed954aa3ae0da10669d8a7b1
 msgid "Understanding Salt"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:17 9e99d1bb649e47229e89dffb788bb29c
+#: ../../../user/advanced-topics/salt.rst:17 2026fbae33fe4e989d2bef2874657fff
 msgid ""
 "This document is not meant to be comprehensive Salt documentation; however, "
 "before writing anything it is required you have at least *some* "
@@ -54,11 +54,11 @@ msgid ""
 "working with Salt and know nothing."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:20 87610d8c977b45d3b2dc2a0ba48db1fd
+#: ../../../user/advanced-topics/salt.rst:20 cf0d12b84078412187db7d9916fbe4af
 msgid "The Salt Architecture"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:23 837cf52daa024e2e84965a8f73a6f1cd
+#: ../../../user/advanced-topics/salt.rst:23 4f33809e9ffd4f71b1b8fe3dbfea6833
 msgid ""
 "Salt is a client-server model, where the server (called *master*) manages "
 "its clients (called *minions*). In typical situations, it is intended that "
@@ -68,7 +68,7 @@ msgid ""
 "also supported by Salt."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:25 18d7ead512cf464db4bc0055f17ad5e2
+#: ../../../user/advanced-topics/salt.rst:25 cd8416fe2b014e178a62d9f673c15512
 msgid ""
 "Salt is a management engine (similar to Ansible, Puppet, and Chef), that "
 "enforces a particular state of a minion system. A *state* is an end effect "
@@ -77,7 +77,7 @@ msgid ""
 "written in YAML."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:27 f8f46803f63143c5b9e8b0d3ab904fe1
+#: ../../../user/advanced-topics/salt.rst:27 3214dbde68d74eae9b35f31eddf476e6
 msgid ""
 "A *pillar* is a data back-end declared by the administrator. When states "
 "become repetitive, instead of pure YAML they can be written using a template "
@@ -85,14 +85,14 @@ msgid ""
 "pillars."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:29 e107e2d09c8c4db1a5d4d4fef5b93694
+#: ../../../user/advanced-topics/salt.rst:29 26b9fc68ec644f7896a972dacfa98717
 msgid ""
 "A *formula* is a ready to use, packaged solution that combines a state and a "
 "pillar (possibly with some file templates and other auxiliary files). There "
 "are many formulas made by helpful people all over the Internet."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:31 3f49ffc00da54f04bdfd20da6a3c9317
+#: ../../../user/advanced-topics/salt.rst:31 cbd61d662cb14e9c90e9c5cb873abed4
 msgid ""
 "A *grain* is some data that is also available in templates, but its value is "
 "not directly specified by administrator. For example, the distribution "
@@ -100,7 +100,7 @@ msgid ""
 "It also contains other information about the kernel, hardware, etc."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:33 5ebfc57275ff49aca6cd3a1682377bf6
+#: ../../../user/advanced-topics/salt.rst:33 d0a525ebfa6c45bfb07313f3f02a164e
 msgid ""
 "A *module* is a Python extension to Salt that is responsible for actually "
 "enforcing the state in a particular area. It exposes some *imperative* "
@@ -109,7 +109,7 @@ msgid ""
 "a domain."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:35 91cabafeb807465b9705be20202038cb
+#: ../../../user/advanced-topics/salt.rst:35 f32989e2e65e4aefa0394d118b62af8f
 msgid ""
 "In salt, there are different levels of functionality. The lowest level is a "
 "single state function, called like this ``state.single pkg.installed "
@@ -123,14 +123,14 @@ msgid ""
 "``state.show_highstate``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:37 d067e77f6c04420d882b32e347b76b82
+#: ../../../user/advanced-topics/salt.rst:37 5756a7b1e5da44dcad067b7861dfab83
 msgid ""
 "When you want to apply a configuration, you can use ``qubesctl "
 "state.highstate.`` This will apply all the states you have included in "
 "highstate."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:39 7e4640fda14f4876b613cdbc984090f7
+#: ../../../user/advanced-topics/salt.rst:39 dd73f321afd247ab96dc0303f5b2dd79
 msgid ""
 "There is another function, ``state.apply``; ``state.apply`` has two uses. "
 "When used on its own, it will apply *highstate* - all the configuration that "
@@ -139,27 +139,27 @@ msgid ""
 "``browser.sls``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:41 f197267c375f4a16aa0ff87409140018
+#: ../../../user/advanced-topics/salt.rst:41 1c4ee0da6cc04f50a9e771161fb029b8
 msgid ""
 "For simplicity we will use ``state.apply`` through this page, when we want "
 "to apply all configured states."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:44 c82d135af73b4a69b6bb554425c93023
+#: ../../../user/advanced-topics/salt.rst:44 45266d0d02694c5495022d03cb32871b
 msgid "Configuration"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:48 6d0e8174bace46cca43dcd5b6de76542
+#: ../../../user/advanced-topics/salt.rst:48 5d2d9d699518437fb5b69d42c3708284
 msgid "States"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:51 7736e68574524d41a9e1207ee53186f0
+#: ../../../user/advanced-topics/salt.rst:51 1a11bedbd6fd4b1d9f8a99f75b2f884c
 msgid ""
 "The smallest unit of configuration is a state. A state is written in YAML "
 "and looks like this:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:61 06e32da1dbca4489b5d629b9c421f027
+#: ../../../user/advanced-topics/salt.rst:61 e6027b6f1c9141fc95b7e8292df37e5f
 msgid ""
 "The stateid has to be unique throughout all states running for a minion and "
 "can be used to order the execution of the references state. ``cmd.run`` is "
@@ -168,43 +168,43 @@ msgid ""
 "``cmd.run``. The module used defines which parameters can be passed to it."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:63 47f17c29dc29404eac5d1faa1337286c
+#: ../../../user/advanced-topics/salt.rst:63 c909e4360abc461e9604bcd0322320eb
 msgid ""
 "There is a list of `officially available states <https://docs.saltproject.io/"
 "en/latest/ref/states/all/>`__. There are many very useful states:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:65 97a90b2ac3d34fd5ab188be59630e41a
+#: ../../../user/advanced-topics/salt.rst:65 ae942623434f4514bca30f5e566df861
 msgid ""
 "For `managing files <https://docs.saltproject.io/en/latest/ref/states/all/"
 "salt.states.file.html>`__: Use this to create files or directories and "
 "change them (append lines, replace text, set their content etc.)"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:67 796dc4bd99424cc98fe26af5df918761
+#: ../../../user/advanced-topics/salt.rst:67 df51226376894c38ba2e083b1a391c25
 msgid ""
 "For `installing and uninstalling <https://docs.saltproject.io/en/latest/ref/"
 "states/all/salt.states.pkg.html>`__ packages."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:69 1772defad6474be2b784303fcc47e2bb
+#: ../../../user/advanced-topics/salt.rst:69 395a545ee0eb471ea272c22537ec75b9
 msgid ""
 "For `executing shell commands <https://docs.saltproject.io/en/latest/ref/"
 "states/all/salt.states.cmd.html>`__."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:73 87c5dadb76ad4cdb9d0927d27084514e
+#: ../../../user/advanced-topics/salt.rst:73 593674404cea4708a27eaa52d40606d9
 msgid ""
 "With these three states you can define most of the configuration of a VM."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:75 3f03a449db574762b86bd62e88959813
+#: ../../../user/advanced-topics/salt.rst:75 a558f7e664a34a7b8f8667c77630e610
 msgid ""
 "You can also `order the execution <https://docs.saltproject.io/en/latest/ref/"
 "states/ordering.html>`__ of your states:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:100 09e85c08566f4b978b16ac8bb98d9a87
+#: ../../../user/advanced-topics/salt.rst:100 64534f3a1d0b4bc1bba7f9afd9dce207
 msgid ""
 "The order of execution will be ``A, B, C, D``. The official documentation "
 "has more details on the `require <https://docs.saltproject.io/en/latest/ref/"
@@ -212,11 +212,11 @@ msgid ""
 "ref/states/ordering.html#the-order-option>`__ arguments."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:103 63786e43f5f545b8ac130bcefe39722c
+#: ../../../user/advanced-topics/salt.rst:103 eed967f10c954f4db8abc924b6423f5b
 msgid "State Files"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:106 73409179e1914f0bbcc0fe2824793500
+#: ../../../user/advanced-topics/salt.rst:106 9b05df02ec3c432b987cbed6a9d57c1e
 msgid ""
 "When configuring a system you will write one or more state files (``*.sls``) "
 "and put (or symlink) them into the main Salt directory ``/srv/salt/``. Each "
@@ -225,11 +225,11 @@ msgid ""
 "mail)."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:109 1f0f74d5d8e9497eb041f6b7af90c84e
+#: ../../../user/advanced-topics/salt.rst:109 3b457b72230c49da919fd3a25f97ec5a
 msgid "Top Files"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:112 78634e3251654aadba1812c8627072c8
+#: ../../../user/advanced-topics/salt.rst:112 d1ccdb26a6b24947880d2af2174a3df1
 msgid ""
 "After you have several state files, you need something to assign them to a "
 "qube. This is done by ``*.top`` files (`official documentation <https://"
@@ -237,7 +237,7 @@ msgid ""
 "looks like this:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:123 67e5a690301143389821e6b993465a9a
+#: ../../../user/advanced-topics/salt.rst:123 7f3e981947d340efa04d62322d67b1b0
 msgid ""
 "In most cases, the environment will be called ``base``. The "
 "``target_matching_clause`` will be used to select your minions (Templates or "
@@ -246,7 +246,7 @@ msgid ""
 "so:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:134 e936d4863165407bbcda97a00c3b739c
+#: ../../../user/advanced-topics/salt.rst:134 a7ffb435b3a34bcfa903fe8a508484de
 msgid ""
 "For each target you can write a list of state files. Each line is a path to "
 "a state file (without the ``.sls`` extension) relative to the main "
@@ -254,37 +254,37 @@ msgid ""
 "files or directories with a ``.`` in their name."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:137 12f47a5fbdd341068c0b6e3fc71c096c
+#: ../../../user/advanced-topics/salt.rst:137 1b7f96a465b248b6805c26bf55ee86ba
 msgid "Enabling Top Files and Applying the States"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:140 cbde25d5dd2b49868d7f49ae071359b7
+#: ../../../user/advanced-topics/salt.rst:140 9714e5bc4c3242108390882f4bf7c7f1
 msgid ""
 "Now, because we use custom extensions to manage top files (instead of just "
 "enabling them all), to enable a particular top file you should issue command:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:148 d872439562494b8cab1835b2037d90a4
+#: ../../../user/advanced-topics/salt.rst:148 65436e9febcf4f2b894c5b093d14eb95
 msgid "To list all enabled top files:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:156 a660b6848ae54b61b331c47c118aba25
+#: ../../../user/advanced-topics/salt.rst:156 bc974399471648209f252f40bc3d3d81
 msgid "And to disable one:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:164 103a3a2ae7c34349b22a3e01ffcd8e8a
+#: ../../../user/advanced-topics/salt.rst:164 790540b031c744d8b675170e135b031d
 msgid "To apply the states to dom0 and all VMs:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:172 8229e6627de24c1e99f27b2e8f5acca9
+#: ../../../user/advanced-topics/salt.rst:172 012d0af5b340499cad0754de52e6fd7d
 msgid "(More information on the ``qubesctl`` command further down.)"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:175 dce57d19afa24c0ba2f9aaea2008b220
+#: ../../../user/advanced-topics/salt.rst:175 a16f4143191847038c74691def114d79
 msgid "Template Files"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:178 312e6d34e5b64e8ca660a03cc91605fd
+#: ../../../user/advanced-topics/salt.rst:178 62f319455cd94d88a04f223399256fc5
 msgid ""
 "You will sometimes find yourself writing repetitive states. To solve this, "
 "there is the ability to template files or states. This is most commonly done "
@@ -299,11 +299,11 @@ msgid ""
 "docs.saltproject.io/salt/user-guide/en/latest/topics/jinja.html>`__."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:181 5aa8640a17884856a07dc429419890b6
+#: ../../../user/advanced-topics/salt.rst:181 43b6d40bf6454812bc444262a7ebafae
 msgid "Salt Configuration, QubesOS layout"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:184 b62c8b8805a047fd9bead0fe3f67ada2
+#: ../../../user/advanced-topics/salt.rst:184 b34a87b4214e4cd98599a9017383273d
 msgid ""
 "All Salt configuration files are in the ``/srv/`` directory, as usual. The "
 "main directory is ``/srv/salt/`` where all state files reside. States are "
@@ -312,25 +312,25 @@ msgid ""
 "done in pillars from formulas."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:186 13560d9c420a43c6b6224e5ac1c33718
+#: ../../../user/advanced-topics/salt.rst:186 c56e8065c2164cf99937781bd9a9693f
 msgid ""
 "The formulas are in ``/srv/formulas``, including stock formulas for domains "
 "in ``/srv/formulas/dom0/virtual-machines-formula/qvm``, which are used by "
 "first boot."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:188 a80c6645672f4fb49505c3c1443ff7c8
+#: ../../../user/advanced-topics/salt.rst:188 e530dcebc143411093ee3db6325dab1d
 msgid ""
 "Because we use some code that is not found in older versions of Salt, there "
 "is a tool called ``qubesctl`` that should be run instead of ``salt-call --"
 "local``. It accepts all the same arguments of the vanilla tool."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:191 f30799c5cd9647b0a674b7271a011f27
+#: ../../../user/advanced-topics/salt.rst:191 cfd9e9e96b3e4a63bdcd26e7595c40ab
 msgid "Configuring a qube's System from Dom0"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:194 b9a7273196a84d118434580dec130751
+#: ../../../user/advanced-topics/salt.rst:194 e69c3a188bf24f9d8d5f8900a5c564c5
 msgid ""
 "Salt can be used to configure qubes from dom0. Simply set the qube name as "
 "the target minion name in the top file. You can also use the ``qubes`` "
@@ -338,12 +338,12 @@ msgid ""
 "do so, then you need to pass additional arguments to the ``qubesctl`` tool:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:218 8d24c3e4ffe04d849b04d7df31b31d67
+#: ../../../user/advanced-topics/salt.rst:218 f65fada154c646e895545b817c8eeb1d
 msgid ""
 "To apply a state to all templates, call ``qubesctl --templates state.apply``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:220 174f9d0358ae4a1d893f20213b64c32f
+#: ../../../user/advanced-topics/salt.rst:220 48dde8e6762e4298bfb63b23ac9bbc26
 msgid ""
 "The actual configuration is applied using ``salt-ssh`` (running over "
 "``qrexec`` instead of ``ssh``). Which means you don’t need to install "
@@ -354,13 +354,13 @@ msgid ""
 "cannot spread from one qube to another."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:222 8c3d0056adac43a0b31c53580c906952
+#: ../../../user/advanced-topics/salt.rst:222 be67f79423dd4c3785e3c709f7726801
 msgid ""
 "Beginning with Qubes 4.0 and after `QSB #45 <https://www.qubes-os.org/news/"
 "2018/12/03/qsb-45/>`__, we implemented two changes:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:224 c7481c9b22854edfb317aecd07a48acb
+#: ../../../user/advanced-topics/salt.rst:224 2f0bc07733b74f68a18cb1902077fde1
 msgid ""
 "Added the ``management_dispvm`` qube property, which specifies the "
 "disposable Template that should be used for management, such as Salt "
@@ -371,7 +371,7 @@ msgid ""
 "prefs`` command."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:226 46f387f930c449ba9c52c0bef32e6d4a
+#: ../../../user/advanced-topics/salt.rst:226 c48f1ed4f5354d66a632c8bfcc9a3b56
 msgid ""
 "Created the ``default-mgmt-dvm`` disposable template, which is hidden from "
 "the menu (to avoid accidental use), has networking disabled, and has a black "
@@ -380,148 +380,148 @@ msgid ""
 "control over the qubes it’s used to manage."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:231 c10b693532964acd9e3cba0cde9d64c1
+#: ../../../user/advanced-topics/salt.rst:231 4f197a834d164fc6913ebc85a6e9dbb4
 msgid "Writing Your Own Configurations"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:234 8f87dfe7171f4fef8096d4b5368f77b3
+#: ../../../user/advanced-topics/salt.rst:234 72637d52195f4422829ac0cd2a0d0730
 msgid "Let’s start with a quick example:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:250 b8902b1975b2460fbdf0f86a00d31132
+#: ../../../user/advanced-topics/salt.rst:250 61f810601fc24d1f91204458a314905b
 msgid ""
 "It uses the Qubes-specific ``qvm.present`` state, which ensures that the "
 "qube is present (if not, it creates it)."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:252 6454ac3e717a467ea95051477574f46e
+#: ../../../user/advanced-topics/salt.rst:252 19f91a69aada4cdba64969eac211e927
 msgid ""
 "The ``name`` flag informs Salt that the qube should be named ``salt-test`` "
 "(not ``my new and shiny VM``)."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:254 fddd37bb62a342d591ce06d640482a01
+#: ../../../user/advanced-topics/salt.rst:254 1497d5b6b4c5480097b555c9ae2d8392
 msgid ""
 "The ``template`` flag informs Salt which template should be used for the "
 "qube."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:256 ee3351ffb7dc47e7b1e0022e2e48a468
+#: ../../../user/advanced-topics/salt.rst:256 084e769c5ad848b1b9d662dc7cd37e19
 msgid "The ``label`` flag informs Salt what color the qube should be."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:258 fa01341f5c924277a73d396324d8f189
+#: ../../../user/advanced-topics/salt.rst:258 069a1b532dbb4aeeadcdc6129d59236f
 msgid ""
 "The ``mem`` flag informs Salt how much RAM should be allocated to the qube."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:260 6f3548a99f6b4c57b0c0add0dcad60b7
+#: ../../../user/advanced-topics/salt.rst:260 d1f915dc9f9f4d1ebf8793a0fd858b2f
 msgid ""
 "The ``vcpus`` flag informs Salt how many Virtual CPUs should be allocated to "
 "the qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:262 f081493898b0496d83cc1bed2664c318
+#: ../../../user/advanced-topics/salt.rst:262 7ae224d277c84d7f944e6e5fa37a51d8
 msgid "The ``proxy`` flag informs Salt that the qube should be a ProxyVM."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:266 a2458e33a5124d42ac7a7037adebb457
+#: ../../../user/advanced-topics/salt.rst:266 486d567b406f45f188ee1258cd11613f
 msgid ""
 "As you will notice, the options are the same (or very similar) to those used "
 "in ``qvm-prefs``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:268 73354769d157481a9a97a5a0b6ae7b2f
+#: ../../../user/advanced-topics/salt.rst:268 8c22b78cf87b4c8a901405da82d5dfa1
 msgid ""
 "This should be put in ``/srv/salt/my-new-vm.sls`` or another ``.sls`` file. "
 "A separate ``*.top`` file should be also written:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:278 532264b323b14e0c9faa8ceacf87bfa8
+#: ../../../user/advanced-topics/salt.rst:278 15c8a006309e4903825da053aea72759
 msgid ""
 "**Note** The third line should contain the name of the previous state file, "
 "without the ``.sls`` extension."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:280 996941154bfe42f5a5c72abaf6b899f8
+#: ../../../user/advanced-topics/salt.rst:280 92b4ea3802ef4a0ebc2ed0b41252a670
 msgid "To enable the particular top file you should issue the command:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:288 5cf43b4d05594ff1818df15b135c8eea
+#: ../../../user/advanced-topics/salt.rst:288 64eea4dd411f4ccdb8af39cded7ca318
 msgid "To apply the state:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:297 05e839edfac84cff85ffb46731419f82
+#: ../../../user/advanced-topics/salt.rst:297 085a21b19a044cde951983e360637391
 msgid "Example of Configuring Templates from Dom0"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:300 d4af707d424443bcb5deb2bce520f0a0
+#: ../../../user/advanced-topics/salt.rst:300 576260e40dc5475b92ad2cf79d5a81b6
 msgid ""
 "Lets make sure that the ``mc`` package is installed in all templates. "
 "Similar to the previous example, you need to create a state file (``/srv/"
 "salt/mc-everywhere.sls``):"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:309 9eddf3cfc489471ca2f112bafed4262e
+#: ../../../user/advanced-topics/salt.rst:309 06dedecae0da4a3bb9d367f2f5e3e3cd
 msgid "Then the appropriate top file (``/srv/salt/mc-everywhere.top``):"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:320 6fa293a4b39c443fb54c2f1390f328bd
+#: ../../../user/advanced-topics/salt.rst:320 0be212e48e5242cea22cc90e48c6823c
 msgid "Now you need to enable the top file:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:328 6d781fd17c364f84b8c2169c6b21e096
+#: ../../../user/advanced-topics/salt.rst:328 d02ab0d096c840cd921f3084f270c0bd
 msgid "And apply the configuration:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:337 20716373f00b47d7aa2b28cf892598cb
+#: ../../../user/advanced-topics/salt.rst:337 0137df667e0c42b6a57408adf48d2289
 msgid "All Qubes-specific States"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:341 d7b5e80e889e4fdd805792f9dd6a81a0
+#: ../../../user/advanced-topics/salt.rst:341 ed0e2cd46df9480f9ea3aa81e7067863
 msgid "``qvm.present``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:344 922c4c923038496082a422caac02e5f2
+#: ../../../user/advanced-topics/salt.rst:344 3706907fa4364b6fa052e0f0f117e51c
 msgid "As in the example above, it creates a qube and sets its properties."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:347 ea144763b4124e258630287896a78082
+#: ../../../user/advanced-topics/salt.rst:347 f8248c53602940fd9c7f0d4ffcb98c4e
 msgid "``qvm.prefs``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:350 13ad18ec8c0c45e4ab52db8e089f24a7
+#: ../../../user/advanced-topics/salt.rst:350 2facd92611844118a784768493a41149
 msgid "You can set properties of an existing qube:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:361 82abf64372064fb9b4137c75170dcd9c
+#: ../../../user/advanced-topics/salt.rst:361 e1b228f0a18c4c16b445c7911342479c
 msgid ""
 "**Note** The ``name:`` option will not change the name of a qube, it will "
 "only be used to match a qube to apply the configurations to it."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:364 fb1d50d54cbf46b786c965969cc48e6c
+#: ../../../user/advanced-topics/salt.rst:364 c0c18d4f5bd049f689ee78c5a7fdc7e1
 msgid "``qvm.service``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:383 2b31309d53bf4164a621c81942a83e67
+#: ../../../user/advanced-topics/salt.rst:383 fc901983633041779798846135506dbe
 msgid ""
 "This enables, disables, or sets to default, services as in ``qvm-service``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:386 6940a458ede84df5a0577bc637b236c7
+#: ../../../user/advanced-topics/salt.rst:386 d4586c1b24494639b388e75d4c1e53d9
 msgid "``qvm.running``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:389 7d9537c1e415428ea28a85b289ce39a6
+#: ../../../user/advanced-topics/salt.rst:389 3f21a0aa9e064599982b0cc70efe7711
 msgid "Ensures the specified qube is running:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:400 263a2c4d356c4adab216c8a8795421d0
+#: ../../../user/advanced-topics/salt.rst:400 1f9f473e5b2c4c62bca20d9506f849e3
 msgid "Virtual Machine Formulae"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:403 81f608d712db4ba8be80dbc27bb65d7c
+#: ../../../user/advanced-topics/salt.rst:403 cb75c3af26f64f318db0fc09198fc66c
 msgid ""
 "You can use these formulae to download, install, and configure qubes in "
 "Qubes. These formulae use pillar data to define default qube names and "
@@ -529,7 +529,7 @@ msgid ""
 "data located in:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:411 61cb522cc20b42a2b9ce354e448ba07f
+#: ../../../user/advanced-topics/salt.rst:411 fb2817373e8243eea30d14ae64018687
 msgid ""
 "In dom0, you can apply a single state with ``sudo qubesctl state.sls "
 "STATE_NAME``. For example, ``sudo qubesctl state.sls qvm.personal`` will "
@@ -537,378 +537,378 @@ msgid ""
 "dependencies (template, ``sys-firewall``, and ``sys-net``)."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:414 ecef3db13c374f32a8eed4bac1327824
+#: ../../../user/advanced-topics/salt.rst:414 a352d24bf0214697a34508e8ae268eb1
 msgid "Available states"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:418 30eb514cf4574dc597bad8f2cb8e3c10
+#: ../../../user/advanced-topics/salt.rst:418 d2e3a454713944719e591f55e884417c
 msgid "``qvm.sys-net``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:421 1925fb2b8f424c5695b281f5dbe9bd23
+#: ../../../user/advanced-topics/salt.rst:421 c52b7968365a4f369fcade9c0b1e1504
 msgid "System NetVM"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:424 6f63991812264efc843964255256e781
+#: ../../../user/advanced-topics/salt.rst:424 0e0f0e6515b24e93a9c94fa5face9b5c
 msgid "``qvm.sys-usb``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:427 48710f841b9247178aaae562167d5723
+#: ../../../user/advanced-topics/salt.rst:427 21818dc08b5f453e8690220721fe1e17
 msgid "System USB qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:430 8f4b807da0a44f028e4b3c9fa727e418
+#: ../../../user/advanced-topics/salt.rst:430 14014693e21d47fa9b5711f70f4ccefe
 msgid "``qvm.sys-net-as-usbvm``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:433 a191258001f24f3fbdfddd98e651da84
+#: ../../../user/advanced-topics/salt.rst:433 1cdf49c74ce8463d801c752fb4e84c1c
 msgid ""
 "System USB qube bundled into NetVM. Do not enable together with ``qvm.sys-"
 "usb``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:436 35eaa48e317342f792453ae6f82dfe98
+#: ../../../user/advanced-topics/salt.rst:436 4cb1713fd4994172ad931f8712918a0d
 msgid "``qvm.usb-keyboard``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:439 e8847b6a8afd4635812f3b5573cbecaa
+#: ../../../user/advanced-topics/salt.rst:439 90db59462f8e42b0ac85f1e59a1cbd12
 msgid ""
 "Enable USB keyboard together with USB qube, including for early system boot "
 "(for LUKS passhprase). This state implicitly creates a USB qube (``qvm.sys-"
 "usb`` state), if not already done."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:442 4750f2c17f564a1ab2cc600a78d1303f
+#: ../../../user/advanced-topics/salt.rst:442 21d3308b5fe642a88fb4ba58670b789c
 msgid "``qvm.sys-firewall``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:445 64b5d0761b6c4db38fae18c822ac7703
+#: ../../../user/advanced-topics/salt.rst:445 301d7b7c0fae4e3a86f8f3a93c153040
 msgid "System firewall ProxyVM"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:448 c62dfce002534f09b2a8388076b79d6e
+#: ../../../user/advanced-topics/salt.rst:448 bec81e9d36e2405680905e5294ace703
 msgid "``qvm.sys-whonix``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:451 871a31ba65d246a5b70548ee68436f55
+#: ../../../user/advanced-topics/salt.rst:451 2629d2f51cc143e5a4a6353fa03819e3
 msgid "Whonix gateway ProxyVM"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:454 e7d545d6a3714f5cb497373ef511c539
+#: ../../../user/advanced-topics/salt.rst:454 4f6fae111dc14958bf6acf6b450d30a0
 msgid "``qvm.personal``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:457 5e7f13b483de4ff29bc9cf4e3c85a111
+#: ../../../user/advanced-topics/salt.rst:457 61477d615f4f40d58460ca19e8e3336f
 msgid "Personal app qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:460 974cc8575d784e54a9baf8e672e59bcb
+#: ../../../user/advanced-topics/salt.rst:460 fd1ab5601ccd45dd90e8b52df77e6ab4
 msgid "``qvm.work``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:463 2b7b546a22b64fa6953332677274ed7c
+#: ../../../user/advanced-topics/salt.rst:463 bd77acea7a0e4f69ba8b6f4947e14f67
 msgid "Work app qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:466 9e4ddacbe2894679ac66d7f97ce9b69d
+#: ../../../user/advanced-topics/salt.rst:466 121690544ad74a44892bf5e8e1692d67
 msgid "``qvm.untrusted``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:469 3873f1ae20a444be9e2a49f06344dc6d
+#: ../../../user/advanced-topics/salt.rst:469 f17e3b0b4ea9470fbd85a9b949657373
 msgid "Untrusted app qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:472 937c7681183048e89343ecdcb619f641
+#: ../../../user/advanced-topics/salt.rst:472 57d7e50ebb0b4bb4a9d517d4003cb060
 msgid "``qvm.vault``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:475 b87fad5a702545998492d7f1055e1a88
+#: ../../../user/advanced-topics/salt.rst:475 b73e8124208349248266aa11ae505d98
 msgid "Vault app qube with no NetVM enabled."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:478 a9fe52f18a0a4d079ab3b7127b7448f9
+#: ../../../user/advanced-topics/salt.rst:478 2153352943f04911aa001fb250bc33f3
 msgid "``qvm.default-dispvm``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:481 8210555512a94c97ba4f3195d6f95661
+#: ../../../user/advanced-topics/salt.rst:481 54f8058968674289b9142246a20dcc2d
 msgid "Default disposable template - fedora-26-dvm app qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:484 b8e990bec25d4e49bf1824d46c47b586
+#: ../../../user/advanced-topics/salt.rst:484 af509549628e45dcabef8abef6796f15
 msgid "``qvm.anon-whonix``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:487 65f858fc93ae48f9bedeb4592b5617c1
+#: ../../../user/advanced-topics/salt.rst:487 65ea8a4a94bd47e68464410846cbfdee
 msgid "Whonix workstation app qube."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:490 171e6806f7234f3faaa6784052358aee
+#: ../../../user/advanced-topics/salt.rst:490 e0d4ca37011440e8a68fe0476036f935
 msgid "``qvm.whonix-ws-dvm``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:493 ab2782c2eb1146b19e0fef1548c3157c
+#: ../../../user/advanced-topics/salt.rst:493 8730774152d04d0e95c456d3f9e4a477
 msgid "Whonix workstation app qube for Whonix disposables."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:496 03454780166248329eda9ff41756758a
+#: ../../../user/advanced-topics/salt.rst:496 8681e53c011544558928dd1e68d02574
 msgid "``qvm.updates-via-whonix``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:499 5fc2520f325f4165920724ce6af41ea4
+#: ../../../user/advanced-topics/salt.rst:499 20d99f0a51c443baadd26e39888aae16
 msgid ""
 "Setup UpdatesProxy to route all templates updates through Tor (sys-whonix "
 "here)."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:502 1a780491cec74044a877b58c7e183aee
+#: ../../../user/advanced-topics/salt.rst:502 a4f642f62939450997a73dd1dec5275c
 msgid "``qvm.template-fedora-21``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:505 bc534d18ae0744309cdf51568ba40d11
+#: ../../../user/advanced-topics/salt.rst:505 73c503db5d0a4178bd27f91ddc55c6b5
 msgid "Fedora-21 template"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:508 3555cf8e320641b4b6fd93d751266f99
+#: ../../../user/advanced-topics/salt.rst:508 85080e6970dc4778a7c8ca40c9759de9
 msgid "``qvm.template-fedora-21-minimal``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:511 a4cecc60063d4293bcd1d326f71adc53
+#: ../../../user/advanced-topics/salt.rst:511 9a7e73de908945a29a8da375dbe04518
 msgid "Fedora-21 minimal template"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:514 8d0efad058a04b0bb9cf572cf4472cad
+#: ../../../user/advanced-topics/salt.rst:514 e1ad4b8d57034dc987f0974a0a90bb18
 msgid "``qvm.template-debian-7``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:517 251da892f25b49b0b5757427d2eb34ba
+#: ../../../user/advanced-topics/salt.rst:517 a1007687a6484eab9080ef55f9698f6a
 msgid "Debian 7 (wheezy) template"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:520 9e24dc4cbf3a49ba887604ff132c3303
+#: ../../../user/advanced-topics/salt.rst:520 32dec22d71ec4f76b3f550f70aff933e
 msgid "``qvm.template-debian-8``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:523 7ecb0839ab8c4f6d86217b9f4f1ca729
+#: ../../../user/advanced-topics/salt.rst:523 099939f7f92e4c23abedcf2fd74975e1
 msgid "Debian 8 (jessie) template"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:526 833814a6afa14945beab9a5ad8f0e57f
+#: ../../../user/advanced-topics/salt.rst:526 c8d8712a5490465685c93664bb7ec028
 msgid "``qvm.template-whonix-gw``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:529 0753bee65c3743cd8aad07f470dc9ae8
+#: ../../../user/advanced-topics/salt.rst:529 88daef2facc74fe9b37b755cc3c7f83a
 msgid "Whonix Gateway template"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:532 a7116477cd854c63b7aaa2a104cc004f
+#: ../../../user/advanced-topics/salt.rst:532 6e5bbaccbd5e41e2955d1ac957e82db9
 msgid "``qvm.template-whonix-ws``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:535 66c8431b5ae94bc68b0d060980091c66
+#: ../../../user/advanced-topics/salt.rst:535 eab556d01b4a45c885b195ffb0a6522c
 msgid "Whonix Workstation template"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:538 f32471b1e3c242e2bdfee18ea403574e
+#: ../../../user/advanced-topics/salt.rst:538 d3f92aeefbc94cc6a79fc74cf57f78b8
 msgid "``update.qubes-dom0``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:541 7b0d232b78f541eb9bd04cca3343d635
+#: ../../../user/advanced-topics/salt.rst:541 1a2750a28ce945d98743d500b73408fb
 msgid "Updates dom0. Example (executed in dom0):"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:550 c66d69f9783c424e92eccfe7e27e35f9
+#: ../../../user/advanced-topics/salt.rst:550 7d9a9479e0644271818882241620a2ba
 msgid "``update.qubes-vm``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:553 cc84e11c6bd94a31850c65a4624e13d0
+#: ../../../user/advanced-topics/salt.rst:553 c493529e9c9349dc8d7258aee6af53ab
 msgid "Updates domUs. Example to update all templates (executed in dom0):"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:561 7e4924b6e42c47389793f82010424598
+#: ../../../user/advanced-topics/salt.rst:561 dbcef1c50b7f459bbfa240627c9264b9
 msgid "Useful options:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:563 275cfc9394df4f31ba19f64b30bee54d
+#: ../../../user/advanced-topics/salt.rst:563 c7a742cf418e45cdb690dc91b112f1e3
 msgid ""
 "``--max-concurrency`` — Limits how many templates are updated at the same "
 "time. Adjust to your available RAM. The default is 4, and the GUI updater "
 "sets it to 1."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:565 706d789581964ae584acb25e22d137a5
+#: ../../../user/advanced-topics/salt.rst:565 1cf4068365934df997338095ef8059fa
 msgid ""
 "``--targets=vm1,vm2,...`` — Limit to specific qubes, instead of all of them. "
 "(Use instead of ``--templates`` or ``--standalones``.)"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:567 83231d82518742acbc5d3f2037c5cafc
+#: ../../../user/advanced-topics/salt.rst:567 6ffb0d96ae854026b3e40cd29ed31c26
 msgid "``--show-output`` — Show an update summary instead of just OK/FAIL."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:571 ebf0364057e94aa989c41083785c8a86
+#: ../../../user/advanced-topics/salt.rst:571 dc134a3d71124b658ef7437eee805280
 msgid "For other options, see ``qubesctl --help``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:574 7b8374c53aef49c691108686199424a3
+#: ../../../user/advanced-topics/salt.rst:574 5e5f5e32c14447afaf47dbbecf53a9cb
 msgid "The ``qubes`` Pillar Module"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:577 426864e99670444592f8af78ba965ea2
+#: ../../../user/advanced-topics/salt.rst:577 fd975d01760d409086ec30abce8efdd4
 msgid ""
 "Additional pillar data is available to ease targeting configurations (for "
 "example all templates)."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:579 114c4e07ac5b4ab390324a49762e4d05
+#: ../../../user/advanced-topics/salt.rst:579 cbe209366fe949439991a1d27312b79d
 msgid "**Note:** This list is subject to change in future releases."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:582 78c6f945056242a58637820eb77cacbe
+#: ../../../user/advanced-topics/salt.rst:582 af3414fbbfd74766b8e18cbde4bf00e9
 msgid "``qubes:features``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:585 bb684c1790b64d5ba4e70094e8b431a2
+#: ../../../user/advanced-topics/salt.rst:585 d9e4dbed83c5459395e9540aeefd04de
 msgid "Features the qube has. Only some values are included:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:587 917ad7f85cd54e68879b1e3f5fdd2f32
+#: ../../../user/advanced-topics/salt.rst:587 5c1fca77cc254a57bfa2895d211b1df0
 msgid "``service.*`` - services enabled or disabled in the qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:589 fbd7ecc3cad74ba2853c1fadb9782bcf
+#: ../../../user/advanced-topics/salt.rst:589 39cdbb0b297c4bab9f5edd3ecac6418b
 msgid "``vm-config.*`` - features also exposed to qubesdb"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:594 5f5957ed42204efdb47cb5293bd541de
+#: ../../../user/advanced-topics/salt.rst:594 39d55f345ba5429ca976b60e92d00594
 msgid "``qubes:tags``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:597 1ca6cea4af644440b8d168ef93e41d0c
+#: ../../../user/advanced-topics/salt.rst:597 d05bef601b814c67b32ffe145fda699b
 msgid "Tags the qube has."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:600 ef0253bc724145d4a65dfbebb08bca5f
+#: ../../../user/advanced-topics/salt.rst:600 67191f3639bf43f0bab12d303442d2ec
 msgid "``qubes:type``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:603 d3f4151610ea4436a4c2ae1e1d1de322
+#: ../../../user/advanced-topics/salt.rst:603 bf31c872671d4de98311cfb960e3c04a
 msgid "qube type. Possible values:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:605 006ce2932b1046e8bef253474819f936
+#: ../../../user/advanced-topics/salt.rst:605 443ef29376f440018708cd107e0e0f29
 msgid "``admin`` - Administration qube (``dom0``)"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:607 8b4b09e7c77243868f58c3551afa9433
+#: ../../../user/advanced-topics/salt.rst:607 d12b37e3c9d34889ad9dc3968be5ef45
 msgid "``template`` - template"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:609 96e8e4821caa4c849afc024912f932de
+#: ../../../user/advanced-topics/salt.rst:609 9807e82a22984601bf23d13cd7962ca7
 msgid "``standalone`` - Standalone qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:611 3d09281b3a674cd9b71fd17a6b8e03b9
+#: ../../../user/advanced-topics/salt.rst:611 69e9dc970d0a4d0fbf5d9f1aef2f169e
 msgid "``app`` - Template based app qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:616 6fc5f571ec07410da15703a60e3470e5
+#: ../../../user/advanced-topics/salt.rst:616 2212fdd0ec1a4ee1bce31ccead2c0de5
 msgid "``qubes:template``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:619 31717778ea3a44f6b714f83c3a0ea7dd
+#: ../../../user/advanced-topics/salt.rst:619 1675755e7f2d4ffabdcfb9386849c6d0
 msgid "Template name on which a given qube is based (if any)."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:622 04fb430e3d784834854bc203b4b56367
+#: ../../../user/advanced-topics/salt.rst:622 c0104f9817ba45b3965a7575ff282979
 msgid "``qubes:netvm``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:625 087ce89678a54518aabbe8d244afa85f
+#: ../../../user/advanced-topics/salt.rst:625 66ac0c302f47414d916bcf218a37a635
 msgid "qube which provides network to the given qube"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:628 daef5c3dcdad4e359ee29104eb008444
+#: ../../../user/advanced-topics/salt.rst:628 00d0f6202a574d149694c06903345688
 msgid "Debugging"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:631 166b9dc6882043aba0a99ccfa30fc95b
+#: ../../../user/advanced-topics/salt.rst:631 83f8be95edd44a4e91a4424ff464c53e
 msgid ""
 "The output for each qube is logged in ``/var/log/qubes/mgmt-VM_NAME.log``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:633 99ce1d09273b4dcfb6bb9c4a9c6c9b73
+#: ../../../user/advanced-topics/salt.rst:633 5aea2f0ac83e42df9cb5bee29d65a1ec
 msgid "If the log does not contain useful information:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:635 a170d4a8b6154979973c59da34ee9a5d
+#: ../../../user/advanced-topics/salt.rst:635 d129f22650a04004a0c596189c41dd68
 msgid "Run ``sudo qubesctl --skip-dom0 --target=VM_NAME state.apply``"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:637 4da06f2622c246b085e4174a30f8b17d
+#: ../../../user/advanced-topics/salt.rst:637 7fa5e30d88974cadbed52ec877350761
 msgid "When your qube is being started (yellow) press Ctrl-z on qubesctl."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:639 ede58b992a9a4c578a5bc4965af2809e
+#: ../../../user/advanced-topics/salt.rst:639 d02bdbfb0d2b4731b9c9234d64eeccba
 msgid "Open terminal in disp-mgmt-qube_NAME."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:641 c5d42096fdd8459ba770055f88725217
+#: ../../../user/advanced-topics/salt.rst:641 fca2a14103db43198486e7b6c2ed5b46
 msgid ""
 "Look at /etc/qubes-rpc/qubes.SaltLinuxVM - this is what is executed in the "
 "management qube."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:643 7d5f3f2297c84a51b90768923c40c9ca
+#: ../../../user/advanced-topics/salt.rst:643 e0e8e15567e74215a07670b753dd6282
 msgid "Get the last two lines:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:653 a45549b0ddd34c369bbccd7b89ea2b30
+#: ../../../user/advanced-topics/salt.rst:653 e2660f9b521c43b383d27547a348564c
 msgid "Adjust $target_vm (VM_NAME) and $salt_command (state.apply)."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:655 70747a58165945c4b1661136da68bed5
+#: ../../../user/advanced-topics/salt.rst:655 a8b08575284149fc96d067307f5b349a
 msgid "Execute them, fix problems, repeat."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:662 36e8ca820afb4968a41972b88b9d8877
+#: ../../../user/advanced-topics/salt.rst:662 bd66761bf6794f10a6769326a38db6aa
 msgid "Known Pitfalls"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:666 e55715b06e4747598fc4dd457d1a10b1
+#: ../../../user/advanced-topics/salt.rst:666 77249cafc1454591a293b1697540f50b
 msgid "Using fedora-24-minimal"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:669 2d6df809b7eb4428b3366867bf71e7a8
+#: ../../../user/advanced-topics/salt.rst:669 65eadd73ecc249eeb6a2d9fac8f84f60
 msgid ""
 "The fedora-24-minimal package is missing the ``sudo`` package. You can "
 "install it via:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:676 c3b1e5ff742144238a4e24e397ad1162
+#: ../../../user/advanced-topics/salt.rst:676 788212393c5c4403b5bf928164b04511
 msgid ""
 "The ``-p`` will cause the execution to wait until the package is installed. "
 "Having the ``-p`` flag is important when using a state with ``cmd.run``."
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:679 d7786f6e02664b288e8b678bc24968c3
+#: ../../../user/advanced-topics/salt.rst:679 3fb5c6eac4004d0c97e053a933956a7e
 msgid "Disk Quota Exceeded (When Installing Templates)"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:682 00e38b28dafb4f80b71fe06083fa79b3
+#: ../../../user/advanced-topics/salt.rst:682 6900e9201a5c44fb90434d0cc53b50c7
 msgid ""
 "If you install multiple templates you may encounter this error. The solution "
 "is to shut down the updateVM between each install:"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:693 e7ffd8675c3c46709490fa69a1b74958
+#: ../../../user/advanced-topics/salt.rst:693 eefe95211d144259b709cbaa60f6b6a3
 msgid "Further Reading"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:696 ed83217075a54a3aa915f0931c39aaa1
+#: ../../../user/advanced-topics/salt.rst:696 2de9f3c75bea41adb9b72efee389fb63
 msgid "`Salt documentation <https://docs.saltproject.io/en/latest/>`__"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:698 3e3910d5966449bda9979dcc92ccd554
+#: ../../../user/advanced-topics/salt.rst:698 86022a88cbee4d688d3880bb99867e24
 msgid ""
 "`Salt states <https://docs.saltproject.io/en/latest/ref/states/all/>`__ "
 "(`files <https://docs.saltproject.io/en/latest/ref/states/all/"
@@ -919,22 +919,22 @@ msgid ""
 "ordering.html>`__)"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:700 0bc6ffab46a44a18ac272685e2967f38
+#: ../../../user/advanced-topics/salt.rst:700 1cc36f74c845489f91e3dc61c96081cd
 msgid ""
 "`Top files <https://docs.saltproject.io/en/latest/ref/states/top.html>`__"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:702 56fac9c958e841d88ad1158cb950c30f
+#: ../../../user/advanced-topics/salt.rst:702 ca8d9311761b4756a659493f2ca72726
 msgid "`Jinja templates <https://palletsprojects.com/p/jinja/>`__"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:704 29df087fcb9d41a1a0f811be0d11ec52
+#: ../../../user/advanced-topics/salt.rst:704 764f47ac3c3547d5be22f37dd8d5f9a7
 msgid ""
 "`Qubes specific modules <https://github.com/QubesOS/qubes-mgmt-salt-dom0-qvm/"
 "blob/master/README.rst>`__"
 msgstr ""
 
-#: ../../../user/advanced-topics/salt.rst:706 737ac82766d64262ba287e89ba5a4b38
+#: ../../../user/advanced-topics/salt.rst:706 77d259fb6b794316850806195f6ea3f1
 msgid ""
 "`Formulas for default Qubes qubes <https://github.com/QubesOS/qubes-mgmt-"
 "salt-dom0-virtual-machines/tree/master/qvm>`__"
